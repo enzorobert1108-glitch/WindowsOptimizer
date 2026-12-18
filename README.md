@@ -1,8 +1,9 @@
 # WindowsOptimizer (OptiEnzo v5.1)
 
 Logiciel d'opti Windows complet, en français simple, prêt en double-clic.
-Rien à installer, rien à compiler : lanceur PowerShell/WPF natif Windows.
-Ce n'est pas un .exe compilé, c'est un script lisible avec interface graphique.
+Rien à installer : lanceur PowerShell/WPF natif Windows, script lisible avec
+interface graphique. Une version **compilée en .exe** est aussi produite
+automatiquement par GitHub Actions (voir « Version compilée (.exe) »).
 
 ## Lancer
 
@@ -12,6 +13,32 @@ Ce n'est pas un .exe compilé, c'est un script lisible avec interface graphique.
 4. Fortnite sans l'appli : `Opti-Fortnite-ToutSeul.bat`. Annuler : `Remettre-Comme-Avant.bat` ou le bouton dans l'appli.
 
 Si Windows affiche un avertissement (script non signé) : « Informations complémentaires » puis « Exécuter quand même ».
+
+## Version compilée (.exe)
+
+GitHub compile le logiciel tout seul à chaque envoi de code sur `main`
+(workflow `.github/workflows/compiler.yml`, PS2EXE sur un runner Windows).
+Rien à compiler sur ton PC.
+
+Où récupérer l'exe compilé :
+
+- **Releases** (le plus simple) : sur la page du dépôt, onglet **Releases**,
+  télécharge `WindowsOptimizer.zip` de la dernière version.
+- **Actions** : onglet **Actions** > dernier run « Compiler WindowsOptimizer »
+  en vert > section **Artifacts** > `WindowsOptimizer-exe`.
+
+Dézippe, puis double-clique `WindowsOptimizer.exe` **dans le dossier**.
+Attention : l'exe charge les fichiers de `src/` à côté de lui (interface,
+catalogue, scripts d'élévation admin), donc **ne déplace pas l'exe tout
+seul** hors du dossier, il ne marchera pas. Le lanceur
+`Lancer-WindowsOptimizer.bat` reste utilisable dans le même dossier.
+
+L'exe n'est **pas signé** : SmartScreen peut afficher « Windows a protégé
+votre ordinateur ». Clique « Informations complémentaires » puis
+« Exécuter quand même » si tu fais confiance au dépôt. Tant que le premier
+build GitHub Actions n'a pas tourné et que l'exe n'a pas été lancé sur un
+vrai Windows, la version compilée est **non testée** : le premier build et
+le premier lancement sont le vrai test.
 
 ## Fonctionnalités
 

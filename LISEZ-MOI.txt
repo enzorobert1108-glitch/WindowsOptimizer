@@ -15,11 +15,16 @@ Comment lancer
    Évite Program Files : Windows peut bloquer l'écriture.
 2. Ouvre le dossier WindowsOptimizer.
 3. Double-clique sur Lancer-WindowsOptimizer.bat.
+   Ou, si ton zip vient de GitHub (Releases ou Actions),
+   double-clique sur WindowsOptimizer.exe dans le dossier.
+   Ne déplace pas l'exe tout seul hors du dossier :
+   il a besoin des fichiers src/ à côté de lui.
 
 Si Windows affiche un avertissement
 ----------------------------------
 Le logiciel n'est pas signé, Windows peut prévenir.
-Ce n'est pas un virus : c'est un script PowerShell que tu peux lire.
+Ce n'est pas un virus : c'est un script PowerShell que tu peux lire,
+et l'exe est compilé automatiquement par GitHub depuis ce code.
 - Clique « Informations complémentaires ».
 - Puis « Exécuter quand même ».
 

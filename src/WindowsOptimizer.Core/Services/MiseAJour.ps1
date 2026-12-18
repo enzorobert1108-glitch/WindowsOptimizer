@@ -34,7 +34,9 @@ function ConvertTo-VersionComparable {
 
 function Test-ElementUtilisateurPreserve {
     param([string]$Nom)
-    if ($Nom -in @('sauvegarde-originale.json', 'benchmarks.json', 'demarrage-desactive')) {
+    # L'exe compile reste en place : il tourne pendant la mise a jour et
+    # l'archive GitHub ne contient pas d'exe, il chargera les nouveaux src/.
+    if ($Nom -in @('sauvegarde-originale.json', 'benchmarks.json', 'demarrage-desactive', 'WindowsOptimizer.exe')) {
         return $true
     }
     if ($Nom -like 'backup-avant-maj-*') { return $true }

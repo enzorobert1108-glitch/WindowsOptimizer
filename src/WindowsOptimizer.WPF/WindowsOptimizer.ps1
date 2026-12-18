@@ -10,6 +10,19 @@ param(
 $ErrorActionPreference = 'Stop'
 # Chemins relatifs a l'emplacement du script, pas au dossier de lancement.
 $script:DossierWpf = $PSScriptRoot
+# Version compilee en .exe (PS2EXE) : $PSScriptRoot est vide, l'exe est a la
+# racine du dossier WindowsOptimizer et charge les fichiers de src\ a cote.
+# L'exe seul ne suffit donc pas, il lui faut tout le dossier.
+if ([string]::IsNullOrEmpty($script:DossierWpf) -or
+    -not (Test-Path -Path (Join-Path $script:DossierWpf 'Views\MainWindow.xaml'))) {
+    try {
+        $dossierExe = Split-Path -Parent ([System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName)
+        $candidat = Join-Path $dossierExe 'src\WindowsOptimizer.WPF'
+        if (Test-Path -Path (Join-Path $candidat 'Views\MainWindow.xaml')) {
+            $script:DossierWpf = $candidat
+        }
+    } catch { }
+}
 if ([string]::IsNullOrEmpty($script:DossierWpf)) {
     $script:DossierWpf = Split-Path -Parent $MyInvocation.MyCommand.Path
 }

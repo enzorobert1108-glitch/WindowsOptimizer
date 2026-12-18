@@ -201,7 +201,7 @@ function Get-Temperatures {
     if ($valeurs.Count -eq 0) {
         return ("Temperatures : non disponible sur ce PC.`r`n" +
             "Windows ne donne pas la temperature du processeur ni de la carte graphique sans outil externe, " +
-            "et OptiEnzo ne telecharge rien. Ce n'est pas un bug.`r`n" + $conseils)
+            "et WindowsOptimizer ne telecharge rien. Ce n'est pas un bug.`r`n" + $conseils)
     }
     $max = ($valeurs | Measure-Object -Maximum).Maximum
     $verdict = 'Correct.'
@@ -319,7 +319,7 @@ function Open-PagePilote {
         throw "Vendeur de pilote inconnu : $Vendeur"
     }
     Start-Process $script:UrlsPilotes[$Vendeur]
-    return "Page officielle $Vendeur ouverte dans ton navigateur. OptiEnzo ne telecharge et n'installe rien tout seul : tu choisis ton modele, tu telecharges, tu installes."
+    return "Page officielle $Vendeur ouverte dans ton navigateur. WindowsOptimizer ne telecharge et n'installe rien tout seul : tu choisis ton modele, tu telecharges, tu installes."
 }
 
 function Get-TextePilotes {

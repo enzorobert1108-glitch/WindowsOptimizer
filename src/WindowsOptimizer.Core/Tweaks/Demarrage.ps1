@@ -82,7 +82,7 @@ function Get-EntreesDemarrage {
                 }
             }
     }
-    # Entrees desactivees par OptiEnzo, retrouvees dans la sauvegarde.
+    # Entrees desactivees par WindowsOptimizer, retrouvees dans la sauvegarde.
     try {
         $sauvegarde = Lire-Sauvegarde
         if ($sauvegarde.ContainsKey('Demarrage')) {
@@ -96,7 +96,7 @@ function Get-EntreesDemarrage {
                     Nom = $nom; Source = 'Desactive'; Commande = [string]$info['Valeur']
                     Modifiable = $true; Desactive = $true; Critique = $false
                     CleSauvegarde = $cle
-                    Affichage = "$nom  (DESACTIVE par OptiEnzo, reactivable)"
+                    Affichage = "$nom  (DESACTIVE par WindowsOptimizer, reactivable)"
                 }
             }
         }
@@ -152,7 +152,7 @@ function Disable-EntreeDemarrage {
 function Enable-EntreeDemarrage {
     param($Entree)
     if (-not $Entree.Desactive) {
-        throw "Cette entree n'est pas desactivee par OptiEnzo."
+        throw "Cette entree n'est pas desactivee par WindowsOptimizer."
     }
     $sauvegarde = Lire-Sauvegarde
     if (-not $sauvegarde.ContainsKey('Demarrage')) {

@@ -83,7 +83,7 @@ $script:BtnAffichageAvance.Add_Click({
 $script:BtnSecuriteWindows.Add_Click({
     try {
         Start-Process 'ms-settings:windowsdefender'
-        Ecrire-Journal 'Securite Windows ouverte. VBS/Integrite memoire : c''est toi qui decides, OptiEnzo ne le coupe pas.'
+        Ecrire-Journal 'Securite Windows ouverte. VBS/Integrite memoire : c''est toi qui decides, WindowsOptimizer ne le coupe pas.'
     } catch {
         try { Start-Process 'windowsdefender:' } catch { }
         Ecrire-Journal 'Cherche " Securite Windows " dans le menu Demarrer, puis Securite des appareils, Isolation du noyau.'

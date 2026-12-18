@@ -492,11 +492,11 @@ function Set-ExpertCompressionMemoire {
 function Invoke-PurgeStandby {
     # Une seule fois, rien a restaurer. Si Windows refuse, on le dit.
     try {
-        if (-not ('OptiEnzo.MemoireNative' -as [type])) {
+        if (-not ('WindowsOptimizer.MemoireNative' -as [type])) {
             Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
-namespace OptiEnzo {
+namespace WindowsOptimizer {
     public static class MemoireNative {
         [DllImport("ntdll.dll")]
         public static extern int NtSetSystemInformation(int classe, ref int commande, int taille);
@@ -507,9 +507,9 @@ namespace OptiEnzo {
 "@
         }
         $avant = $false
-        [void][OptiEnzo.MemoireNative]::RtlAdjustPrivilege(13, $true, $false, [ref]$avant)
+        [void][WindowsOptimizer.MemoireNative]::RtlAdjustPrivilege(13, $true, $false, [ref]$avant)
         $commande = 4
-        $resultat = [OptiEnzo.MemoireNative]::NtSetSystemInformation(80, [ref]$commande, 4)
+        $resultat = [WindowsOptimizer.MemoireNative]::NtSetSystemInformation(80, [ref]$commande, 4)
         if ($resultat -ne 0) { throw "Windows a refuse (code $resultat). Lance l'appli en admin pour essayer." }
         Ecrire-Journal 'Memoire standby purgee une fois. Windows la remplira a nouveau tout seul, c''est normal.'
     } catch {

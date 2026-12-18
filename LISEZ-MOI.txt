@@ -1,4 +1,4 @@
-WindowsOptimizer - OptiEnzo v5.3.0 (172 optimisations au catalogue, menu sur le cote)
+WindowsOptimizer v5.3.1 (172 optimisations au catalogue, menu sur le cote)
 ================================
 
 C'est quoi ?
@@ -8,9 +8,16 @@ Rien à installer, rien à compiler.
 Chaque réglage appliqué peut être remis comme avant.
 Aucune promesse de FPS : ça dépend de ton PC et du jeu.
 
+Nouveautés v5.3.1
+-----------------
+Renommage complet : l'application s'appelle désormais WindowsOptimizer
+partout (interface, zip, documentation). Aucun changement de fonctions.
+Les anciennes sauvegardes et configurations exportées restent
+compatibles : restauration et import continuent de fonctionner.
+
 Comment lancer
 --------------
-1. Dézippe OptiEnzo.zip.
+1. Dézippe WindowsOptimizer.zip.
    Mets le dossier WindowsOptimizer sur ton Bureau ou dans Documents.
    Évite Program Files : Windows peut bloquer l'écriture.
 2. Ouvre le dossier WindowsOptimizer.
@@ -111,7 +118,7 @@ Dans les paramètres du jeu, dans cet ordre :
 - Effets : Faible.
 - Flou de mouvement : désactivé.
 - Limite FPS : les Hz de ton écran, ou illimitée.
-OptiEnzo ne modifie pas les fichiers de Fortnite.
+WindowsOptimizer ne modifie pas les fichiers de Fortnite.
 
 Opti NVIDIA
 -----------
@@ -193,7 +200,7 @@ Le script Remettre-Comme-Avant.bat restaure la base
 Fortnite ; s'il trouve de l'avancé/expert, il te dit
 d'utiliser le bouton dans l'appli et garde la sauvegarde.
 
-Ce que OptiEnzo ne fait jamais
+Ce que WindowsOptimizer ne fait jamais
 ------------------------------
 - Couper Defender, VBS, SmartScreen, Spectre/Meltdown.
 - Couper Secure Boot ou TPM.

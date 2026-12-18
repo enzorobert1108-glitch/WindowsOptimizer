@@ -108,7 +108,7 @@ function Clear-TempUtilisateur {
          "Taille : " + (Format-Taille -Octets $tailleAvant) + "`r`n" +
          "Seul ton dossier temporaire est touche :`r`n$dossierTemp`r`n`r`n" +
          "Les fichiers en cours d'utilisation sont ignores."),
-        'OptiEnzo',
+        'WindowsOptimizer',
         [System.Windows.MessageBoxButton]::YesNo,
         [System.Windows.MessageBoxImage]::Question)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {
@@ -304,7 +304,7 @@ function Get-DiagnosticComplet {
     $d.VbsActif = [bool]$vbs.Actif
     $lignes += $vbs.Texte
     if ($vbs.Actif) {
-        $alertes += "VBS / Integrite de la memoire actif : cout mesure jusqu'a environ 5 % en moyenne, plus dans les jeux tres processeur, parfois presque rien sur PC recent. C'est un compromis securite : OptiEnzo ne le coupe pas, le bouton Securite Windows te laisse decider toi-meme."
+        $alertes += "VBS / Integrite de la memoire actif : cout mesure jusqu'a environ 5 % en moyenne, plus dans les jeux tres processeur, parfois presque rien sur PC recent. C'est un compromis securite : WindowsOptimizer ne le coupe pas, le bouton Securite Windows te laisse decider toi-meme."
     }
     if (-not (Test-ModeJeuActif)) { $alertes += 'Mode Jeu Windows desactive.' }
     if (-not (Test-CaptureDesactivee)) { $alertes += 'Capture en arriere-plan activee : elle peut couter un peu de fluidite.' }
@@ -330,10 +330,10 @@ function Get-EtatNvidia {
         return "Carte NVIDIA detectee : $($carte.Name.Trim()) - pilote $pilote. Fais la liste ci-dessous dans le panneau NVIDIA, ca prend 2 minutes."
     }
     if ($vendeur -eq 'AMD') {
-        return "Carte AMD detectee : $($carte.Name.Trim()) - pilote $pilote. Equivalent AMD : logiciel AMD Adrenalin, Anti-Lag active, Radeon Boost desactive pour Fortnite, filtrage de texture = Performance, VSync desactivee dans le jeu. OptiEnzo ne force rien dans le pilote AMD."
+        return "Carte AMD detectee : $($carte.Name.Trim()) - pilote $pilote. Equivalent AMD : logiciel AMD Adrenalin, Anti-Lag active, Radeon Boost desactive pour Fortnite, filtrage de texture = Performance, VSync desactivee dans le jeu. WindowsOptimizer ne force rien dans le pilote AMD."
     }
     if ($vendeur -eq 'Intel') {
-        return "Carte Intel detectee : $($carte.Name.Trim()) - pilote $pilote. Equivalent Intel : Intel Graphics Software, mode performances, VSync desactivee dans le jeu. OptiEnzo ne force rien dans le pilote Intel."
+        return "Carte Intel detectee : $($carte.Name.Trim()) - pilote $pilote. Equivalent Intel : Intel Graphics Software, mode performances, VSync desactivee dans le jeu. WindowsOptimizer ne force rien dans le pilote Intel."
     }
     return "Carte detectee : $($carte.Name.Trim()) - pilote $pilote. Vendeur non reconnu, la liste NVIDIA ne s'applique que si c'est une NVIDIA."
 }
@@ -354,6 +354,6 @@ function Open-PanneauNvidia {
         Start-Process 'shell:AppsFolder\NVIDIACorp.NVIDIAControlPanel_56jybvy8sckqj!NVIDIACorp.NVIDIAControlPanel'
         return "Panneau NVIDIA demande a Windows. S'il ne s'ouvre pas, cherche 'Panneau de configuration NVIDIA' ou l'app NVIDIA dans le menu Demarrer."
     } catch {
-        return "Panneau NVIDIA introuvable automatiquement. Cherche 'Panneau de configuration NVIDIA' ou l'app NVIDIA dans le menu Demarrer. OptiEnzo ne telecharge aucun outil externe."
+        return "Panneau NVIDIA introuvable automatiquement. Cherche 'Panneau de configuration NVIDIA' ou l'app NVIDIA dans le menu Demarrer. WindowsOptimizer ne telecharge aucun outil externe."
     }
 }

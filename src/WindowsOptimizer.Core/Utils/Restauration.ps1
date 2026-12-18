@@ -2,12 +2,12 @@
 function Restore-ToutCommeAvant {
     $sauvegarde = Lire-Sauvegarde
     if ($sauvegarde.Count -eq 0) {
-        Ecrire-Journal "Rien a remettre : aucun changement fait avec OptiEnzo pour le moment."
+        Ecrire-Journal "Rien a remettre : aucun changement fait avec WindowsOptimizer pour le moment."
         return $false
     }
     $reponse = [System.Windows.MessageBox]::Show(
-        "Remettre tous les reglages comme avant OptiEnzo ?",
-        'OptiEnzo',
+        "Remettre tous les reglages comme avant WindowsOptimizer ?",
+        'WindowsOptimizer',
         [System.Windows.MessageBoxButton]::YesNo,
         [System.Windows.MessageBoxImage]::Question)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {

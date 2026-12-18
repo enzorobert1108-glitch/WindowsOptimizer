@@ -1,4 +1,4 @@
-# WindowsOptimizer — OptiEnzo
+# WindowsOptimizer
 
 **Optimise ton PC Windows pour le jeu, en français simple, sans rien casser.**
 172 optimisations au catalogue : 98 appliquées par l'app (toutes réversibles),
@@ -17,10 +17,17 @@ mémoire, démarrage. Menu sur le côté, thème sombre, gros boutons :
 > Secure Boot, le fichier d'échange, HPET, overclock) sont refusés et
 > expliqués, jamais appliqués.
 
+## Nouveautés v5.3.1
+
+Renommage complet : l'application s'appelle désormais **WindowsOptimizer**
+partout (interface, zip, documentation). Aucun changement de fonctions.
+Les anciennes sauvegardes et configurations exportées restent compatibles :
+la restauration et l'import continuent de fonctionner.
+
 ## Installation en un clic
 
 1. Onglet **Releases** de ce dépôt → dernière version → télécharge
-   `OptiEnzo.zip` (ou `WindowsOptimizer.zip`, version compilée en .exe).
+   `WindowsOptimizer.zip`.
 2. Dézippe dans un dossier sur ton Bureau ou dans Documents
    (évite Program Files).
 3. Double-clique `Lancer-WindowsOptimizer.bat`
@@ -69,7 +76,7 @@ d'erreur exact ou capture.
 
 ## Licence
 
-MIT — voir [LICENSE](LICENSE). Copyright (c) 2026 Enzo (enzorobert1108-glitch).
+MIT — voir [LICENSE](LICENSE). Copyright (c) 2026 enzorobert1108-glitch.
 
 ---
 
@@ -127,7 +134,7 @@ le premier lancement sont le vrai test.
 - **Pilotes officiels** : boutons NVIDIA/AMD/Intel selon le matériel détecté, rappel chipset. Pages officielles seulement, aucun téléchargement automatique.
 - **Santé du disque** : place libre, SSD/HDD, SMART résumé si disponible, TRIM, alerte disque presque plein, bouton vers l'outil Windows. Aucune défragmentation forcée sur SSD.
 - **Catalogue complet** (172 entrées : 98 appliquées, 48 guidées, 11 lecture seule, 15 refusées) généré depuis `src/Resources/tweaks.json` : appliqué / guidé / lecture seule / refusé, avec impact et risque.
-- **Mise à jour automatique** : `version.json` à la racine (version 5.3.0, dépôt `enzorobert1108-glitch/WindowsOptimizer`), bouton **Vérifier les mises à jour** + vérification discrète au lancement (journal/texte, aucun popup, timeout court). Confirmation avant tout téléchargement, zip GitHub téléchargé seulement si une version plus récente existe, ancienne version gardée dans un dossier `backup-avant-maj-<date>`, données préservées (`sauvegarde-originale.json`, `benchmarks.json`, configuration exportée, `demarrage-desactive`, journal), restauration automatique de l'ancienne version si ça échoue, relance proposée. Jamais forcée ni silencieuse. **Limite : dépôt privé ou pas encore accessible = mise à jour auto impossible sans le rendre public** ; aucun token n'est demandé ni stocké.
+- **Mise à jour automatique** : `version.json` à la racine (version 5.3.1, dépôt `enzorobert1108-glitch/WindowsOptimizer`), bouton **Vérifier les mises à jour** + vérification discrète au lancement (journal/texte, aucun popup, timeout court). Confirmation avant tout téléchargement, zip GitHub téléchargé seulement si une version plus récente existe, ancienne version gardée dans un dossier `backup-avant-maj-<date>`, données préservées (`sauvegarde-originale.json`, `benchmarks.json`, configuration exportée, `demarrage-desactive`, journal), restauration automatique de l'ancienne version si ça échoue, relance proposée. Jamais forcée ni silencieuse. **Limite : dépôt privé ou pas encore accessible = mise à jour auto impossible sans le rendre public** ; aucun token n'est demandé ni stocké.
 - **Restauration** : valeurs d'origine sauvegardées avant changement, « Tout remettre comme avant » couvre base + avancé + expert + démarrage.
 
 Jamais appliqué : Defender, VBS, SmartScreen, mitigations, Secure Boot/TPM, fichier d'échange, HPET, overclock/voltages. Voir `docs/securite.md`.

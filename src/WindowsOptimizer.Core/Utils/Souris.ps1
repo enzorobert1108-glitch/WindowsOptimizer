@@ -4,11 +4,11 @@
 function Appliquer-Souris {
     param([int]$Vitesse, [int]$Seuil1, [int]$Seuil2)
     try {
-        if (-not ('OptiEnzo.SourisNative' -as [type])) {
+        if (-not ('WindowsOptimizer.SourisNative' -as [type])) {
             Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
-namespace OptiEnzo {
+namespace WindowsOptimizer {
     public static class SourisNative {
         [DllImport("user32.dll", SetLastError = true)]
         public static extern bool SystemParametersInfo(uint action, uint parametre, IntPtr valeur, uint envoi);
@@ -24,7 +24,7 @@ namespace OptiEnzo {
         try {
             [Runtime.InteropServices.Marshal]::Copy($valeurs, 0, $pointeur, 3)
             # 0x0004 = SPI_SETMOUSE, 0x0002 = avertir les applications.
-            [void][OptiEnzo.SourisNative]::SystemParametersInfo(0x0004, 0, $pointeur, 0x0002)
+            [void][WindowsOptimizer.SourisNative]::SystemParametersInfo(0x0004, 0, $pointeur, 0x0002)
         } finally {
             [Runtime.InteropServices.Marshal]::FreeHGlobal($pointeur)
         }

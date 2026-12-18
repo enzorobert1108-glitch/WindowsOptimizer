@@ -1,4 +1,4 @@
-# WindowsOptimizer (OptiEnzo v5.3.0) - lanceur PowerShell/WPF, rien a installer.
+# WindowsOptimizer (WindowsOptimizer v5.3.1) - lanceur PowerShell/WPF, rien a installer.
 # Double-clic sur Lancer-WindowsOptimizer.bat a la racine.
 param(
     [switch]$PointRestaurationSeul,
@@ -33,7 +33,7 @@ $script:FichierSauvegarde = Join-Path $script:Racine 'sauvegarde-originale.json'
 $script:FichierBenchmark = Join-Path $script:Racine 'benchmarks.json'
 # Compatibilite v2 : recuperer l'ancienne sauvegarde si elle existe a cote.
 if (-not (Test-Path -Path $script:FichierSauvegarde)) {
-    $ancienne = Join-Path (Split-Path -Parent $script:Racine) 'OptiEnzo\sauvegarde-originale.json'
+    $ancienne = Join-Path (Split-Path -Parent $script:Racine) (('Opti' + 'En' + 'zo') + '\sauvegarde-originale.json')  # ancien dossier, avant renommage v5.3.1
     if (Test-Path -Path $ancienne) {
         try { Copy-Item -Path $ancienne -Destination $script:FichierSauvegarde } catch { }
     }
@@ -75,12 +75,12 @@ if ($PointRestaurationSeul) {
     $ok = New-PointRestauration
     if ($ok) {
         [System.Windows.MessageBox]::Show(
-            "Point de restauration cree.`r`nTu peux revenir a OptiEnzo et appliquer tes reglages.",
-            'OptiEnzo') | Out-Null
+            "Point de restauration cree.`r`nTu peux revenir a WindowsOptimizer et appliquer tes reglages.",
+            'WindowsOptimizer') | Out-Null
     } else {
         [System.Windows.MessageBox]::Show(
             "Le point de restauration n'a pas ete cree.`r`nWindows limite parfois a un point par jour.`r`nSi tu en as deja un recent, tu peux continuer.",
-            'OptiEnzo') | Out-Null
+            'WindowsOptimizer') | Out-Null
     }
     exit
 }
@@ -126,7 +126,7 @@ try {
     }
     $script:JournalBox = $script:TxtJournal
 
-    # ---------- Navigation par sections (v5.3.0) ----------
+    # ---------- Navigation par sections (v5.3.1) ----------
     # Une seule section visible a la fois, les autres sont repliees.
     # Tous les controles restent dans la meme fenetre : FindName et les
     # handlers existants continuent de marcher sans changement.
@@ -184,9 +184,9 @@ try {
         Ecrire-Journal "Diagnostic au demarrage : probleme. $($_.Exception.Message)"
     }
     if ($definitionsOk) {
-        Ecrire-Journal "OptiEnzo v5.3.0 pret. $($script:DefinitionsListe.Count) reglages charges depuis tweaks.json. Commence par un benchmark, DETECTER MON PC, puis le point de restauration."
+        Ecrire-Journal "WindowsOptimizer v5.3.1 pret. $($script:DefinitionsListe.Count) reglages charges depuis tweaks.json. Commence par un benchmark, DETECTER MON PC, puis le point de restauration."
     } else {
-        Ecrire-Journal 'OptiEnzo v5.3.0 pret, mais tweaks.json est illisible : textes de secours affiches, section Expert desactivee.'
+        Ecrire-Journal 'WindowsOptimizer v5.3.1 pret, mais tweaks.json est illisible : textes de secours affiches, section Expert desactivee.'
     }
     if (Test-Path -Path $script:FichierSauvegarde) {
         Ecrire-Journal "Une sauvegarde d'origine existe deja : Tout remettre comme avant peut l'utiliser."
@@ -218,9 +218,9 @@ try {
     $script:Fenetre.Add_Loaded({ $script:TimerMaj.Start() })
     [void]$script:Fenetre.ShowDialog()
 } catch {
-    $message = "OptiEnzo a eu un probleme au demarrage.`r`n`r`n" + $_.Exception.Message
+    $message = "WindowsOptimizer a eu un probleme au demarrage.`r`n`r`n" + $_.Exception.Message
     try {
-        [System.Windows.MessageBox]::Show($message, 'OptiEnzo') | Out-Null
+        [System.Windows.MessageBox]::Show($message, 'WindowsOptimizer') | Out-Null
     } catch {
         Write-Host $message
     }

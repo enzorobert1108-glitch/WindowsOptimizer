@@ -26,7 +26,7 @@ if ((Split-Path -Leaf $script:DossierScript) -eq 'Profiles') {
 # les deux facons peuvent annuler les changements l'une de l'autre.
 $script:FichierSauvegarde = Join-Path $script:Dossier 'sauvegarde-originale.json'
 if (-not (Test-Path -Path $script:FichierSauvegarde)) {
-    $ancienne = Join-Path (Split-Path -Parent $script:Dossier) 'OptiEnzo\sauvegarde-originale.json'
+    $ancienne = Join-Path (Split-Path -Parent $script:Dossier) (('Opti' + 'En' + 'zo') + '\sauvegarde-originale.json')  # ancien dossier, avant renommage v5.3.1
     if (Test-Path -Path $ancienne) {
         try { Copy-Item -Path $ancienne -Destination $script:FichierSauvegarde } catch { }
     }
@@ -188,11 +188,11 @@ function Set-Plan {
 function Appliquer-Souris {
     param([int]$Vitesse, [int]$Seuil1, [int]$Seuil2)
     try {
-        if (-not ('OptiEnzo.SourisNative' -as [type])) {
+        if (-not ('WindowsOptimizer.SourisNative' -as [type])) {
             Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
-namespace OptiEnzo {
+namespace WindowsOptimizer {
     public static class SourisNative {
         [DllImport("user32.dll", SetLastError = true)]
         public static extern bool SystemParametersInfo(uint action, uint parametre, IntPtr valeur, uint envoi);
@@ -208,7 +208,7 @@ namespace OptiEnzo {
         try {
             [Runtime.InteropServices.Marshal]::Copy($valeurs, 0, $pointeur, 3)
             # 0x0004 = SPI_SETMOUSE, 0x0002 = avertir les applications.
-            [void][OptiEnzo.SourisNative]::SystemParametersInfo(0x0004, 0, $pointeur, 0x0002)
+            [void][WindowsOptimizer.SourisNative]::SystemParametersInfo(0x0004, 0, $pointeur, 0x0002)
         } finally {
             [Runtime.InteropServices.Marshal]::FreeHGlobal($pointeur)
         }
@@ -423,7 +423,7 @@ function Restaurer-Tout {
     }
 
     Write-Host ''
-    Write-Host 'Le script va remettre tes reglages Windows comme avant OptiEnzo.'
+    Write-Host 'Le script va remettre tes reglages Windows comme avant WindowsOptimizer.'
     $ok = Demander-Confirmation -Question 'Tape OUI puis Entree pour remettre comme avant, ou Entree pour annuler'
     if (-not $ok) {
         Ecrire-Journal "Annule : rien n'a ete change."

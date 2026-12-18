@@ -17,9 +17,9 @@ Décris le problème simplement.
 - RAM :
 - Portable ou fixe :
 
-## Version d'OptiEnzo
+## Version de WindowsOptimizer
 
-Affichée dans l'app (ex. v5.3.0) :
+Affichée dans l'app (ex. v5.3.1) :
 
 ## Ce que tu as coché / cliqué
 

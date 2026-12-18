@@ -1,8 +1,8 @@
 # Sécurité
 
-## Jamais appliqué par OptiEnzo
+## Jamais appliqué par WindowsOptimizer
 
-Désactiver Windows Defender, VBS/Intégrité de la mémoire, SmartScreen, mitigations Spectre/Meltdown, Secure Boot/TPM, fichier d'échange, HPET/bcdedit, overclock, voltages, affinité CPU forcée, MSI mode forcé, P-State forcé. Ils sont expliqués dans le catalogue avec le compromis quand il est connu. Pour VBS, le bouton ouvre la Sécurité Windows : Enzo décide lui-même.
+Désactiver Windows Defender, VBS/Intégrité de la mémoire, SmartScreen, mitigations Spectre/Meltdown, Secure Boot/TPM, fichier d'échange, HPET/bcdedit, overclock, voltages, affinité CPU forcée, MSI mode forcé, P-State forcé. Ils sont expliqués dans le catalogue avec le compromis quand il est connu. Pour VBS, le bouton ouvre la Sécurité Windows : tu décides toi-même.
 
 ## Appliqué seulement avec confirmation et sauvegarde
 

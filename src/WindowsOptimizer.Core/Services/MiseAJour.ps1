@@ -7,7 +7,7 @@
 
 function Get-InfosVersionLocale {
     $infos = @{
-        Version = '5.3.0'
+        Version = '5.3.1'
         Depot   = 'enzorobert1108-glitch/WindowsOptimizer'
         Branche = 'main'
     }
@@ -68,7 +68,7 @@ function Verifier-MiseAJour {
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         $reponse = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 5 `
-            -Headers @{ 'User-Agent' = 'WindowsOptimizer-OptiEnzo' }
+            -Headers @{ 'User-Agent' = 'WindowsOptimizer' }
         $distant = $reponse.Content | ConvertFrom-Json
         if (-not $distant.version) { throw 'version.json distant sans numero de version.' }
         $resultat.VersionDistante = [string]$distant.version
@@ -135,7 +135,7 @@ function Installer-MiseAJour {
         Ecrire-Journal "Mise a jour : telechargement de $urlZip ..."
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         Invoke-WebRequest -Uri $urlZip -UseBasicParsing -TimeoutSec 120 `
-            -Headers @{ 'User-Agent' = 'WindowsOptimizer-OptiEnzo' } -OutFile $fichierZip
+            -Headers @{ 'User-Agent' = 'WindowsOptimizer' } -OutFile $fichierZip
         if (-not (Test-Path -Path $fichierZip) -or (Get-Item $fichierZip).Length -lt 1024) {
             throw 'Le fichier telecharge est vide ou trop petit.'
         }

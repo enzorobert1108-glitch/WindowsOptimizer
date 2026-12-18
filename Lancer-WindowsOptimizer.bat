@@ -1,5 +1,5 @@
 @echo off
-title WindowsOptimizer - OptiEnzo
+title WindowsOptimizer
 powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File "%~dp0src\WindowsOptimizer.WPF\WindowsOptimizer.ps1"
 if errorlevel 1 (
   echo.

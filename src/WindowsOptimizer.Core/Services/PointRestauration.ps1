@@ -10,7 +10,7 @@ function New-PointRestauration {
     }
     try {
         Enable-ComputerRestore -Drive ($env:SystemDrive + '\') -ErrorAction SilentlyContinue
-        Checkpoint-Computer -Description 'OptiEnzo avant opti' -RestorePointType 'MODIFY_SETTINGS'
+        Checkpoint-Computer -Description 'WindowsOptimizer avant optimisation' -RestorePointType 'MODIFY_SETTINGS'
         Ecrire-Journal "Point de restauration cree. Tu peux changer les reglages."
         return $true
     } catch {

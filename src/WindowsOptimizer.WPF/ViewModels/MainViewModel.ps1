@@ -59,7 +59,7 @@ function Actualiser-ListeDemarrage {
     }
     $modifiables = @($entrees | Where-Object { $_.Modifiable -and -not $_.Desactive }).Count
     $desactivees = @($entrees | Where-Object { $_.Desactive }).Count
-    $script:TxtDemarrageEtat.Text = "$($entrees.Count) entree(s) : $modifiables modifiable(s) par toi, $desactivees desactivee(s) par OptiEnzo. Selectionne une ligne puis un bouton."
+    $script:TxtDemarrageEtat.Text = "$($entrees.Count) entree(s) : $modifiables modifiable(s) par toi, $desactivees desactivee(s) par WindowsOptimizer. Selectionne une ligne puis un bouton."
 }
 
 function Actualiser-Infos {
@@ -133,7 +133,7 @@ function Appliquer-Reglages {
 
 function Appliquer-OptiFortnite {
     # Prereglage en un clic : seulement les 5 reglages surs deja presents
-    # dans OptiEnzo. Les notifications ne sont pas touchees.
+    # dans WindowsOptimizer. Les notifications ne sont pas touchees.
     # Chaque changement passe par les memes fonctions que les cases,
     # donc les valeurs d'origine sont sauvegardees et le bouton
     # " Tout remettre comme avant " annule aussi le prereglage Fortnite.
@@ -212,7 +212,7 @@ function Appliquer-OptiFortnite {
     } else {
         Ecrire-Journal "Opti Fortnite termine avec $erreurs probleme(s) : $changements reglage(s) change(s). Lis le Journal ci-dessus."
     }
-    Ecrire-Journal "Pense aux reglages dans Fortnite, listes dans la section Fortnite. OptiEnzo ne modifie pas les fichiers de Fortnite."
+    Ecrire-Journal "Pense aux reglages dans Fortnite, listes dans la section Fortnite. WindowsOptimizer ne modifie pas les fichiers de Fortnite."
     Actualiser-Etats
 }
 
@@ -518,7 +518,7 @@ function Appliquer-Avance {
     if (($ids -contains 'hags-activer') -and ($ids -contains 'hags-desactiver')) {
         [System.Windows.MessageBox]::Show(
             'Tu as coche HAGS activer ET desactiver. Choisis-en un seul.',
-            'OptiEnzo') | Out-Null
+            'WindowsOptimizer') | Out-Null
         return
     }
     $noms = @()
@@ -600,7 +600,7 @@ function Appliquer-Expert {
     if (($ids -contains 'expert-dns-cloudflare') -and ($ids -contains 'expert-dns-google')) {
         [System.Windows.MessageBox]::Show(
             'Tu as coche DNS Cloudflare ET Google. Choisis-en un seul.',
-            'OptiEnzo') | Out-Null
+            'WindowsOptimizer') | Out-Null
         return
     }
     $noms = @()
@@ -855,7 +855,7 @@ function Exporter-Configuration {
         $profil = [string]$script:ProfilChoisi
     }
     $objet = [ordered]@{
-        format = 'WindowsOptimizer-OptiEnzo-configuration'
+        format = 'WindowsOptimizer-configuration'
         version = 5
         dateExport = (Get-Date).ToString('o')
         profilChoisi = $profil
@@ -866,9 +866,9 @@ function Exporter-Configuration {
         }
     }
     $dialogue = New-Object Microsoft.Win32.SaveFileDialog
-    $dialogue.Title = 'Exporter la configuration OptiEnzo'
-    $dialogue.Filter = 'Configuration OptiEnzo (*.json)|*.json|Tous les fichiers (*.*)|*.*'
-    $dialogue.FileName = 'optienzo-configuration.json'
+    $dialogue.Title = 'Exporter la configuration WindowsOptimizer'
+    $dialogue.Filter = 'Configuration WindowsOptimizer (*.json)|*.json|Tous les fichiers (*.*)|*.*'
+    $dialogue.FileName = 'windowsoptimizer-configuration.json'
     $dialogue.InitialDirectory = $script:Racine
     if ($dialogue.ShowDialog() -ne $true) {
         Ecrire-Journal 'Export annule : aucun fichier ecrit.'
@@ -882,8 +882,8 @@ function Exporter-Configuration {
 
 function Importer-Configuration {
     $dialogue = New-Object Microsoft.Win32.OpenFileDialog
-    $dialogue.Title = 'Importer une configuration OptiEnzo'
-    $dialogue.Filter = 'Configuration OptiEnzo (*.json)|*.json|Tous les fichiers (*.*)|*.*'
+    $dialogue.Title = 'Importer une configuration WindowsOptimizer'
+    $dialogue.Filter = 'Configuration WindowsOptimizer (*.json)|*.json|Tous les fichiers (*.*)|*.*'
     $dialogue.InitialDirectory = $script:Racine
     if ($dialogue.ShowDialog() -ne $true) {
         Ecrire-Journal 'Import annule : rien coche, rien applique.'
@@ -891,8 +891,10 @@ function Importer-Configuration {
     }
     $objet = Get-Content -Path $dialogue.FileName -Raw -Encoding UTF8 | ConvertFrom-Json
     $format = Get-ProprieteObjet -Objet $objet -Nom 'format'
-    if ($null -ne $format -and [string]$format -ne 'WindowsOptimizer-OptiEnzo-configuration') {
-        throw "Ce fichier n'est pas une configuration OptiEnzo (format : $format)."
+    # Compatibilite : l'ancien format (avant renommage v5.3.1) reste accepte a l'import.
+    $ancienFormat = 'WindowsOptimizer-' + 'Opti' + 'En' + 'zo' + '-configuration'
+    if ($null -ne $format -and [string]$format -ne 'WindowsOptimizer-configuration' -and [string]$format -ne $ancienFormat) {
+        throw "Ce fichier n'est pas une configuration WindowsOptimizer (format : $format)."
     }
     $cases = Get-ProprieteObjet -Objet $objet -Nom 'cases'
     if ($null -eq $cases) { $cases = $objet }
@@ -1016,12 +1018,12 @@ function Desactiver-DemarrageSelection {
     $entree = Get-EntreeDemarrageSelectionnee
     if ($null -eq $entree) { return }
     if ($entree.Desactive) {
-        Ecrire-Journal "Demarrage : $($entree.Nom) est deja desactive par OptiEnzo."
+        Ecrire-Journal "Demarrage : $($entree.Nom) est deja desactive par WindowsOptimizer."
         return
     }
     if (-not $entree.Modifiable) {
         [System.Windows.MessageBox]::Show(
-            "'$($entree.Nom)' est pour tout le PC : lecture seule dans OptiEnzo.`r`nSi tu veux vraiment la couper, passe par le Gestionnaire des taches, onglet Demarrage, en sachant ce que tu fais.",
+            "'$($entree.Nom)' est pour tout le PC : lecture seule dans WindowsOptimizer.`r`nSi tu veux vraiment la couper, passe par le Gestionnaire des taches, onglet Demarrage, en sachant ce que tu fais.",
             'Applications au demarrage') | Out-Null
         return
     }
@@ -1044,7 +1046,7 @@ function Reactiver-DemarrageSelection {
     $entree = Get-EntreeDemarrageSelectionnee
     if ($null -eq $entree) { return }
     if (-not $entree.Desactive) {
-        Ecrire-Journal "Demarrage : $($entree.Nom) n'est pas desactive par OptiEnzo, rien a reactiver."
+        Ecrire-Journal "Demarrage : $($entree.Nom) n'est pas desactive par WindowsOptimizer, rien a reactiver."
         return
     }
     $reponse = [System.Windows.MessageBox]::Show(

@@ -1,0 +1,208 @@
+﻿WindowsOptimizer - OptiEnzo v5.1
+================================
+
+C'est quoi ?
+-----------
+Un logiciel d'opti Windows complet, en français simple.
+Rien à installer, rien à compiler.
+Chaque réglage appliqué peut être remis comme avant.
+Aucune promesse de FPS : ça dépend de ton PC et du jeu.
+
+Comment lancer
+--------------
+1. Dézippe OptiEnzo.zip.
+   Mets le dossier WindowsOptimizer sur ton Bureau ou dans Documents.
+   Évite Program Files : Windows peut bloquer l'écriture.
+2. Ouvre le dossier WindowsOptimizer.
+3. Double-clique sur Lancer-WindowsOptimizer.bat.
+
+Si Windows affiche un avertissement
+----------------------------------
+Le logiciel n'est pas signé, Windows peut prévenir.
+Ce n'est pas un virus : c'est un script PowerShell que tu peux lire.
+- Clique « Informations complémentaires ».
+- Puis « Exécuter quand même ».
+
+Comment utiliser
+----------------
+1. Clique DÉTECTER MON PC.
+   Il regarde ton processeur, ta RAM, ta carte graphique,
+   ton écran, et coche les réglages recommandés pour ton PC.
+   Il n'applique RIEN tout seul. Tu peux décocher.
+2. Clique « Créer un point de restauration ».
+   Windows demande ton accord admin : clique Oui.
+3. Lis le Diagnostic : les grosses pertes.
+   RAM lente possible (XMP/EXPO), écran 60 Hz, pilote vieux,
+   processus lourds, VBS. C'est de la lecture seule.
+4. Clique OPTI FORTNITE, ou Appliquer les réglages.
+5. Avancé et Expert : coche seulement ce que tu veux tester,
+   puis leur bouton Appliquer. Confirmation avant chaque fois.
+6. Redémarre le PC après les réglages avancés/expert.
+
+Mesurer avant / après (nouveau)
+-------------------------------
+1. Avant tes réglages : bouton LANCER LE BENCHMARK.
+   Processeur, mémoire, disque. Environ 10 secondes.
+   Résultat enregistré avec la date dans benchmarks.json.
+2. Fais tes réglages, redémarre.
+3. Relance le benchmark, puis Comparer avant / après.
+Moins de 3 % d'écart = bruit de mesure.
+C'est un test synthétique : pour les FPS, teste
+Fortnite dans la même scène avant et après.
+
+Températures, réseau, pilotes, disque
+--------------------------------------
+- Températures : si Windows ne donne rien, le logiciel
+  le dit. Il n'invente aucune valeur et ne télécharge
+  aucun outil. Conseils poussière/ventilation inclus.
+- Test réseau : câble ou Wi-Fi, ping box, 1.1.1.1,
+  8.8.8.8. Lecture seule. Le câble Ethernet reste
+  le meilleur gain réseau.
+- Pilotes : boutons vers les pages officielles
+  NVIDIA, AMD, Intel selon ton PC. Rien ne se
+  télécharge ni ne s'installe tout seul.
+- Santé du disque : place libre, SSD ou disque dur,
+  santé SMART si Windows la donne, TRIM.
+  Ne défragmente jamais un SSD.
+
+Applications au démarrage
+-------------------------
+Sélectionne une appli « pour toi, modifiable »,
+puis Désactiver. La valeur d'origine est sauvegardée,
+tu peux Réactiver ici ou tout remettre comme avant.
+Les applis « pour tout le PC » sont en lecture seule.
+Ne coupe pas l'antivirus ni les pilotes : le logiciel
+t'avertit si une entrée y ressemble.
+
+Le bouton OPTI FORTNITE
+-----------------------
+Un clic prépare Windows pour Fortnite :
+Mode Jeu, capture coupée, Performances élevées,
+souris sans accélération, transparence coupée.
+Avant d'appliquer, il montre exactement ce qui va changer.
+
+Ou le script tout seul
+----------------------
+1. Double-clique Opti-Fortnite-ToutSeul.bat.
+2. Lis la liste, tape OUI, Entrée.
+Pour annuler : Remettre-Comme-Avant.bat, tape OUI.
+Le script et l'appli partagent sauvegarde-originale.json
+à la racine du dossier WindowsOptimizer.
+Ne supprime pas ce fichier avant d'avoir remis comme avant.
+
+Réglages à faire dans Fortnite
+------------------------------
+Dans les paramètres du jeu, dans cet ordre :
+- Mode de rendu : Performance (le plus gros levier).
+- NVIDIA Reflex : On + Boost.
+- Plein écran.
+- VSync : désactivée.
+- Distance d'affichage : Proche ou Moyenne.
+- Textures : Faible.
+- Maillages (meshes) : Faible.
+- Résolution 3D : 100 %.
+- Ombres : désactivées.
+- Anticrénelage : désactivé.
+- Effets : Faible.
+- Flou de mouvement : désactivé.
+- Limite FPS : les Hz de ton écran, ou illimitée.
+OptiEnzo ne modifie pas les fichiers de Fortnite.
+
+Opti NVIDIA
+-----------
+Section Opti NVIDIA dans l'appli : bouton pour ouvrir
+le panneau, liste exacte à cocher dans Gérer les
+paramètres 3D > Paramètres globaux, bouton Copier.
+À cocher dans le panneau, 2 minutes.
+L'appli ne force pas le pilote par des trucs fragiles.
+AMD : Anti-Lag dans Adrenalin. Intel : mode performances.
+
+Opti processeur
+---------------
+Section Opti processeur : plan d'alimentation,
+Power Throttling, priorité, processus lourds, pilote
+chipset officiel Intel/AMD, XMP/EXPO, SMT à laisser
+activé, core parking à éviter, température/poussière.
+Aucun overclock, aucun voltage.
+
+Expert
+------
+Services optionnels, tâches télémétrie, debloat par
+appli, réseau, mémoire, CPU. Cases décochées, confirmation
+séparée, état d'origine sauvegardé. L'état actuel est
+affiché sous chaque case quand Windows le donne,
+sinon « inconnu » : rien n'est inventé.
+Nouveau : indexation Windows Search (WSearch) en case
+Expert (recherche de fichiers plus lente), télémétrie
+réduite AllowTelemetry = 0 (Windows peut ignorer sur
+les éditions grand public), et Nagle règle maintenant
+TcpAckFrequency=1 en plus de TCPNoDelay=1.
+Attention : Spooler coupé = plus d'imprimante.
+Bluetooth coupé = manette/casque Bluetooth coupés.
+Applis enlevées = réinstallation via Microsoft Store.
+
+Profils en un clic
+------------------
+- Profil Competitive / Faible latence : capture coupée,
+  effets visuels performances, notifications coupées,
+  plan Performances élevées, Nagle désactivé, SysMain
+  désactivé.
+- Profil Debloat léger : SysMain désactivé, indexation
+  WSearch désactivée, AllowTelemetry = 0, DiagTrack
+  désactivé.
+Avant d'appliquer, le logiciel montre exactement ce
+qui va changer et ce qui est déjà fait. Si un élément
+échoue, les autres continuent et le Journal le dit.
+Tout remettre comme avant annule aussi les profils.
+
+Exporter / importer ta configuration
+------------------------------------
+Exporter écrit un fichier JSON avec les cases cochées
+(base, avancé, expert) et le profil choisi. Aucun
+secret dedans.
+Importer relit ce fichier, coche les réglages connus,
+ignore les inconnus en le disant, et n'applique RIEN
+tout seul : vérifie puis clique Appliquer.
+
+Mises à jour
+------------
+Bouton « Vérifier les mises à jour » dans l'appli.
+Au lancement, vérification discrète : journal et texte
+seulement, aucun téléchargement tout seul.
+Si une nouvelle version existe, le logiciel demande
+ton accord avant de télécharger quoi que ce soit.
+Ancienne version gardée dans un dossier
+backup-avant-maj avec la date. Tes données sont
+préservées : sauvegarde-originale.json, benchmarks.json,
+configuration exportée, demarrage-desactive, journal.
+Si ça échoue, l'ancienne version est restaurée.
+Limite : si le dépôt GitHub est privé ou pas encore
+accessible, mise à jour auto impossible sans le
+rendre public. Aucun token demandé.
+
+Tout remettre comme avant
+-------------------------
+Bouton « Tout remettre comme avant » dans l'appli :
+il restaure base + avancé + expert + démarrage.
+Le script Remettre-Comme-Avant.bat restaure la base
+Fortnite ; s'il trouve de l'avancé/expert, il te dit
+d'utiliser le bouton dans l'appli et garde la sauvegarde.
+
+Ce que OptiEnzo ne fait jamais
+------------------------------
+- Couper Defender, VBS, SmartScreen, Spectre/Meltdown.
+- Couper Secure Boot ou TPM.
+- Supprimer le fichier d'échange, forcer HPET.
+- Overclock, voltages, affinité CPU forcée.
+- Télécharger des outils externes.
+Tout ça est expliqué dans le Catalogue complet,
+avec le compromis quand il est connu.
+Pour VBS, le bouton Sécurité Windows te laisse décider.
+
+Un souci ?
+----------
+Lis le Journal en bas de la fenêtre.
+Gros souci Windows : point de restauration,
+cherche « Récupération » dans le menu Démarrer.
+Docs dans le dossier docs : recherches, sécurité,
+annuler, catalogue complet.

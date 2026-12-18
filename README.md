@@ -1,0 +1,64 @@
+# WindowsOptimizer (OptiEnzo v5.1)
+
+Logiciel d'opti Windows complet, en français simple, prêt en double-clic.
+Rien à installer, rien à compiler : lanceur PowerShell/WPF natif Windows.
+Ce n'est pas un .exe compilé, c'est un script lisible avec interface graphique.
+
+## Lancer
+
+1. Dézippe, mets le dossier `WindowsOptimizer` sur le Bureau ou dans Documents.
+2. Double-clique `Lancer-WindowsOptimizer.bat`.
+3. Clique **DÉTECTER MON PC**, crée le point de restauration, vérifie les cases, puis Appliquer. La détection n'applique rien toute seule.
+4. Fortnite sans l'appli : `Opti-Fortnite-ToutSeul.bat`. Annuler : `Remettre-Comme-Avant.bat` ou le bouton dans l'appli.
+
+Si Windows affiche un avertissement (script non signé) : « Informations complémentaires » puis « Exécuter quand même ».
+
+## Fonctionnalités
+
+- **Détection auto** : processeur, cœurs/threads, portable/fixe, RAM/vitesse/barrettes, GPU + vendeur + pilote, Hz écran, Windows, disque. Résumé « Ton PC : ... », problèmes détectés, cases recommandées cochées sans rien appliquer.
+- **Diagnostic grosses pertes** (lecture seule) : XMP/EXPO possible, écran 60 Hz, pilote vieux, processus lourds, VBS, guide BIOS.
+- **Base** : Mode Jeu, capture, plan performances, souris, transparence, notifications.
+- **Fortnite** : gros bouton préréglage + liste jeu corrigée (Performance, Reflex On + Boost, distance Proche/Moyenne) + script tout seul.
+- **Avancé à tester** : HAGS on/off, plan Performances optimales, effets visuels, USB/PCIe, Win32PrioritySeparation=40, Power Throttling Fortnite, MPO.
+- **Opti NVIDIA** guidé : détection, bouton panneau, liste exacte des paramètres 3D globaux, copie presse-papiers. Équivalents AMD/Intel affichés.
+- **Opti processeur** : plan, throttling, priorité, processus, chipset, XMP/EXPO, SMT, core parking à éviter, température.
+- **Expert** (confirmation séparée, état actuel affiché sous chaque case quand Windows le donne, sinon « inconnu ») : interface, services optionnels dont indexation Windows Search (WSearch, recherche de fichiers plus lente), télémétrie réduite AllowTelemetry = 0 (Windows peut ignorer sur les éditions grand public) et DiagTrack, tâches télémétrie, debloat par appli, réseau (Nagle TcpAckFrequency=1 + TCPNoDelay=1, throttling, économie carte, DNS), mémoire (compression, purge standby), CPU (core parking, throttling global, MMCSS=10, timer global).
+- **Profils en un clic** : Competitive / Faible latence (capture, effets visuels, notifications, plan performances, Nagle, SysMain) et Debloat léger (SysMain, WSearch, AllowTelemetry, DiagTrack), confirmation listant exactement ce qui change et ce qui est déjà fait, échec d’un élément journalisé sans bloquer les autres.
+- **Export / import de configuration** : JSON des cases cochées base/avancé/expert + profil choisi, aucun secret ; l’import coche seulement les ids connus, ignore les inconnus en le disant, et n’applique rien tout seul.
+- **Benchmark avant/après** : test processeur, mémoire et disque (fichier temporaire de 64 Mo supprimé après), résultats datés dans `benchmarks.json`, comparaison avant/après. Synthétique : ne remplace pas les FPS en jeu.
+- **Températures** : lecture seule via les sources Windows disponibles, « non disponible sur ce PC » proprement si absent, seuils et conseils poussière/ventilation. Aucune valeur inventée, aucun téléchargement.
+- **Test réseau** : Ethernet/Wi-Fi, ping box + 1.1.1.1 + 8.8.8.8, verdict simple, conseil câble. Lecture seule, aucun changement sans la case DNS Expert.
+- **Gestionnaire de démarrage** : désactiver/réactiver tes entrées HKCU et raccourcis Startup utilisateur avec sauvegarde et confirmation ; HKLM et raccourcis communs en lecture seule ; avertissement renforcé pour pilotes/antivirus.
+- **Pilotes officiels** : boutons NVIDIA/AMD/Intel selon le matériel détecté, rappel chipset. Pages officielles seulement, aucun téléchargement automatique.
+- **Santé du disque** : place libre, SSD/HDD, SMART résumé si disponible, TRIM, alerte disque presque plein, bouton vers l'outil Windows. Aucune défragmentation forcée sur SSD.
+- **Catalogue complet** (94 entrées) généré depuis `src/Resources/tweaks.json` : appliqué / guidé / lecture seule / refusé, avec impact et risque.
+- **Mise à jour automatique** : `version.json` à la racine (version 5.1.0, dépôt `enzorobert1108-glitch/WindowsOptimizer`), bouton **Vérifier les mises à jour** + vérification discrète au lancement (journal/texte, aucun popup, timeout court). Confirmation avant tout téléchargement, zip GitHub téléchargé seulement si une version plus récente existe, ancienne version gardée dans un dossier `backup-avant-maj-<date>`, données préservées (`sauvegarde-originale.json`, `benchmarks.json`, configuration exportée, `demarrage-desactive`, journal), restauration automatique de l'ancienne version si ça échoue, relance proposée. Jamais forcée ni silencieuse. **Limite : dépôt privé ou pas encore accessible = mise à jour auto impossible sans le rendre public** ; aucun token n'est demandé ni stocké.
+- **Restauration** : valeurs d'origine sauvegardées avant changement, « Tout remettre comme avant » couvre base + avancé + expert + démarrage.
+
+Jamais appliqué : Defender, VBS, SmartScreen, mitigations, Secure Boot/TPM, fichier d'échange, HPET, overclock/voltages. Voir `docs/securite.md`.
+
+## Structure
+
+```
+WindowsOptimizer/
+├── Lancer-WindowsOptimizer.bat
+├── Opti-Fortnite-ToutSeul.bat
+├── Remettre-Comme-Avant.bat
+├── version.json
+├── README.md
+├── LISEZ-MOI.txt
+├── docs/ (recherches, securite, annuler, catalogue)
+└── src/
+    ├── WindowsOptimizer.WPF/ (Views/MainWindow.xaml, ViewModels, Models, Commands, Services)
+    ├── WindowsOptimizer.Core/ (Tweaks, Repositories, Services, Models, Categories, Profiles, Utils)
+    └── Resources/tweaks.json
+```
+
+L'interface charge réellement `Views/MainWindow.xaml` et lit `src/Resources/tweaks.json`
+pour les noms, explications, impacts, la liste NVIDIA, les cases Expert et le catalogue,
+avec textes de secours si le JSON est illisible. Le profil Fortnite est dans
+`src/WindowsOptimizer.Core/Profiles/Fortnite.json`, lu par l'appli et le script tout seul.
+
+## Limites honnêtes
+
+Codé et contrôlé (JSON/XAML valides, contrôles, équilibres, scan), mais pas testé sur un vrai Windows ni contre le vrai dépôt tant qu'il n'existe pas / n'est pas public : le premier lancement est le vrai test. Aucune promesse de FPS.

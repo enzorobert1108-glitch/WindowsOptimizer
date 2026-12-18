@@ -1,0 +1,25 @@
+{
+  "nom": "Fortnite",
+  "reglagesWindows": [
+    "mode-jeu",
+    "capture",
+    "plan-performances",
+    "souris",
+    "transparence"
+  ],
+  "reglagesJeu": [
+    "Mode de rendu : Performance (le plus gros levier)",
+    "NVIDIA Reflex : On + Boost",
+    "Plein écran",
+    "VSync : désactivée",
+    "Distance d’affichage : Proche ou Moyenne",
+    "Textures : Faible",
+    "Maillages (meshes) : Faible",
+    "Résolution 3D : 100 %",
+    "Ombres : désactivées",
+    "Anticrénelage : désactivé",
+    "Effets : Faible",
+    "Flou de mouvement : désactivé",
+    "Limite FPS : les Hz de ton écran, ou illimitée"
+  ]
+}

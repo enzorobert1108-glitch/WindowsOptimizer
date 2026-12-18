@@ -1,5 +1,5 @@
-﻿# Registre : lecture, ecriture, photo des valeurs.
-# ---------- Registre : lire, écrire, remettre comme avant ----------
+# Registre : lecture, ecriture, photo des valeurs.
+# ---------- Registre : lire, ecrire, remettre comme avant ----------
 
 function Get-ValeurRegistre {
     param([string]$Chemin, [string]$Nom)

@@ -1,4 +1,4 @@
-﻿# Chargement de src/Resources/tweaks.json et du profil Fortnite.
+# Chargement de src/Resources/tweaks.json et du profil Fortnite.
 # Si la lecture echoue, l'interface garde les textes de secours du XAML.
 function Lire-DefinitionsTweaks {
     $chemin = Join-Path $script:Racine 'src\Resources\tweaks.json'

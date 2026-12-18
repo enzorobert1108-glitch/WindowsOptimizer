@@ -1,4 +1,4 @@
-﻿# Journal affiche dans l'interface + test admin.
+# Journal affiche dans l'interface + test admin.
 function Ecrire-Journal {
     param([string]$Message)
     $heure = Get-Date -Format 'HH:mm:ss'

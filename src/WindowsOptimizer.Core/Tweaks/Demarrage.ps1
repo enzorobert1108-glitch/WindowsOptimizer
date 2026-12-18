@@ -1,4 +1,4 @@
-﻿# Gestionnaire de demarrage v4 : HKCU et raccourcis utilisateur modifiables
+# Gestionnaire de demarrage v4 : HKCU et raccourcis utilisateur modifiables
 # de facon reversible (sauvegarde avant), HKLM et raccourcis communs en
 # lecture seule. Confirmation avant chaque changement.
 
@@ -7,7 +7,7 @@ $script:CheminRunHKCU = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 function Test-EntreeDemarrageCritique {
     param([string]$Nom, [string]$Commande)
     $texte = ($Nom + ' ' + $Commande)
-    return ($texte -match 'defender|antivirus|security|sécurité|securite|realtek|audio|nvidia|amd|intel|logitech|razer|corsair|synapse|onedrive|windows')
+    return ($texte -match 'defender|antivirus|security|securite|securite|realtek|audio|nvidia|amd|intel|logitech|razer|corsair|synapse|onedrive|windows')
 }
 
 function Get-CleSauvegardeDemarrage {
@@ -96,7 +96,7 @@ function Get-EntreesDemarrage {
                     Nom = $nom; Source = 'Desactive'; Commande = [string]$info['Valeur']
                     Modifiable = $true; Desactive = $true; Critique = $false
                     CleSauvegarde = $cle
-                    Affichage = "$nom  (DÉSACTIVÉ par OptiEnzo, réactivable)"
+                    Affichage = "$nom  (DESACTIVE par OptiEnzo, reactivable)"
                 }
             }
         }
@@ -107,7 +107,7 @@ function Get-EntreesDemarrage {
 function Disable-EntreeDemarrage {
     param($Entree)
     if (-not $Entree.Modifiable -or $Entree.Desactive) {
-        throw "Cette entrée est en lecture seule ou déjà désactivée."
+        throw "Cette entree est en lecture seule ou deja desactivee."
     }
     if ($Entree.Source -eq 'HKCU') {
         $typeValeur = 'String'
@@ -123,7 +123,7 @@ function Disable-EntreeDemarrage {
             }
         }
         Remove-ItemProperty -Path $script:CheminRunHKCU -Name $Entree.Nom -ErrorAction Stop
-        return "Démarrage désactivé : $($Entree.Nom). Valeur sauvegardée, réactivable ici ou avec Tout remettre comme avant."
+        return "Demarrage desactive : $($Entree.Nom). Valeur sauvegardee, reactivable ici ou avec Tout remettre comme avant."
     }
     if ($Entree.Source -eq 'RaccourciUtilisateur') {
         $dossier = Get-DossierDemarrageDesactive
@@ -133,7 +133,7 @@ function Disable-EntreeDemarrage {
         $nomFichier = Split-Path -Leaf $Entree.Fichier
         $destination = Join-Path $dossier $nomFichier
         if (Test-Path -Path $destination) {
-            throw "Un raccourci du même nom est déjà dans demarrage-desactive, je ne touche à rien."
+            throw "Un raccourci du meme nom est deja dans demarrage-desactive, je ne touche a rien."
         }
         $cle = Get-CleSauvegardeDemarrage -Prefixe 'raccourci' -Nom $nomFichier
         Sauvegarder-OriginalFusion -Cle 'Demarrage' -SousValeurs @{
@@ -144,24 +144,24 @@ function Disable-EntreeDemarrage {
             }
         }
         Move-Item -Path $Entree.Fichier -Destination $destination -ErrorAction Stop
-        return "Démarrage désactivé : $($Entree.Nom). Raccourci déplacé dans demarrage-desactive, réactivable ici ou avec Tout remettre comme avant."
+        return "Demarrage desactive : $($Entree.Nom). Raccourci deplace dans demarrage-desactive, reactivable ici ou avec Tout remettre comme avant."
     }
-    throw "Source de démarrage inconnue : $($Entree.Source)"
+    throw "Source de demarrage inconnue : $($Entree.Source)"
 }
 
 function Enable-EntreeDemarrage {
     param($Entree)
     if (-not $Entree.Desactive) {
-        throw "Cette entrée n'est pas désactivée par OptiEnzo."
+        throw "Cette entree n'est pas desactivee par OptiEnzo."
     }
     $sauvegarde = Lire-Sauvegarde
     if (-not $sauvegarde.ContainsKey('Demarrage')) {
-        throw "Aucune sauvegarde de démarrage trouvée."
+        throw "Aucune sauvegarde de demarrage trouvee."
     }
     $info = $sauvegarde['Demarrage'][$Entree.CleSauvegarde]
-    if ($null -eq $info) { throw "Entrée introuvable dans la sauvegarde." }
+    if ($null -eq $info) { throw "Entree introuvable dans la sauvegarde." }
     Restore-EntreeDemarrage -Info $info
-    return "Démarrage réactivé : $($Entree.Nom)."
+    return "Demarrage reactive : $($Entree.Nom)."
 }
 
 function Restore-EntreeDemarrage {
@@ -178,7 +178,7 @@ function Restore-EntreeDemarrage {
         $origine = [string]$Info['Origine']
         if (Test-Path -Path $destination) {
             if (Test-Path -Path $origine) {
-                throw "Le raccourci existe déjà à sa place d'origine, je ne l'écrase pas."
+                throw "Le raccourci existe deja a sa place d'origine, je ne l'ecrase pas."
             }
             $dossierOrigine = Split-Path -Parent $origine
             if (-not (Test-Path -Path $dossierOrigine)) {
@@ -188,7 +188,7 @@ function Restore-EntreeDemarrage {
         }
         return
     }
-    throw "Type d'entrée de démarrage inconnu : $($Info['Type'])"
+    throw "Type d'entree de demarrage inconnu : $($Info['Type'])"
 }
 
 function Restore-Demarrage {

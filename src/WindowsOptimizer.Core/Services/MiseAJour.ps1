@@ -1,13 +1,13 @@
-﻿# Mise à jour depuis GitHub (auto-update).
-# Regles : jamais forcee, jamais silencieuse. Vérification en lecture seule,
-# confirmation d'Enzo avant tout téléchargement, backup date de l'ancienne
-# version, données utilisateur préservées, retour arriere si ca echoue.
-# Dépôt privé : GitHub repond 404 sans authentification. On le dit
+# Mise a jour depuis GitHub (auto-update).
+# Regles : jamais forcee, jamais silencieuse. Verification en lecture seule,
+# confirmation d'Enzo avant tout telechargement, backup date de l'ancienne
+# version, donnees utilisateur preservees, retour arriere si ca echoue.
+# Depot prive : GitHub repond 404 sans authentification. On le dit
 # simplement, on ne demande aucun token et on ne stocke aucun secret.
 
 function Get-InfosVersionLocale {
     $infos = @{
-        Version = '5.1.0'
+        Version = '5.1.1'
         Depot   = 'enzorobert1108-glitch/WindowsOptimizer'
         Branche = 'main'
     }
@@ -70,12 +70,12 @@ function Verifier-MiseAJour {
         $reponse = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 5 `
             -Headers @{ 'User-Agent' = 'WindowsOptimizer-OptiEnzo' }
         $distant = $reponse.Content | ConvertFrom-Json
-        if (-not $distant.version) { throw 'version.json distant sans numéro de version.' }
+        if (-not $distant.version) { throw 'version.json distant sans numero de version.' }
         $resultat.VersionDistante = [string]$distant.version
         $vLocale = ConvertTo-VersionComparable $local.Version
         $vDistante = ConvertTo-VersionComparable ([string]$distant.version)
         if ($null -eq $vLocale -or $null -eq $vDistante) {
-            $resultat.Message = "Version illisible (locale $($local.Version), distante $($distant.version)) : mise à jour non proposee."
+            $resultat.Message = "Version illisible (locale $($local.Version), distante $($distant.version)) : mise a jour non proposee."
             return $resultat
         }
         if ($vDistante -gt $vLocale) {
@@ -83,46 +83,46 @@ function Verifier-MiseAJour {
             $resultat.Message = "Nouvelle version disponible : $($local.Version) -> $($distant.version)."
         } else {
             $resultat.Etat = 'a-jour'
-            $resultat.Message = "Tu as déjà la dernière version ($($local.Version))."
+            $resultat.Message = "Tu as deja la derniere version ($($local.Version))."
         }
     } catch {
         $code = $null
         try { $code = [int]$_.Exception.Response.StatusCode } catch { }
         if ($code -eq 404 -or $code -eq 401 -or $code -eq 403) {
             $resultat.Etat = 'inaccessible'
-            $resultat.Message = "Dépôt privé ou pas encore accessible : mise à jour auto impossible sans le rendre public. Aucun token n'est demandé, rien n'est téléchargé."
+            $resultat.Message = "Depot prive ou pas encore accessible : mise a jour auto impossible sans le rendre public. Aucun token n'est demande, rien n'est telecharge."
         } else {
             $resultat.Etat = 'erreur'
-            $resultat.Message = "Vérification impossible pour le moment (réseau ou GitHub). Rien n'a ete change. Détail : $($_.Exception.Message)"
+            $resultat.Message = "Verification impossible pour le moment (reseau ou GitHub). Rien n'a ete change. Detail : $($_.Exception.Message)"
         }
     }
     return $resultat
 }
 
 function Verifier-MiseAJourAuLancement {
-    # Vérification discrete : journal + texte dans la section, aucun popup,
-    # aucun téléchargement. Enzo clique le bouton s'il veut installer.
+    # Verification discrete : journal + texte dans la section, aucun popup,
+    # aucun telechargement. Enzo clique le bouton s'il veut installer.
     try {
         $r = Verifier-MiseAJour
         if ($r.Etat -eq 'nouvelle') {
-            Set-EtatMaj "Nouvelle version disponible : $($r.VersionLocale) -> $($r.VersionDistante). Clique « Vérifier les mises a jour » pour l'installer, rien ne se fera sans ton accord."
-            Ecrire-Journal "Mise à jour disponible : $($r.VersionLocale) -> $($r.VersionDistante). Rien n'est installe sans confirmation."
+            Set-EtatMaj "Nouvelle version disponible : $($r.VersionLocale) -> $($r.VersionDistante). Clique " Verifier les mises a jour " pour l'installer, rien ne se fera sans ton accord."
+            Ecrire-Journal "Mise a jour disponible : $($r.VersionLocale) -> $($r.VersionDistante). Rien n'est installe sans confirmation."
         } elseif ($r.Etat -eq 'a-jour') {
-            Set-EtatMaj "Version $($r.VersionLocale) : c'est la dernière."
-            Ecrire-Journal "Mise à jour : version $($r.VersionLocale), déjà à jour."
+            Set-EtatMaj "Version $($r.VersionLocale) : c'est la derniere."
+            Ecrire-Journal "Mise a jour : version $($r.VersionLocale), deja a jour."
         } else {
-            Set-EtatMaj "Version $($r.VersionLocale). Vérification auto : $($r.Message)"
-            Ecrire-Journal "Mise à jour au lancement : $($r.Message)"
+            Set-EtatMaj "Version $($r.VersionLocale). Verification auto : $($r.Message)"
+            Ecrire-Journal "Mise a jour au lancement : $($r.Message)"
         }
     } catch {
-        Ecrire-Journal "Mise à jour au lancement : vérification ignoree. $($_.Exception.Message)"
+        Ecrire-Journal "Mise a jour au lancement : verification ignoree. $($_.Exception.Message)"
     }
 }
 
 function Installer-MiseAJour {
-    param([hashtable]$Vérification)
-    $depot = $Vérification.Depot
-    $branche = $Vérification.Branche
+    param([hashtable]$Verification)
+    $depot = $Verification.Depot
+    $branche = $Verification.Branche
     $urlZip = "https://github.com/$depot/archive/refs/heads/$branche.zip"
     $horodatage = Get-Date -Format 'yyyyMMdd-HHmmss'
     $dossierTemp = Join-Path $env:TEMP "WindowsOptimizer-maj-$horodatage"
@@ -132,12 +132,12 @@ function Installer-MiseAJour {
     $deplaces = @()
     $remplacementCommence = $false
     try {
-        Ecrire-Journal "Mise à jour : téléchargement de $urlZip ..."
+        Ecrire-Journal "Mise a jour : telechargement de $urlZip ..."
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         Invoke-WebRequest -Uri $urlZip -UseBasicParsing -TimeoutSec 120 `
             -Headers @{ 'User-Agent' = 'WindowsOptimizer-OptiEnzo' } -OutFile $fichierZip
         if (-not (Test-Path -Path $fichierZip) -or (Get-Item $fichierZip).Length -lt 1024) {
-            throw 'Le fichier téléchargé est vide ou trop petit.'
+            throw 'Le fichier telecharge est vide ou trop petit.'
         }
         New-Item -ItemType Directory -Path $dossierTemp -Force | Out-Null
         Expand-Archive -Path $fichierZip -DestinationPath $dossierTemp -Force
@@ -154,17 +154,17 @@ function Installer-MiseAJour {
             }
         }
         if ($null -eq $source) {
-            throw "Le zip téléchargé ne contient pas WindowsOptimizer (version.json ou lanceur introuvable). Rien n'a ete change."
+            throw "Le zip telecharge ne contient pas WindowsOptimizer (version.json ou lanceur introuvable). Rien n'a ete change."
         }
         $versionTelechargee = (Get-Content -Path (Join-Path $source 'version.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
-        $vLocale = ConvertTo-VersionComparable $Vérification.VersionLocale
+        $vLocale = ConvertTo-VersionComparable $Verification.VersionLocale
         $vNouvelle = ConvertTo-VersionComparable ([string]$versionTelechargee)
         if ($null -eq $vNouvelle -or $vNouvelle -le $vLocale) {
-            throw "La version téléchargée ($versionTelechargee) n'est pas plus récente que la tienne ($($Vérification.VersionLocale)). Rien n'a ete change."
+            throw "La version telechargee ($versionTelechargee) n'est pas plus recente que la tienne ($($Verification.VersionLocale)). Rien n'a ete change."
         }
 
         # Backup date : on DEPLACE l'ancien programme dedans, donc le retour
-        # arriere est un simple deplacement inverse. Les données utilisateur
+        # arriere est un simple deplacement inverse. Les donnees utilisateur
         # (sauvegarde, benchmarks, configuration, demarrage-desactive,
         # journal, anciens backups) ne sont jamais touchees.
         New-Item -ItemType Directory -Path $dossierBackup -Force | Out-Null
@@ -182,10 +182,10 @@ function Installer-MiseAJour {
         if (-not (Test-Path -Path (Join-Path $script:Racine 'version.json')) -or
             -not (Test-Path -Path (Join-Path $script:Racine 'Lancer-WindowsOptimizer.bat')) -or
             -not (Test-Path -Path (Join-Path $script:Racine 'src\WindowsOptimizer.WPF\WindowsOptimizer.ps1'))) {
-            throw "La nouvelle version semble incomplète apres copie."
+            throw "La nouvelle version semble incomplete apres copie."
         }
-        Ecrire-Journal "Mise à jour installée : $($Vérification.VersionLocale) -> $versionTelechargee. Ancienne version gardee dans $nomBackup. Tes données (sauvegarde-originale.json, benchmarks.json, configuration, demarrage-desactive, journal) sont préservées."
-        Set-EtatMaj "Mise à jour installée : $($Vérification.VersionLocale) -> $versionTelechargee. Ancienne version dans le dossier $nomBackup."
+        Ecrire-Journal "Mise a jour installee : $($Verification.VersionLocale) -> $versionTelechargee. Ancienne version gardee dans $nomBackup. Tes donnees (sauvegarde-originale.json, benchmarks.json, configuration, demarrage-desactive, journal) sont preservees."
+        Set-EtatMaj "Mise a jour installee : $($Verification.VersionLocale) -> $versionTelechargee. Ancienne version dans le dossier $nomBackup."
         return $true
     } catch {
         $messageErreur = $_.Exception.Message
@@ -203,15 +203,15 @@ function Installer-MiseAJour {
                         Move-Item -Path $ancien -Destination $script:Racine -Force
                     }
                 }
-                Ecrire-Journal "Mise à jour échouée, ancienne version restaurée depuis $nomBackup. Détail : $messageErreur"
-                Set-EtatMaj "Mise à jour échouée : ton ancienne version a ete restaurée, rien n'est casse. Backup : $nomBackup."
+                Ecrire-Journal "Mise a jour echouee, ancienne version restauree depuis $nomBackup. Detail : $messageErreur"
+                Set-EtatMaj "Mise a jour echouee : ton ancienne version a ete restauree, rien n'est casse. Backup : $nomBackup."
             } catch {
-                Ecrire-Journal "Mise à jour échouée ET restauration automatique incomplète. Ton ancienne version est dans le dossier $nomBackup : recopie son contenu a la racine de WindowsOptimizer. Détail : $messageErreur / $($_.Exception.Message)"
-                Set-EtatMaj "Mise à jour échouée. Ancienne version dans le dossier $nomBackup, a recopier a la racine si le logiciel ne se lance plus."
+                Ecrire-Journal "Mise a jour echouee ET restauration automatique incomplete. Ton ancienne version est dans le dossier $nomBackup : recopie son contenu a la racine de WindowsOptimizer. Detail : $messageErreur / $($_.Exception.Message)"
+                Set-EtatMaj "Mise a jour echouee. Ancienne version dans le dossier $nomBackup, a recopier a la racine si le logiciel ne se lance plus."
             }
         } else {
-            Ecrire-Journal "Mise à jour annulée avant tout changement : $messageErreur"
-            Set-EtatMaj "Mise à jour non installée, rien n'a ete change. $messageErreur"
+            Ecrire-Journal "Mise a jour annulee avant tout changement : $messageErreur"
+            Set-EtatMaj "Mise a jour non installee, rien n'a ete change. $messageErreur"
         }
         return $false
     } finally {
@@ -221,51 +221,51 @@ function Installer-MiseAJour {
 }
 
 function Verifier-EtProposerMiseAJour {
-    Set-EtatMaj 'Vérification en cours...'
-    Ecrire-Journal 'Mise à jour : vérification sur GitHub...'
+    Set-EtatMaj 'Verification en cours...'
+    Ecrire-Journal 'Mise a jour : verification sur GitHub...'
     $r = Verifier-MiseAJour
-    Ecrire-Journal "Mise à jour : $($r.Message)"
+    Ecrire-Journal "Mise a jour : $($r.Message)"
     Set-EtatMaj $r.Message
     if ($r.Etat -ne 'nouvelle') {
-        [System.Windows.MessageBox]::Show($r.Message, 'Mise à jour WindowsOptimizer') | Out-Null
+        [System.Windows.MessageBox]::Show($r.Message, 'Mise a jour WindowsOptimizer') | Out-Null
         return
     }
     $question = "Nouvelle version disponible.`r`n`r`n" +
         "Ta version : $($r.VersionLocale)`r`n" +
         "Nouvelle version : $($r.VersionDistante)`r`n`r`n" +
-        "Si tu acceptes : téléchargement depuis GitHub ($($r.Depot)), " +
-        "ancienne version gardée dans un dossier backup date, et tes données " +
-        "sont préservées (sauvegarde-originale.json, benchmarks.json, " +
+        "Si tu acceptes : telechargement depuis GitHub ($($r.Depot)), " +
+        "ancienne version gardee dans un dossier backup date, et tes donnees " +
+        "sont preservees (sauvegarde-originale.json, benchmarks.json, " +
         "configuration exportee, demarrage-desactive, journal).`r`n`r`n" +
         "Installer maintenant ?"
     $reponse = [System.Windows.MessageBox]::Show(
-        $question, 'Mise à jour WindowsOptimizer',
+        $question, 'Mise a jour WindowsOptimizer',
         [System.Windows.MessageBoxButton]::YesNo,
         [System.Windows.MessageBoxImage]::Question)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {
-        Ecrire-Journal 'Mise à jour refusée : rien téléchargé, rien change.'
-        Set-EtatMaj "Mise à jour $($r.VersionDistante) disponible, non installée. Tu gardes la $($r.VersionLocale)."
+        Ecrire-Journal 'Mise a jour refusee : rien telecharge, rien change.'
+        Set-EtatMaj "Mise a jour $($r.VersionDistante) disponible, non installee. Tu gardes la $($r.VersionLocale)."
         return
     }
-    $ok = Installer-MiseAJour -Vérification $r
+    $ok = Installer-MiseAJour -Verification $r
     if (-not $ok) {
         [System.Windows.MessageBox]::Show(
-            "La mise à jour n'a pas reussi. Ton ancienne version est toujours la, lis le Journal pour le détail.",
-            'Mise à jour WindowsOptimizer') | Out-Null
+            "La mise a jour n'a pas reussi. Ton ancienne version est toujours la, lis le Journal pour le detail.",
+            'Mise a jour WindowsOptimizer') | Out-Null
         return
     }
     $relancer = [System.Windows.MessageBox]::Show(
-        "Mise à jour installée : $($r.VersionLocale) -> $($r.VersionDistante).`r`n`r`nRelancer WindowsOptimizer maintenant ?",
-        'Mise à jour WindowsOptimizer',
+        "Mise a jour installee : $($r.VersionLocale) -> $($r.VersionDistante).`r`n`r`nRelancer WindowsOptimizer maintenant ?",
+        'Mise a jour WindowsOptimizer',
         [System.Windows.MessageBoxButton]::YesNo,
         [System.Windows.MessageBoxImage]::Information)
     if ($relancer -eq [System.Windows.MessageBoxResult]::Yes) {
         $lanceur = Join-Path $script:Racine 'src\WindowsOptimizer.WPF\WindowsOptimizer.ps1'
         Start-Process -FilePath 'powershell.exe' -ArgumentList @(
             '-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', "`"$lanceur`"")
-        Ecrire-Journal 'Mise à jour : relance de la nouvelle version.'
+        Ecrire-Journal 'Mise a jour : relance de la nouvelle version.'
         if ($null -ne $script:Fenetre) { $script:Fenetre.Close() }
     } else {
-        Ecrire-Journal 'Mise à jour installée. Ferme et rouvre WindowsOptimizer pour utiliser la nouvelle version.'
+        Ecrire-Journal 'Mise a jour installee. Ferme et rouvre WindowsOptimizer pour utiliser la nouvelle version.'
     }
 }

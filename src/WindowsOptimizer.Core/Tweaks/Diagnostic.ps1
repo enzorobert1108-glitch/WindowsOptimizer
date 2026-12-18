@@ -1,4 +1,4 @@
-﻿# Lecture seule : infos PC, demarrage, fichiers temporaires.
+# Lecture seule : infos PC, demarrage, fichiers temporaires.
 # ---------- Tableau de bord (lecture seule) ----------
 
 function Get-InfosPC {
@@ -14,8 +14,8 @@ function Get-InfosPC {
     try {
         $ram = (Get-CimInstance -ClassName Win32_ComputerSystem).TotalPhysicalMemory
         $ramGo = [math]::Round($ram / 1GB, 1)
-        $lignes += "Mémoire RAM : $ramGo Go"
-    } catch { $lignes += "Mémoire RAM : inconnue" }
+        $lignes += "Memoire RAM : $ramGo Go"
+    } catch { $lignes += "Memoire RAM : inconnue" }
     try {
         $cartes = @(Get-CimInstance -ClassName Win32_VideoController |
             Where-Object { $_.Name -and $_.Name -notmatch 'Basic|Remote' })
@@ -38,7 +38,7 @@ function Get-InfosPC {
     return ($lignes -join "`r`n")
 }
 
-# ---------- Applications au démarrage (lecture seule) ----------
+# ---------- Applications au demarrage (lecture seule) ----------
 
 function Get-AppsDemarrage {
     $liste = @()
@@ -65,11 +65,11 @@ function Get-AppsDemarrage {
         if (Test-Path -Path $dossier) {
             Get-ChildItem -Path $dossier -File -ErrorAction SilentlyContinue |
                 Where-Object { $_.Name -ne 'desktop.ini' } |
-                ForEach-Object { $liste += "$($_.BaseName)  (raccourci au démarrage)" }
+                ForEach-Object { $liste += "$($_.BaseName)  (raccourci au demarrage)" }
         }
     }
     if ($liste.Count -eq 0) {
-        $liste += "Aucune application trouvée au démarrage."
+        $liste += "Aucune application trouvee au demarrage."
     }
     return $liste
 }
@@ -97,22 +97,22 @@ function Get-TailleTemp {
 
 function Clear-TempUtilisateur {
     $dossierTemp = [System.IO.Path]::GetFullPath($env:TEMP)
-    # Sécurité : on ne touche jamais à la racine d'un disque.
+    # Securite : on ne touche jamais a la racine d'un disque.
     if ($dossierTemp.Length -le 3) {
-        Ecrire-Journal "Nettoyage annulé : le dossier temporaire semble bizarre."
+        Ecrire-Journal "Nettoyage annule : le dossier temporaire semble bizarre."
         return
     }
     $tailleAvant = Get-TailleTemp
     $reponse = [System.Windows.MessageBox]::Show(
         ("Nettoyer les fichiers temporaires ?`r`n`r`n" +
          "Taille : " + (Format-Taille -Octets $tailleAvant) + "`r`n" +
-         "Seul ton dossier temporaire est touché :`r`n$dossierTemp`r`n`r`n" +
-         "Les fichiers en cours d'utilisation sont ignorés."),
+         "Seul ton dossier temporaire est touche :`r`n$dossierTemp`r`n`r`n" +
+         "Les fichiers en cours d'utilisation sont ignores."),
         'OptiEnzo',
         [System.Windows.MessageBoxButton]::YesNo,
         [System.Windows.MessageBoxImage]::Question)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {
-        Ecrire-Journal "Nettoyage des fichiers temporaires annulé."
+        Ecrire-Journal "Nettoyage des fichiers temporaires annule."
         return
     }
     $supprimes = 0
@@ -125,7 +125,7 @@ function Clear-TempUtilisateur {
             continue
         }
         if (($enfant.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
-            # Lien ou raccourci spécial : on ne touche pas.
+            # Lien ou raccourci special : on ne touche pas.
             $ignores++
             continue
         }
@@ -141,7 +141,7 @@ function Clear-TempUtilisateur {
     $libere = $tailleAvant - $tailleApres
     if ($libere -lt 0) { $libere = 0 }
     Ecrire-Journal ("Fichiers temporaires : " + (Format-Taille -Octets $libere) +
-        " libérés. Éléments supprimés : $supprimes. Ignorés (en cours d'utilisation) : $ignores.")
+        " liberes. Elements supprimes : $supprimes. Ignores (en cours d'utilisation) : $ignores.")
 }
 
 
@@ -207,16 +207,16 @@ function Get-EtatVbs {
         $services = @($dg.SecurityServicesRunning)
         $integrite = ($services -contains 2)
         $texte = switch ($statut) {
-            0 { 'VBS : désactivé' }
-            1 { 'VBS : activé mais pas en marche' }
+            0 { 'VBS : desactive' }
+            1 { 'VBS : active mais pas en marche' }
             2 { 'VBS : en marche' }
-            default { 'VBS : état inconnu' }
+            default { 'VBS : etat inconnu' }
         }
-        if ($integrite) { $texte += ' - Intégrité de la mémoire : en marche' }
-        else { $texte += ' - Intégrité de la mémoire : pas en marche' }
+        if ($integrite) { $texte += ' - Integrite de la memoire : en marche' }
+        else { $texte += ' - Integrite de la memoire : pas en marche' }
         return @{ Texte = $texte; Actif = ($statut -eq 2 -or $integrite) }
     } catch {
-        return @{ Texte = 'VBS / Intégrité de la mémoire : inconnu sur ce PC'; Actif = $false }
+        return @{ Texte = 'VBS / Integrite de la memoire : inconnu sur ce PC'; Actif = $false }
     }
 }
 
@@ -233,7 +233,7 @@ function Get-DiagnosticComplet {
         $cpu = Get-CimInstance -ClassName Win32_Processor | Select-Object -First 1
         $cpuNom = $cpu.Name.Trim(); $coeurs = [int]$cpu.NumberOfCores
         $threads = [int]$cpu.NumberOfLogicalProcessors
-        $lignes += "Processeur : $cpuNom - $coeurs cœurs / $threads threads"
+        $lignes += "Processeur : $cpuNom - $coeurs coeurs / $threads threads"
     } catch { $lignes += 'Processeur : inconnu' }
     try {
         $chassis = @(Get-CimInstance -ClassName Win32_SystemEnclosure |
@@ -243,7 +243,7 @@ function Get-DiagnosticComplet {
             $d.Portable = $true
             $lignes += 'Type de PC : portable (attention chaleur et batterie)'
         } else {
-            $lignes += 'Type de PC : fixe (ou non détecté comme portable)'
+            $lignes += 'Type de PC : fixe (ou non detecte comme portable)'
         }
     } catch { $lignes += 'Type de PC : inconnu' }
     try {
@@ -260,10 +260,10 @@ function Get-DiagnosticComplet {
         if ($vitesses.Count -gt 0) { $d.RamVitesse = ($vitesses | Measure-Object -Minimum).Minimum }
         $lignes += "RAM : $($d.RamGo) Go - $($barrettes.Count) barrette(s) - vitesse actuelle $($d.RamVitesse) MT/s"
         if ($d.RamVitesse -in @(2133, 2400, 2666, 4800)) {
-            $alertes += "RAM peut-être lente : $($d.RamVitesse) MT/s, c'est souvent le XMP/EXPO éteint dans le BIOS. Gain mesuré quand on l'active : environ 2 à 15 % selon le jeu, surtout quand le processeur limite. Guide BIOS plus bas."
+            $alertes += "RAM peut-etre lente : $($d.RamVitesse) MT/s, c'est souvent le XMP/EXPO eteint dans le BIOS. Gain mesure quand on l'active : environ 2 a 15 % selon le jeu, surtout quand le processeur limite. Guide BIOS plus bas."
         }
         if ($d.RamGo -gt 0 -and $d.RamGo -le 16) {
-            $alertes += 'RAM de 16 Go ou moins : ferme les applis lourdes derrière le jeu, regarde les processus lourds et le démarrage.'
+            $alertes += 'RAM de 16 Go ou moins : ferme les applis lourdes derriere le jeu, regarde les processus lourds et le demarrage.'
         }
     } catch { $lignes += 'RAM : inconnue' }
     $carte = Get-CartePrincipale
@@ -278,19 +278,19 @@ function Get-DiagnosticComplet {
                 $d.PiloteAgeJours = [int]((Get-Date) - $datePilote).TotalDays
                 $dateTexte = $datePilote.ToString('dd/MM/yyyy')
                 if ($d.PiloteAgeJours -gt 180) {
-                    $alertes += "Pilote graphique vieux : $dateTexte. Mets-le à jour sur le site $($d.VendeurGpu), c'est souvent un vrai gain et moins de bugs."
+                    $alertes += "Pilote graphique vieux : $dateTexte. Mets-le a jour sur le site $($d.VendeurGpu), c'est souvent un vrai gain et moins de bugs."
                 }
             }
         } catch { }
         $lignes += "Carte graphique : $($carte.Name.Trim()) ($($d.VendeurGpu)) - pilote $pilote du $dateTexte"
         if ($carte.CurrentHorizontalResolution -gt 0) {
             $d.Hz = [int]$carte.CurrentRefreshRate
-            $lignes += "Écran : $($carte.CurrentHorizontalResolution) x $($carte.CurrentVerticalResolution) - $($d.Hz) Hz"
+            $lignes += "Ecran : $($carte.CurrentHorizontalResolution) x $($carte.CurrentVerticalResolution) - $($d.Hz) Hz"
             if ($d.Hz -gt 0 -and $d.Hz -le 60) {
-                $alertes += "Écran à $($d.Hz) Hz : si ton écran fait 144 ou 240 Hz, tu perds énormément de fluidité. Bouton ci-dessous pour vérifier."
+                $alertes += "Ecran a $($d.Hz) Hz : si ton ecran fait 144 ou 240 Hz, tu perds enormement de fluidite. Bouton ci-dessous pour verifier."
             }
         } else {
-            $lignes += 'Écran : résolution/Hz inconnus'
+            $lignes += 'Ecran : resolution/Hz inconnus'
         }
     } else {
         $lignes += 'Carte graphique : inconnue'
@@ -304,17 +304,17 @@ function Get-DiagnosticComplet {
     $d.VbsActif = [bool]$vbs.Actif
     $lignes += $vbs.Texte
     if ($vbs.Actif) {
-        $alertes += "VBS / Intégrité de la mémoire actif : coût mesuré jusqu'à environ 5 % en moyenne, plus dans les jeux très processeur, parfois presque rien sur PC récent. C'est un compromis sécurité : OptiEnzo ne le coupe pas, le bouton Sécurité Windows te laisse décider toi-même."
+        $alertes += "VBS / Integrite de la memoire actif : cout mesure jusqu'a environ 5 % en moyenne, plus dans les jeux tres processeur, parfois presque rien sur PC recent. C'est un compromis securite : OptiEnzo ne le coupe pas, le bouton Securite Windows te laisse decider toi-meme."
     }
-    if (-not (Test-ModeJeuActif)) { $alertes += 'Mode Jeu Windows désactivé.' }
-    if (-not (Test-CaptureDesactivee)) { $alertes += 'Capture en arrière-plan activée : elle peut coûter un peu de fluidité.' }
+    if (-not (Test-ModeJeuActif)) { $alertes += 'Mode Jeu Windows desactive.' }
+    if (-not (Test-CaptureDesactivee)) { $alertes += 'Capture en arriere-plan activee : elle peut couter un peu de fluidite.' }
     if (-not (Test-PlanPerformances)) { $alertes += "Plan d'alimentation pas en performances : le processeur peut se reposer pendant le jeu." }
-    if (-not (Test-SourisSansAcceleration)) { $alertes += 'Accélération souris activée : vise moins droit dans les jeux.' }
+    if (-not (Test-SourisSansAcceleration)) { $alertes += 'Acceleration souris activee : vise moins droit dans les jeux.' }
     $d.ProcessusLourds = @(Get-ProcessusLourds)
     $lignes += 'Processus les plus lourds en ce moment :'
     foreach ($p in $d.ProcessusLourds) { $lignes += "  $p" }
-    $lignes += "Note : si SearchIndexer ou l'indexation Windows travaille derrière, ça peut créer des micro-saccades. Laisse-le finir ou ferme les gros téléchargements pendant le jeu."
-    if ($alertes.Count -eq 0) { $alertes += 'Aucune grosse perte détectée. Ton PC a l''air bien réglé.' }
+    $lignes += "Note : si SearchIndexer ou l'indexation Windows travaille derriere, ca peut creer des micro-saccades. Laisse-le finir ou ferme les gros telechargements pendant le jeu."
+    if ($alertes.Count -eq 0) { $alertes += 'Aucune grosse perte detectee. Ton PC a l''air bien regle.' }
     $d.Resume = ($lignes -join "`r`n")
     $d.Alertes = $alertes
     return $d
@@ -327,15 +327,15 @@ function Get-EtatNvidia {
     $pilote = $carte.DriverVersion
     if ([string]::IsNullOrEmpty($pilote)) { $pilote = 'inconnu' }
     if ($vendeur -eq 'NVIDIA') {
-        return "Carte NVIDIA détectée : $($carte.Name.Trim()) - pilote $pilote. Fais la liste ci-dessous dans le panneau NVIDIA, ça prend 2 minutes."
+        return "Carte NVIDIA detectee : $($carte.Name.Trim()) - pilote $pilote. Fais la liste ci-dessous dans le panneau NVIDIA, ca prend 2 minutes."
     }
     if ($vendeur -eq 'AMD') {
-        return "Carte AMD détectée : $($carte.Name.Trim()) - pilote $pilote. Équivalent AMD : logiciel AMD Adrenalin, Anti-Lag activé, Radeon Boost désactivé pour Fortnite, filtrage de texture = Performance, VSync désactivée dans le jeu. OptiEnzo ne force rien dans le pilote AMD."
+        return "Carte AMD detectee : $($carte.Name.Trim()) - pilote $pilote. Equivalent AMD : logiciel AMD Adrenalin, Anti-Lag active, Radeon Boost desactive pour Fortnite, filtrage de texture = Performance, VSync desactivee dans le jeu. OptiEnzo ne force rien dans le pilote AMD."
     }
     if ($vendeur -eq 'Intel') {
-        return "Carte Intel détectée : $($carte.Name.Trim()) - pilote $pilote. Équivalent Intel : Intel Graphics Software, mode performances, VSync désactivée dans le jeu. OptiEnzo ne force rien dans le pilote Intel."
+        return "Carte Intel detectee : $($carte.Name.Trim()) - pilote $pilote. Equivalent Intel : Intel Graphics Software, mode performances, VSync desactivee dans le jeu. OptiEnzo ne force rien dans le pilote Intel."
     }
-    return "Carte détectée : $($carte.Name.Trim()) - pilote $pilote. Vendeur non reconnu, la liste NVIDIA ne s'applique que si c'est une NVIDIA."
+    return "Carte detectee : $($carte.Name.Trim()) - pilote $pilote. Vendeur non reconnu, la liste NVIDIA ne s'applique que si c'est une NVIDIA."
 }
 
 function Open-PanneauNvidia {
@@ -347,13 +347,13 @@ function Open-PanneauNvidia {
     foreach ($c in $chemins) {
         if ($c -and (Test-Path -Path $c)) {
             Start-Process -FilePath $c
-            return 'Panneau de configuration NVIDIA ouvert. Va dans Gérer les paramètres 3D, puis Paramètres globaux.'
+            return 'Panneau de configuration NVIDIA ouvert. Va dans Gerer les parametres 3D, puis Parametres globaux.'
         }
     }
     try {
         Start-Process 'shell:AppsFolder\NVIDIACorp.NVIDIAControlPanel_56jybvy8sckqj!NVIDIACorp.NVIDIAControlPanel'
-        return "Panneau NVIDIA demandé à Windows. S'il ne s'ouvre pas, cherche « Panneau de configuration NVIDIA » ou l'app NVIDIA dans le menu Démarrer."
+        return "Panneau NVIDIA demande a Windows. S'il ne s'ouvre pas, cherche " Panneau de configuration NVIDIA " ou l'app NVIDIA dans le menu Demarrer."
     } catch {
-        return "Panneau NVIDIA introuvable automatiquement. Cherche « Panneau de configuration NVIDIA » ou l'app NVIDIA dans le menu Démarrer. OptiEnzo ne télécharge aucun outil externe."
+        return "Panneau NVIDIA introuvable automatiquement. Cherche " Panneau de configuration NVIDIA " ou l'app NVIDIA dans le menu Demarrer. OptiEnzo ne telecharge aucun outil externe."
     }
 }

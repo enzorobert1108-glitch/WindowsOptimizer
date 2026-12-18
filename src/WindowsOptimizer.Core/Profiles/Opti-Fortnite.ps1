@@ -1,6 +1,6 @@
-﻿# Opti Fortnite tout seul - préréglage Windows simple et réversible.
-# Aucun réglage dangereux : pas de Defender, pas de Windows Update,
-# pas de service désactivé, pas de suppression d'applications.
+# Opti Fortnite tout seul - prereglage Windows simple et reversible.
+# Aucun reglage dangereux : pas de Defender, pas de Windows Update,
+# pas de service desactive, pas de suppression d'applications.
 # Il ne modifie aucun fichier de Fortnite.
 # Lancer avec -Restaurer pour remettre les valeurs d'origine.
 param(
@@ -22,8 +22,8 @@ if ((Split-Path -Leaf $script:DossierScript) -eq 'Profiles') {
 } else {
     $script:Dossier = $script:DossierScript
 }
-# Même fichier de sauvegarde que l'application, à la racine :
-# les deux façons peuvent annuler les changements l'une de l'autre.
+# Meme fichier de sauvegarde que l'application, a la racine :
+# les deux facons peuvent annuler les changements l'une de l'autre.
 $script:FichierSauvegarde = Join-Path $script:Dossier 'sauvegarde-originale.json'
 if (-not (Test-Path -Path $script:FichierSauvegarde)) {
     $ancienne = Join-Path (Split-Path -Parent $script:Dossier) 'OptiEnzo\sauvegarde-originale.json'
@@ -47,7 +47,7 @@ function Ecrire-Journal {
     Write-Host "[$heure] $Message"
 }
 
-# ---------- Registre : lire, écrire, remettre comme avant ----------
+# ---------- Registre : lire, ecrire, remettre comme avant ----------
 
 function Get-ValeurRegistre {
     param([string]$Chemin, [string]$Nom)
@@ -134,8 +134,8 @@ function Lire-Sauvegarde {
 }
 
 function Sauvegarder-Original {
-    # Sauvegarde une seule fois, avant le premier changement de ce réglage.
-    # Si la sauvegarde échoue, on arrête : pas de changement sans retour possible.
+    # Sauvegarde une seule fois, avant le premier changement de ce reglage.
+    # Si la sauvegarde echoue, on arrete : pas de changement sans retour possible.
     param([string]$Cle, $Valeur)
     $sauvegarde = Lire-Sauvegarde
     if ($sauvegarde.ContainsKey($Cle)) { return }
@@ -158,12 +158,12 @@ function Get-PlanActuel {
 
 function Test-PlanPerformances {
     if ((Get-PlanActuel) -eq $script:GuidPerformances) { return $true }
-    # Si le plan a été créé par copie, son numéro est différent :
-    # on reconnaît aussi son nom.
+    # Si le plan a ete cree par copie, son numero est different :
+    # on reconnait aussi son nom.
     $sortie = & powercfg /getactivescheme 2>$null
     if ($null -eq $sortie) { return $false }
     $texte = ($sortie -join ' ')
-    return ($texte -match 'Performances élevées|High performance|Performances optimales|Ultimate Performance')
+    return ($texte -match 'Performances elevees|High performance|Performances optimales|Ultimate Performance')
 }
 
 function Set-Plan {
@@ -171,7 +171,7 @@ function Set-Plan {
     & powercfg /setactive $Guid 2>$null | Out-Null
     if ($LASTEXITCODE -eq 0) { return }
     if ($Guid -eq $script:GuidPerformances) {
-        # Le plan n'existe pas encore sur ce PC : on le crée, puis on l'active.
+        # Le plan n'existe pas encore sur ce PC : on le cree, puis on l'active.
         $sortie = & powercfg /duplicatescheme $Guid 2>$null
         $texte = ($sortie -join ' ')
         if ($texte -match '([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})') {
@@ -180,7 +180,7 @@ function Set-Plan {
             if ($LASTEXITCODE -eq 0) { return }
         }
     }
-    throw "Windows n'a pas accepté le changement de plan d'alimentation."
+    throw "Windows n'a pas accepte le changement de plan d'alimentation."
 }
 
 # ---------- Souris : appliquer tout de suite ----------
@@ -213,11 +213,11 @@ namespace OptiEnzo {
             [Runtime.InteropServices.Marshal]::FreeHGlobal($pointeur)
         }
     } catch {
-        Ecrire-Journal "Souris : réglage enregistré. Il marchera après un redémarrage de session."
+        Ecrire-Journal "Souris : reglage enregistre. Il marchera apres un redemarrage de session."
     }
 }
 
-# ---------- Les 5 réglages du préréglage Fortnite ----------
+# ---------- Les 5 reglages du prereglage Fortnite ----------
 
 function Test-ModeJeuActif {
     $autorise = Get-ValeurRegistre -Chemin $script:CheminGameBar -Nom 'AllowAutoGameMode'
@@ -289,7 +289,7 @@ function Set-TransparenceDesactivee {
 
 function Afficher-ReglagesFortnite {
     Write-Host ''
-    Write-Host 'À faire dans Fortnite, dans les réglages du jeu (dans cet ordre) :'
+    Write-Host 'A faire dans Fortnite, dans les reglages du jeu (dans cet ordre) :'
     $lignes = $null
     try {
         $profilChemin = Join-Path $script:DossierScript 'Fortnite.json'
@@ -302,20 +302,20 @@ function Afficher-ReglagesFortnite {
         $lignes = @(
             'Mode de rendu : Performance (le plus gros levier)',
             'NVIDIA Reflex : On + Boost',
-            'Plein écran',
-            'VSync : désactivée',
+            'Plein ecran',
+            'VSync : desactivee',
             'Distance d''affichage : Proche ou Moyenne',
             'Textures : Faible',
             'Maillages (meshes) : Faible',
-            'Résolution 3D : 100 %',
-            'Ombres : désactivées',
-            'Anticrénelage : désactivé',
+            'Resolution 3D : 100 %',
+            'Ombres : desactivees',
+            'Anticrenelage : desactive',
             'Effets : Faible',
-            'Flou de mouvement : désactivé',
-            'Limite FPS : les Hz de ton écran, ou illimitée')
+            'Flou de mouvement : desactive',
+            'Limite FPS : les Hz de ton ecran, ou illimitee')
     }
     foreach ($ligne in $lignes) { Write-Host ('  - ' + [string]$ligne) }
-    Write-Host 'Ces réglages se font dans Fortnite.'
+    Write-Host 'Ces reglages se font dans Fortnite.'
     Write-Host 'Ce script ne modifie pas les fichiers de Fortnite.'
 }
 
@@ -328,21 +328,21 @@ function Demander-Confirmation {
     return ($reponse -eq 'oui' -or $reponse -eq 'o')
 }
 
-# ---------- Appliquer le préréglage ----------
+# ---------- Appliquer le prereglage ----------
 
 function Appliquer-OptiFortnite {
     Write-Host 'OPTI FORTNITE - tout seul'
     Write-Host '========================='
 
     $aChanger = @()
-    if (-not (Test-ModeJeuActif)) { $aChanger += 'Mode Jeu Windows : activé' }
-    if (-not (Test-CaptureDesactivee)) { $aChanger += 'Capture en arrière-plan Game DVR : désactivée' }
-    if (-not (Test-PlanPerformances)) { $aChanger += "Plan d'alimentation : Performances élevées" }
-    if (-not (Test-SourisSansAcceleration)) { $aChanger += 'Accélération souris : désactivée' }
-    if (-not (Test-TransparenceDesactivee)) { $aChanger += 'Effets de transparence : désactivés' }
+    if (-not (Test-ModeJeuActif)) { $aChanger += 'Mode Jeu Windows : active' }
+    if (-not (Test-CaptureDesactivee)) { $aChanger += 'Capture en arriere-plan Game DVR : desactivee' }
+    if (-not (Test-PlanPerformances)) { $aChanger += "Plan d'alimentation : Performances elevees" }
+    if (-not (Test-SourisSansAcceleration)) { $aChanger += 'Acceleration souris : desactivee' }
+    if (-not (Test-TransparenceDesactivee)) { $aChanger += 'Effets de transparence : desactives' }
 
     if ($aChanger.Count -eq 0) {
-        Ecrire-Journal 'Rien à changer : ton PC est déjà réglé comme le préréglage.'
+        Ecrire-Journal 'Rien a changer : ton PC est deja regle comme le prereglage.'
         return
     }
 
@@ -352,61 +352,61 @@ function Appliquer-OptiFortnite {
         Write-Host "  - $ligne"
     }
     Write-Host ''
-    Write-Host 'Les notifications ne seront pas touchées.'
-    Write-Host 'Tes réglages d''origine seront sauvegardés avant, dans sauvegarde-originale.json.'
+    Write-Host 'Les notifications ne seront pas touchees.'
+    Write-Host 'Tes reglages d''origine seront sauvegardes avant, dans sauvegarde-originale.json.'
     Write-Host 'Pour annuler plus tard : double-clique sur Remettre-Comme-Avant.bat.'
 
-    $ok = Demander-Confirmation -Question 'Tape OUI puis Entrée pour appliquer, ou Entrée pour annuler'
+    $ok = Demander-Confirmation -Question 'Tape OUI puis Entree pour appliquer, ou Entree pour annuler'
     if (-not $ok) {
-        Ecrire-Journal "Annulé : rien n'a été changé."
+        Ecrire-Journal "Annule : rien n'a ete change."
         return
     }
 
-    Ecrire-Journal 'Application du préréglage...'
+    Ecrire-Journal 'Application du prereglage...'
     $changements = 0
     $erreurs = 0
     try {
         if (-not (Test-ModeJeuActif)) {
             Set-ModeJeuActif
-            Ecrire-Journal 'Mode Jeu activé.'
+            Ecrire-Journal 'Mode Jeu active.'
             $changements++
         }
-    } catch { $erreurs++; Ecrire-Journal "Mode Jeu : problème. $($_.Exception.Message)" }
+    } catch { $erreurs++; Ecrire-Journal "Mode Jeu : probleme. $($_.Exception.Message)" }
     try {
         if (-not (Test-CaptureDesactivee)) {
             Set-CaptureDesactivee
-            Ecrire-Journal 'Capture en arrière-plan désactivée.'
+            Ecrire-Journal 'Capture en arriere-plan desactivee.'
             $changements++
         }
-    } catch { $erreurs++; Ecrire-Journal "Capture : problème. $($_.Exception.Message)" }
+    } catch { $erreurs++; Ecrire-Journal "Capture : probleme. $($_.Exception.Message)" }
     try {
         if (-not (Test-PlanPerformances)) {
             Set-PlanPerformances
-            Ecrire-Journal 'Plan Performances élevées activé.'
+            Ecrire-Journal 'Plan Performances elevees active.'
             $changements++
         }
-    } catch { $erreurs++; Ecrire-Journal "Plan d'alimentation : problème. $($_.Exception.Message)" }
+    } catch { $erreurs++; Ecrire-Journal "Plan d'alimentation : probleme. $($_.Exception.Message)" }
     try {
         if (-not (Test-SourisSansAcceleration)) {
             Set-SourisSansAcceleration
-            Ecrire-Journal 'Accélération souris désactivée.'
+            Ecrire-Journal 'Acceleration souris desactivee.'
             $changements++
         }
-    } catch { $erreurs++; Ecrire-Journal "Souris : problème. $($_.Exception.Message)" }
+    } catch { $erreurs++; Ecrire-Journal "Souris : probleme. $($_.Exception.Message)" }
     try {
         if (-not (Test-TransparenceDesactivee)) {
             Set-TransparenceDesactivee
-            Ecrire-Journal 'Transparence désactivée.'
+            Ecrire-Journal 'Transparence desactivee.'
             $changements++
         }
-    } catch { $erreurs++; Ecrire-Journal "Transparence : problème. $($_.Exception.Message)" }
+    } catch { $erreurs++; Ecrire-Journal "Transparence : probleme. $($_.Exception.Message)" }
 
     if ($erreurs -eq 0) {
-        Ecrire-Journal "Terminé : $changements réglage(s) changé(s)."
+        Ecrire-Journal "Termine : $changements reglage(s) change(s)."
     } else {
-        Ecrire-Journal "Terminé avec $erreurs problème(s) : $changements réglage(s) changé(s)."
+        Ecrire-Journal "Termine avec $erreurs probleme(s) : $changements reglage(s) change(s)."
     }
-    Ecrire-Journal 'Redémarre le PC pour être sûr que tout est pris en compte.'
+    Ecrire-Journal 'Redemarre le PC pour etre sur que tout est pris en compte.'
 }
 
 # ---------- Tout remettre comme avant ----------
@@ -417,16 +417,16 @@ function Restaurer-Tout {
 
     $sauvegarde = Lire-Sauvegarde
     if ($sauvegarde.Count -eq 0) {
-        Ecrire-Journal 'Rien à remettre : aucune sauvegarde trouvée.'
-        Ecrire-Journal "Le fichier sauvegarde-originale.json doit être à la racine du dossier WindowsOptimizer."
+        Ecrire-Journal 'Rien a remettre : aucune sauvegarde trouvee.'
+        Ecrire-Journal "Le fichier sauvegarde-originale.json doit etre a la racine du dossier WindowsOptimizer."
         return
     }
 
     Write-Host ''
-    Write-Host 'Le script va remettre tes réglages Windows comme avant OptiEnzo.'
-    $ok = Demander-Confirmation -Question 'Tape OUI puis Entrée pour remettre comme avant, ou Entrée pour annuler'
+    Write-Host 'Le script va remettre tes reglages Windows comme avant OptiEnzo.'
+    $ok = Demander-Confirmation -Question 'Tape OUI puis Entree pour remettre comme avant, ou Entree pour annuler'
     if (-not $ok) {
-        Ecrire-Journal "Annulé : rien n'a été changé."
+        Ecrire-Journal "Annule : rien n'a ete change."
         return
     }
 
@@ -435,7 +435,7 @@ function Restaurer-Tout {
     foreach ($cle in @($sauvegarde.Keys)) {
         if ($cle -notin $clesConnues) {
             $erreurs++
-            Ecrire-Journal "Réglage avancé/expert ($cle) : utilise Tout remettre comme avant dans l'application pour le restaurer. Sauvegarde gardée."
+            Ecrire-Journal "Reglage avance/expert ($cle) : utilise Tout remettre comme avant dans l'application pour le restaurer. Sauvegarde gardee."
             continue
         }
         try {
@@ -483,20 +483,20 @@ function Restaurer-Tout {
             Ecrire-Journal "Remis comme avant : $cle"
         } catch {
             $erreurs++
-            Ecrire-Journal "Problème pour remettre $cle : $($_.Exception.Message)"
+            Ecrire-Journal "Probleme pour remettre $cle : $($_.Exception.Message)"
         }
     }
 
     if ($erreurs -eq 0) {
         Remove-Item -Path $script:FichierSauvegarde -Force -ErrorAction SilentlyContinue
         Ecrire-Journal 'Tout est remis comme avant.'
-        Ecrire-Journal 'Redémarre le PC pour être sûr que tout est pris en compte.'
+        Ecrire-Journal 'Redemarre le PC pour etre sur que tout est pris en compte.'
     } else {
-        Ecrire-Journal 'La sauvegarde est gardée. Tu pourras réessayer.'
+        Ecrire-Journal 'La sauvegarde est gardee. Tu pourras reessayer.'
     }
 }
 
-# ---------- Démarrage ----------
+# ---------- Demarrage ----------
 
 try {
     if ($Restaurer) {
@@ -506,5 +506,5 @@ try {
         Afficher-ReglagesFortnite
     }
 } catch {
-    Ecrire-Journal "Problème : $($_.Exception.Message)"
+    Ecrire-Journal "Probleme : $($_.Exception.Message)"
 }

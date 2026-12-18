@@ -1,17 +1,17 @@
-﻿# Tout remettre comme avant (base + avance + expert + demarrage).
+# Tout remettre comme avant (base + avance + expert + demarrage).
 function Restore-ToutCommeAvant {
     $sauvegarde = Lire-Sauvegarde
     if ($sauvegarde.Count -eq 0) {
-        Ecrire-Journal "Rien à remettre : aucun changement fait avec OptiEnzo pour le moment."
+        Ecrire-Journal "Rien a remettre : aucun changement fait avec OptiEnzo pour le moment."
         return $false
     }
     $reponse = [System.Windows.MessageBox]::Show(
-        "Remettre tous les réglages comme avant OptiEnzo ?",
+        "Remettre tous les reglages comme avant OptiEnzo ?",
         'OptiEnzo',
         [System.Windows.MessageBoxButton]::YesNo,
         [System.Windows.MessageBoxImage]::Question)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {
-        Ecrire-Journal "Remise comme avant annulée."
+        Ecrire-Journal "Remise comme avant annulee."
         return $false
     }
     $erreurs = 0
@@ -67,7 +67,7 @@ function Restore-ToutCommeAvant {
             Ecrire-Journal "Remis comme avant : $cle"
         } catch {
             $erreurs++
-            Ecrire-Journal "Problème pour remettre $cle : $($_.Exception.Message)"
+            Ecrire-Journal "Probleme pour remettre $cle : $($_.Exception.Message)"
         }
     }
     if ($erreurs -eq 0) {
@@ -75,7 +75,7 @@ function Restore-ToutCommeAvant {
         Ecrire-Journal "Tout est remis comme avant."
         return $true
     }
-    Ecrire-Journal "La sauvegarde est gardée. Tu pourras réessayer."
+    Ecrire-Journal "La sauvegarde est gardee. Tu pourras reessayer."
     return $false
 }
 

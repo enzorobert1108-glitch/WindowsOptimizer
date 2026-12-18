@@ -1,4 +1,4 @@
-﻿# Souris : application immediate.
+# Souris : application immediate.
 # ---------- Souris : appliquer tout de suite ----------
 
 function Appliquer-Souris {
@@ -29,7 +29,7 @@ namespace OptiEnzo {
             [Runtime.InteropServices.Marshal]::FreeHGlobal($pointeur)
         }
     } catch {
-        Ecrire-Journal "Souris : réglage enregistré. Il marchera après un redémarrage de session."
+        Ecrire-Journal "Souris : reglage enregistre. Il marchera apres un redemarrage de session."
     }
 }
 

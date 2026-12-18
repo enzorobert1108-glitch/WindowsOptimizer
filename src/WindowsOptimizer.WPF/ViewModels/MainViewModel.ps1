@@ -1,14 +1,14 @@
-﻿# Logique interface : etats, application, prereglage Fortnite.
+# Logique interface : etats, application, prereglage Fortnite.
 function Actualiser-Etats {
     $modeJeu = Test-ModeJeuActif
     $script:ChkModeJeu.IsChecked = $modeJeu
-    if ($modeJeu) { $script:TxtModeJeuEtat.Text = 'Actuellement : activé' }
-    else { $script:TxtModeJeuEtat.Text = 'Actuellement : désactivé' }
+    if ($modeJeu) { $script:TxtModeJeuEtat.Text = 'Actuellement : active' }
+    else { $script:TxtModeJeuEtat.Text = 'Actuellement : desactive' }
 
     $capture = Test-CaptureDesactivee
     $script:ChkCapture.IsChecked = $capture
-    if ($capture) { $script:TxtCaptureEtat.Text = 'Actuellement : capture désactivée' }
-    else { $script:TxtCaptureEtat.Text = 'Actuellement : capture activée' }
+    if ($capture) { $script:TxtCaptureEtat.Text = 'Actuellement : capture desactivee' }
+    else { $script:TxtCaptureEtat.Text = 'Actuellement : capture activee' }
 
     $guidPlan = Get-PlanActuel
     $planPerf = Test-PlanPerformances
@@ -17,18 +17,18 @@ function Actualiser-Etats {
 
     $souris = Test-SourisSansAcceleration
     $script:ChkSouris.IsChecked = $souris
-    if ($souris) { $script:TxtSourisEtat.Text = 'Actuellement : accélération désactivée' }
-    else { $script:TxtSourisEtat.Text = 'Actuellement : accélération activée' }
+    if ($souris) { $script:TxtSourisEtat.Text = 'Actuellement : acceleration desactivee' }
+    else { $script:TxtSourisEtat.Text = 'Actuellement : acceleration activee' }
 
     $transparence = Test-TransparenceDesactivee
     $script:ChkTransparence.IsChecked = $transparence
-    if ($transparence) { $script:TxtTransparenceEtat.Text = 'Actuellement : transparence désactivée' }
-    else { $script:TxtTransparenceEtat.Text = 'Actuellement : transparence activée' }
+    if ($transparence) { $script:TxtTransparenceEtat.Text = 'Actuellement : transparence desactivee' }
+    else { $script:TxtTransparenceEtat.Text = 'Actuellement : transparence activee' }
 
     $notifications = Test-NotificationsDesactivees
     $script:ChkNotifications.IsChecked = $notifications
-    if ($notifications) { $script:TxtNotificationsEtat.Text = 'Actuellement : notifications désactivées' }
-    else { $script:TxtNotificationsEtat.Text = 'Actuellement : notifications activées' }
+    if ($notifications) { $script:TxtNotificationsEtat.Text = 'Actuellement : notifications desactivees' }
+    else { $script:TxtNotificationsEtat.Text = 'Actuellement : notifications activees' }
 
     $script:TxtHagsEtat.Text = Get-EtatHags
     try { Actualiser-EtatsAvances } catch { }
@@ -47,8 +47,8 @@ function Actualiser-ListeDemarrage {
     $script:LstDemarrage.Items.Clear()
     $entrees = @(Get-EntreesDemarrage)
     if ($entrees.Count -eq 0) {
-        [void]$script:LstDemarrage.Items.Add('Aucune application trouvée au démarrage.')
-        $script:TxtDemarrageEtat.Text = 'Rien au démarrage : parfait.'
+        [void]$script:LstDemarrage.Items.Add('Aucune application trouvee au demarrage.')
+        $script:TxtDemarrageEtat.Text = 'Rien au demarrage : parfait.'
         return
     }
     foreach ($entree in $entrees) {
@@ -59,7 +59,7 @@ function Actualiser-ListeDemarrage {
     }
     $modifiables = @($entrees | Where-Object { $_.Modifiable -and -not $_.Desactive }).Count
     $desactivees = @($entrees | Where-Object { $_.Desactive }).Count
-    $script:TxtDemarrageEtat.Text = "$($entrees.Count) entrée(s) : $modifiables modifiable(s) par toi, $desactivees désactivée(s) par OptiEnzo. Sélectionne une ligne puis un bouton."
+    $script:TxtDemarrageEtat.Text = "$($entrees.Count) entree(s) : $modifiables modifiable(s) par toi, $desactivees desactivee(s) par OptiEnzo. Selectionne une ligne puis un bouton."
 }
 
 function Actualiser-Infos {
@@ -76,86 +76,86 @@ function Appliquer-Reglages {
     try {
         if ([bool]$script:ChkModeJeu.IsChecked -ne $script:EtatInitial['ModeJeu']) {
             Set-ModeJeu -Activer ([bool]$script:ChkModeJeu.IsChecked)
-            if ($script:ChkModeJeu.IsChecked) { Ecrire-Journal 'Mode Jeu activé.' }
-            else { Ecrire-Journal 'Mode Jeu désactivé.' }
+            if ($script:ChkModeJeu.IsChecked) { Ecrire-Journal 'Mode Jeu active.' }
+            else { Ecrire-Journal 'Mode Jeu desactive.' }
             $changements++
         }
-    } catch { Ecrire-Journal "Mode Jeu : problème. $($_.Exception.Message)" }
+    } catch { Ecrire-Journal "Mode Jeu : probleme. $($_.Exception.Message)" }
     try {
         if ([bool]$script:ChkCapture.IsChecked -ne $script:EtatInitial['Capture']) {
             Set-CaptureDesactivee -Desactiver ([bool]$script:ChkCapture.IsChecked)
-            if ($script:ChkCapture.IsChecked) { Ecrire-Journal 'Capture en arrière-plan désactivée.' }
-            else { Ecrire-Journal 'Capture en arrière-plan réactivée.' }
+            if ($script:ChkCapture.IsChecked) { Ecrire-Journal 'Capture en arriere-plan desactivee.' }
+            else { Ecrire-Journal 'Capture en arriere-plan reactivee.' }
             $changements++
         }
-    } catch { Ecrire-Journal "Capture : problème. $($_.Exception.Message)" }
+    } catch { Ecrire-Journal "Capture : probleme. $($_.Exception.Message)" }
     try {
         if ([bool]$script:ChkPlan.IsChecked -ne $script:EtatInitial['Plan']) {
             Set-PlanOpti -Performances ([bool]$script:ChkPlan.IsChecked)
-            if ($script:ChkPlan.IsChecked) { Ecrire-Journal 'Plan Performances élevées activé.' }
-            else { Ecrire-Journal 'Plan Équilibré activé.' }
+            if ($script:ChkPlan.IsChecked) { Ecrire-Journal 'Plan Performances elevees active.' }
+            else { Ecrire-Journal 'Plan Equilibre active.' }
             $changements++
         }
-    } catch { Ecrire-Journal "Plan d'alimentation : problème. $($_.Exception.Message)" }
+    } catch { Ecrire-Journal "Plan d'alimentation : probleme. $($_.Exception.Message)" }
     try {
         if ([bool]$script:ChkSouris.IsChecked -ne $script:EtatInitial['Souris']) {
             Set-SourisSansAcceleration -DesactiverAcceleration ([bool]$script:ChkSouris.IsChecked)
-            if ($script:ChkSouris.IsChecked) { Ecrire-Journal 'Accélération souris désactivée.' }
-            else { Ecrire-Journal 'Accélération souris réactivée.' }
+            if ($script:ChkSouris.IsChecked) { Ecrire-Journal 'Acceleration souris desactivee.' }
+            else { Ecrire-Journal 'Acceleration souris reactivee.' }
             $changements++
         }
-    } catch { Ecrire-Journal "Souris : problème. $($_.Exception.Message)" }
+    } catch { Ecrire-Journal "Souris : probleme. $($_.Exception.Message)" }
     try {
         if ([bool]$script:ChkTransparence.IsChecked -ne $script:EtatInitial['Transparence']) {
             Set-TransparenceDesactivee -Desactiver ([bool]$script:ChkTransparence.IsChecked)
-            if ($script:ChkTransparence.IsChecked) { Ecrire-Journal 'Transparence désactivée.' }
-            else { Ecrire-Journal 'Transparence réactivée.' }
+            if ($script:ChkTransparence.IsChecked) { Ecrire-Journal 'Transparence desactivee.' }
+            else { Ecrire-Journal 'Transparence reactivee.' }
             $changements++
         }
-    } catch { Ecrire-Journal "Transparence : problème. $($_.Exception.Message)" }
+    } catch { Ecrire-Journal "Transparence : probleme. $($_.Exception.Message)" }
 
     try {
         if ([bool]$script:ChkNotifications.IsChecked -ne $script:EtatInitial['Notifications']) {
             Set-NotificationsDesactivees -Desactiver ([bool]$script:ChkNotifications.IsChecked)
-            if ($script:ChkNotifications.IsChecked) { Ecrire-Journal 'Notifications Windows désactivées. Pense à les remettre après le jeu.' }
-            else { Ecrire-Journal 'Notifications Windows réactivées.' }
+            if ($script:ChkNotifications.IsChecked) { Ecrire-Journal 'Notifications Windows desactivees. Pense a les remettre apres le jeu.' }
+            else { Ecrire-Journal 'Notifications Windows reactivees.' }
             $changements++
         }
-    } catch { Ecrire-Journal "Notifications : problème. $($_.Exception.Message)" }
+    } catch { Ecrire-Journal "Notifications : probleme. $($_.Exception.Message)" }
 
     if ($changements -eq 0) {
-        Ecrire-Journal "Rien à changer : les cases sont déjà comme ton PC."
+        Ecrire-Journal "Rien a changer : les cases sont deja comme ton PC."
     } else {
-        Ecrire-Journal "Terminé : $changements réglage(s) changé(s). Redémarre le PC pour être sûr que tout est pris en compte."
+        Ecrire-Journal "Termine : $changements reglage(s) change(s). Redemarre le PC pour etre sur que tout est pris en compte."
     }
     Actualiser-Etats
 }
 
 function Appliquer-OptiFortnite {
-    # Préréglage en un clic : seulement les 5 réglages sûrs déjà présents
-    # dans OptiEnzo. Les notifications ne sont pas touchées.
-    # Chaque changement passe par les mêmes fonctions que les cases,
-    # donc les valeurs d'origine sont sauvegardées et le bouton
-    # « Tout remettre comme avant » annule aussi le préréglage Fortnite.
+    # Prereglage en un clic : seulement les 5 reglages surs deja presents
+    # dans OptiEnzo. Les notifications ne sont pas touchees.
+    # Chaque changement passe par les memes fonctions que les cases,
+    # donc les valeurs d'origine sont sauvegardees et le bouton
+    # " Tout remettre comme avant " annule aussi le prereglage Fortnite.
     $aChanger = @()
-    if (-not (Test-ModeJeuActif)) { $aChanger += 'Mode Jeu Windows : activé' }
-    if (-not (Test-CaptureDesactivee)) { $aChanger += 'Capture en arrière-plan Game DVR : désactivée' }
-    if (-not (Test-PlanPerformances)) { $aChanger += "Plan d'alimentation : Performances élevées" }
-    if (-not (Test-SourisSansAcceleration)) { $aChanger += 'Accélération souris : désactivée' }
-    if (-not (Test-TransparenceDesactivee)) { $aChanger += 'Effets de transparence : désactivés' }
+    if (-not (Test-ModeJeuActif)) { $aChanger += 'Mode Jeu Windows : active' }
+    if (-not (Test-CaptureDesactivee)) { $aChanger += 'Capture en arriere-plan Game DVR : desactivee' }
+    if (-not (Test-PlanPerformances)) { $aChanger += "Plan d'alimentation : Performances elevees" }
+    if (-not (Test-SourisSansAcceleration)) { $aChanger += 'Acceleration souris : desactivee' }
+    if (-not (Test-TransparenceDesactivee)) { $aChanger += 'Effets de transparence : desactives' }
 
     if ($aChanger.Count -eq 0) {
-        Ecrire-Journal "Opti Fortnite : rien à changer, ton PC est déjà réglé comme le préréglage."
+        Ecrire-Journal "Opti Fortnite : rien a changer, ton PC est deja regle comme le prereglage."
         [System.Windows.MessageBox]::Show(
-            "Ton PC est déjà réglé comme le préréglage Opti Fortnite.`r`nRien à changer.`r`nPense aux réglages dans Fortnite, listés dans la section Fortnite.",
+            "Ton PC est deja regle comme le prereglage Opti Fortnite.`r`nRien a changer.`r`nPense aux reglages dans Fortnite, listes dans la section Fortnite.",
             'Opti Fortnite') | Out-Null
         return
     }
 
-    $lignes = ($aChanger | ForEach-Object { '• ' + $_ }) -join "`r`n"
+    $lignes = ($aChanger | ForEach-Object { '- ' + $_ }) -join "`r`n"
     $texte = "Opti Fortnite va changer seulement :`r`n`r`n" + $lignes +
-        "`r`n`r`nLes notifications ne seront pas touchées." +
-        "`r`nTu pourras tout annuler avec « Tout remettre comme avant »." +
+        "`r`n`r`nLes notifications ne seront pas touchees." +
+        "`r`nTu pourras tout annuler avec " Tout remettre comme avant "." +
         "`r`n`r`nTu veux appliquer ?"
     $reponse = [System.Windows.MessageBox]::Show(
         $texte,
@@ -163,56 +163,56 @@ function Appliquer-OptiFortnite {
         [System.Windows.MessageBoxButton]::YesNo,
         [System.Windows.MessageBoxImage]::Question)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {
-        Ecrire-Journal "Opti Fortnite annulé : rien n'a été changé."
+        Ecrire-Journal "Opti Fortnite annule : rien n'a ete change."
         return
     }
 
     $script:ProfilChoisi = 'fortnite'
-    Ecrire-Journal "Opti Fortnite : application du préréglage..."
+    Ecrire-Journal "Opti Fortnite : application du prereglage..."
     $changements = 0
     $erreurs = 0
     try {
         if (-not (Test-ModeJeuActif)) {
             Set-ModeJeu -Activer $true
-            Ecrire-Journal 'Opti Fortnite : Mode Jeu activé.'
+            Ecrire-Journal 'Opti Fortnite : Mode Jeu active.'
             $changements++
         }
-    } catch { $erreurs++; Ecrire-Journal "Opti Fortnite, Mode Jeu : problème. $($_.Exception.Message)" }
+    } catch { $erreurs++; Ecrire-Journal "Opti Fortnite, Mode Jeu : probleme. $($_.Exception.Message)" }
     try {
         if (-not (Test-CaptureDesactivee)) {
             Set-CaptureDesactivee -Desactiver $true
-            Ecrire-Journal 'Opti Fortnite : capture en arrière-plan désactivée.'
+            Ecrire-Journal 'Opti Fortnite : capture en arriere-plan desactivee.'
             $changements++
         }
-    } catch { $erreurs++; Ecrire-Journal "Opti Fortnite, capture : problème. $($_.Exception.Message)" }
+    } catch { $erreurs++; Ecrire-Journal "Opti Fortnite, capture : probleme. $($_.Exception.Message)" }
     try {
         if (-not (Test-PlanPerformances)) {
             Set-PlanOpti -Performances $true
-            Ecrire-Journal 'Opti Fortnite : plan Performances élevées activé.'
+            Ecrire-Journal 'Opti Fortnite : plan Performances elevees active.'
             $changements++
         }
-    } catch { $erreurs++; Ecrire-Journal "Opti Fortnite, plan d'alimentation : problème. $($_.Exception.Message)" }
+    } catch { $erreurs++; Ecrire-Journal "Opti Fortnite, plan d'alimentation : probleme. $($_.Exception.Message)" }
     try {
         if (-not (Test-SourisSansAcceleration)) {
             Set-SourisSansAcceleration -DesactiverAcceleration $true
-            Ecrire-Journal 'Opti Fortnite : accélération souris désactivée.'
+            Ecrire-Journal 'Opti Fortnite : acceleration souris desactivee.'
             $changements++
         }
-    } catch { $erreurs++; Ecrire-Journal "Opti Fortnite, souris : problème. $($_.Exception.Message)" }
+    } catch { $erreurs++; Ecrire-Journal "Opti Fortnite, souris : probleme. $($_.Exception.Message)" }
     try {
         if (-not (Test-TransparenceDesactivee)) {
             Set-TransparenceDesactivee -Desactiver $true
-            Ecrire-Journal 'Opti Fortnite : transparence désactivée.'
+            Ecrire-Journal 'Opti Fortnite : transparence desactivee.'
             $changements++
         }
-    } catch { $erreurs++; Ecrire-Journal "Opti Fortnite, transparence : problème. $($_.Exception.Message)" }
+    } catch { $erreurs++; Ecrire-Journal "Opti Fortnite, transparence : probleme. $($_.Exception.Message)" }
 
     if ($erreurs -eq 0) {
-        Ecrire-Journal "Opti Fortnite terminé : $changements réglage(s) changé(s). Redémarre le PC pour être sûr que tout est pris en compte."
+        Ecrire-Journal "Opti Fortnite termine : $changements reglage(s) change(s). Redemarre le PC pour etre sur que tout est pris en compte."
     } else {
-        Ecrire-Journal "Opti Fortnite terminé avec $erreurs problème(s) : $changements réglage(s) changé(s). Lis le Journal ci-dessus."
+        Ecrire-Journal "Opti Fortnite termine avec $erreurs probleme(s) : $changements reglage(s) change(s). Lis le Journal ci-dessus."
     }
-    Ecrire-Journal "Pense aux réglages dans Fortnite, listés dans la section Fortnite. OptiEnzo ne modifie pas les fichiers de Fortnite."
+    Ecrire-Journal "Pense aux reglages dans Fortnite, listes dans la section Fortnite. OptiEnzo ne modifie pas les fichiers de Fortnite."
     Actualiser-Etats
 }
 
@@ -267,17 +267,17 @@ function Remplir-ListeFortnite {
     } else {
         $lignes = @(
             'Mode de rendu : Performance (le plus gros levier)',
-            'NVIDIA Reflex : On + Boost', 'Plein écran', 'VSync : désactivée',
+            'NVIDIA Reflex : On + Boost', 'Plein ecran', 'VSync : desactivee',
             'Distance d''affichage : Proche ou Moyenne', 'Textures : Faible',
-            'Maillages (meshes) : Faible', 'Résolution 3D : 100 %',
-            'Ombres : désactivées', 'Anticrénelage : désactivé', 'Effets : Faible',
-            'Flou de mouvement : désactivé',
-            'Limite FPS : les Hz de ton écran, ou illimitée')
-        Ecrire-Journal 'Profil Fortnite illisible : liste de secours affichée.'
+            'Maillages (meshes) : Faible', 'Resolution 3D : 100 %',
+            'Ombres : desactivees', 'Anticrenelage : desactive', 'Effets : Faible',
+            'Flou de mouvement : desactive',
+            'Limite FPS : les Hz de ton ecran, ou illimitee')
+        Ecrire-Journal 'Profil Fortnite illisible : liste de secours affichee.'
     }
     $script:ListeFortnite.Children.Clear()
     foreach ($ligne in $lignes) {
-        [void]$script:ListeFortnite.Children.Add((New-TexteListe -Texte ('• ' + [string]$ligne)))
+        [void]$script:ListeFortnite.Children.Add((New-TexteListe -Texte ('- ' + [string]$ligne)))
     }
 }
 
@@ -288,24 +288,24 @@ function Remplir-ListeNvidia {
         foreach ($def in $defs) { $lignes += [string]$def.nom }
     } else {
         $lignes = @(
-            'Mode de gestion de l''alimentation = Privilégier les performances maximales',
+            'Mode de gestion de l''alimentation = Privilegier les performances maximales',
             'Mode faible latence = Ultra (Fortnite : Reflex On + Boost dans le jeu passe avant)',
-            'Taille du cache de shaders = Illimité ou 10 Go',
-            'Filtrage de texture - Qualité = Hautes performances')
-        Ecrire-Journal 'tweaks.json illisible pour NVIDIA : liste de secours affichée.'
+            'Taille du cache de shaders = Illimite ou 10 Go',
+            'Filtrage de texture - Qualite = Hautes performances')
+        Ecrire-Journal 'tweaks.json illisible pour NVIDIA : liste de secours affichee.'
     }
     $script:ListeNvidia.Children.Clear()
     foreach ($ligne in $lignes) {
-        [void]$script:ListeNvidia.Children.Add((New-TexteListe -Texte ('• ' + $ligne)))
+        [void]$script:ListeNvidia.Children.Add((New-TexteListe -Texte ('- ' + $ligne)))
     }
-    $script:TexteNvidia = "Opti NVIDIA - Panneau de configuration NVIDIA > Gérer les paramètres 3D > Paramètres globaux`r`n" +
+    $script:TexteNvidia = "Opti NVIDIA - Panneau de configuration NVIDIA > Gerer les parametres 3D > Parametres globaux`r`n" +
         (($lignes | ForEach-Object { '- ' + $_ }) -join "`r`n")
 }
 
 function Remplir-Catalogue {
     $script:ListeCatalogue.Children.Clear()
     if ($script:DefinitionsListe.Count -eq 0) {
-        [void]$script:ListeCatalogue.Children.Add((New-TexteListe -Texte 'Catalogue illisible : tweaks.json introuvable ou cassé. Les réglages de base restent utilisables.'))
+        [void]$script:ListeCatalogue.Children.Add((New-TexteListe -Texte 'Catalogue illisible : tweaks.json introuvable ou casse. Les reglages de base restent utilisables.'))
         return
     }
     foreach ($categorie in (Get-Categories)) {
@@ -314,13 +314,13 @@ function Remplir-Catalogue {
         [void]$script:ListeCatalogue.Children.Add((New-TexteListe -Texte $categorie.Nom -Gras $true -Taille 17))
         foreach ($def in $defs) {
             $statut = switch ([string]$def.statut) {
-                'applique' { 'appliqué par case' }
-                'guide' { 'guidé' }
+                'applique' { 'applique par case' }
+                'guide' { 'guide' }
                 'lecture-seule' { 'lecture seule' }
-                'refuse' { 'REFUSÉ' }
+                'refuse' { 'REFUSE' }
                 default { [string]$def.statut }
             }
-            $texte = "• [$statut] $($def.nom) — $($def.explication) Impact : $($def.impact) Risque : $($def.risque)"
+            $texte = "- [$statut] $($def.nom) - $($def.explication) Impact : $($def.impact) Risque : $($def.risque)"
             [void]$script:ListeCatalogue.Children.Add((New-TexteListe -Texte $texte -Taille 13))
         }
     }
@@ -328,7 +328,7 @@ function Remplir-Catalogue {
     $connues = @(Get-Categories | ForEach-Object { $_.Id })
     $autres = @($script:DefinitionsListe | Where-Object { $_.categorie -notin $connues })
     foreach ($def in $autres) {
-        [void]$script:ListeCatalogue.Children.Add((New-TexteListe -Texte "• [$($def.statut)] $($def.nom) — $($def.explication)" -Taille 13))
+        [void]$script:ListeCatalogue.Children.Add((New-TexteListe -Texte "- [$($def.statut)] $($def.nom) - $($def.explication)" -Taille 13))
     }
 }
 
@@ -339,7 +339,7 @@ function Remplir-ListeExpert {
     $defs = @($script:DefinitionsListe | Where-Object {
         $_.categorie -eq 'expert' -and $_.statut -eq 'applique' })
     if ($defs.Count -eq 0) {
-        [void]$script:ListeExpert.Children.Add((New-TexteListe -Texte 'Section Expert indisponible : tweaks.json illisible. Aucune case expert inventée.'))
+        [void]$script:ListeExpert.Children.Add((New-TexteListe -Texte 'Section Expert indisponible : tweaks.json illisible. Aucune case expert inventee.'))
         return
     }
     foreach ($def in $defs) {
@@ -355,7 +355,7 @@ function Remplir-ListeExpert {
         $expl.Margin = New-Object System.Windows.Thickness(28, 0, 0, 4)
         $expl.Foreground = [System.Windows.Media.Brushes]::DimGray
         [void]$script:ListeExpert.Children.Add($expl)
-        $etat = New-TexteListe -Texte 'État actuel : lecture en cours...' -Taille 13
+        $etat = New-TexteListe -Texte 'Etat actuel : lecture en cours...' -Taille 13
         $etat.Margin = New-Object System.Windows.Thickness(28, 0, 0, 4)
         $etat.FontWeight = [System.Windows.FontWeights]::SemiBold
         $etat.Foreground = [System.Windows.Media.Brushes]::RoyalBlue
@@ -370,7 +370,7 @@ function Actualiser-Diagnostic {
     $d = Get-DiagnosticComplet
     $script:DernierDiagnostic = $d
     $script:TxtDiagnostic.Text = $d.Resume
-    $script:TxtAlertesDiagnostic.Text = (($d.Alertes | ForEach-Object { '• ' + $_ }) -join "`r`n")
+    $script:TxtAlertesDiagnostic.Text = (($d.Alertes | ForEach-Object { '- ' + $_ }) -join "`r`n")
     $script:TxtNvidiaEtat.Text = Get-EtatNvidia
     try { $script:TxtPilotes.Text = Get-TextePilotes } catch { }
     $lignesCpu = @($d.Resume -split "`r`n" | Where-Object {
@@ -389,16 +389,16 @@ function Actualiser-EtatsAvances {
     else { $script:TxtEffetsVisuelsEtat.Text = 'Actuellement : effets Windows normaux' }
     $script:TxtUsbPcieEtat.Text = Get-EtatUsbPcie
     $prio = Get-ValeurRegistre -Chemin $script:CheminPriorityControl -Nom 'Win32PrioritySeparation'
-    if ($null -eq $prio) { $script:TxtPrioriteWin32Etat.Text = 'Actuellement : valeur par défaut de Windows' }
+    if ($null -eq $prio) { $script:TxtPrioriteWin32Etat.Text = 'Actuellement : valeur par defaut de Windows' }
     else { $script:TxtPrioriteWin32Etat.Text = "Actuellement : $prio" }
     $exe = Find-FortniteExe
     if ([string]::IsNullOrEmpty($exe)) {
         $script:TxtPowerThrottlingEtat.Text = 'Actuellement : Fortnite introuvable sur ce PC'
     } else {
-        $script:TxtPowerThrottlingEtat.Text = "Actuellement : Fortnite trouvé ($exe). État Power Throttling : inconnu (Windows ne le donne pas simplement)."
+        $script:TxtPowerThrottlingEtat.Text = "Actuellement : Fortnite trouve ($exe). Etat Power Throttling : inconnu (Windows ne le donne pas simplement)."
     }
     $mpo = Get-ValeurRegistre -Chemin $script:CheminDwm -Nom 'OverlayTestMode'
-    if ($mpo -eq 5) { $script:TxtMpoEtat.Text = 'Actuellement : MPO désactivé' }
+    if ($mpo -eq 5) { $script:TxtMpoEtat.Text = 'Actuellement : MPO desactive' }
     else { $script:TxtMpoEtat.Text = 'Actuellement : MPO normal' }
     try { Actualiser-EtatsExpert } catch { }
 }
@@ -407,7 +407,7 @@ function Actualiser-EtatsExpert {
     if ($null -eq $script:EtatsExpert) { return }
     foreach ($id in @($script:EtatsExpert.Keys)) {
         try { $script:EtatsExpert[$id].Text = Get-EtatExpert -Id $id }
-        catch { $script:EtatsExpert[$id].Text = 'État actuel : inconnu' }
+        catch { $script:EtatsExpert[$id].Text = 'Etat actuel : inconnu' }
     }
 }
 
@@ -442,21 +442,21 @@ function Detecter-PC {
     }
     $typePc = 'fixe'
     if ($d.Portable) { $typePc = 'portable' }
-    $resume = "Ton PC : $typePc, $($d.RamGo) Go de RAM à $($d.RamVitesse) MT/s, écran $($d.Hz) Hz, carte $($d.VendeurGpu). " +
-        "$($d.Alertes.Count) point(s) à regarder dans Diagnostic. Cases recommandées cochées : RIEN n'est appliqué, vérifie puis clique Appliquer."
+    $resume = "Ton PC : $typePc, $($d.RamGo) Go de RAM a $($d.RamVitesse) MT/s, ecran $($d.Hz) Hz, carte $($d.VendeurGpu). " +
+        "$($d.Alertes.Count) point(s) a regarder dans Diagnostic. Cases recommandees cochees : RIEN n'est applique, verifie puis clique Appliquer."
     if ($d.Portable) {
-        $resume += ' Portable détecté : plan Performances NON coché à cause de la chaleur/batterie, coche-le toi-même si tu es branché.'
+        $resume += ' Portable detecte : plan Performances NON coche a cause de la chaleur/batterie, coche-le toi-meme si tu es branche.'
     }
     if ($d.VendeurGpu -eq 'NVIDIA') {
         $resume += ' Carte NVIDIA : fais aussi la section Opti NVIDIA ci-dessous.'
     } elseif ($d.VendeurGpu -eq 'AMD') {
-        $resume += ' Carte AMD : Anti-Lag dans Adrenalin, voir section Opti NVIDIA pour l''équivalent.'
+        $resume += ' Carte AMD : Anti-Lag dans Adrenalin, voir section Opti NVIDIA pour l''equivalent.'
     }
     if ($d.RamGo -le 16) {
-        $resume += ' Petite RAM : attention aux processus lourds et aux applis au démarrage.'
+        $resume += ' Petite RAM : attention aux processus lourds et aux applis au demarrage.'
     }
     $script:TxtResumeDetection.Text = $resume
-    Ecrire-Journal 'Détection terminée. Cases recommandées cochées, rien appliqué. Vérifie puis clique Appliquer, Appliquer l''avancé ou Appliquer l''expert.'
+    Ecrire-Journal 'Detection terminee. Cases recommandees cochees, rien applique. Verifie puis clique Appliquer, Appliquer l''avance ou Appliquer l''expert.'
 }
 
 # ---------- Avance ----------
@@ -479,24 +479,24 @@ function Appliquer-AvanceIds {
     foreach ($id in $Ids) {
         try {
             switch ($id) {
-                'hags-activer' { Set-Hags -Activer $true; $redemarrage = $true; Ecrire-Journal 'Avancé : HAGS activé. Redémarre le PC.' }
-                'hags-desactiver' { Set-Hags -Activer $false; $redemarrage = $true; Ecrire-Journal 'Avancé : HAGS désactivé. Redémarre le PC.' }
-                'plan-ultime' { Set-PlanUltime; Ecrire-Journal 'Avancé : plan Performances optimales activé.' }
-                'effets-visuels' { Set-EffetsVisuelsPerformances; Ecrire-Journal 'Avancé : effets visuels en mode performances, polices gardées lisses.' }
-                'usb-pcie' { Set-UsbPcieSansEconomie; Ecrire-Journal 'Avancé : suspension USB et PCIe ASPM désactivées sur le plan actuel.' }
-                'priorite-win32' { Set-PrioriteWin32; $redemarrage = $true; Ecrire-Journal 'Avancé : Win32PrioritySeparation = 40. Redémarre et teste.' }
+                'hags-activer' { Set-Hags -Activer $true; $redemarrage = $true; Ecrire-Journal 'Avance : HAGS active. Redemarre le PC.' }
+                'hags-desactiver' { Set-Hags -Activer $false; $redemarrage = $true; Ecrire-Journal 'Avance : HAGS desactive. Redemarre le PC.' }
+                'plan-ultime' { Set-PlanUltime; Ecrire-Journal 'Avance : plan Performances optimales active.' }
+                'effets-visuels' { Set-EffetsVisuelsPerformances; Ecrire-Journal 'Avance : effets visuels en mode performances, polices gardees lisses.' }
+                'usb-pcie' { Set-UsbPcieSansEconomie; Ecrire-Journal 'Avance : suspension USB et PCIe ASPM desactivees sur le plan actuel.' }
+                'priorite-win32' { Set-PrioriteWin32; $redemarrage = $true; Ecrire-Journal 'Avance : Win32PrioritySeparation = 40. Redemarre et teste.' }
                 'power-throttling-fortnite' {
                     $exe = Set-PowerThrottlingFortnite
-                    Ecrire-Journal "Avancé : Power Throttling désactivé pour Fortnite ($exe)."
+                    Ecrire-Journal "Avance : Power Throttling desactive pour Fortnite ($exe)."
                 }
-                'mpo' { Set-MpoDesactive; $redemarrage = $true; Ecrire-Journal 'Avancé : MPO désactivé. Redémarre le PC.' }
-                default { Ecrire-Journal "Avancé : réglage inconnu ignoré ($id)." }
+                'mpo' { Set-MpoDesactive; $redemarrage = $true; Ecrire-Journal 'Avance : MPO desactive. Redemarre le PC.' }
+                default { Ecrire-Journal "Avance : reglage inconnu ignore ($id)." }
             }
         } catch {
-            Ecrire-Journal "Avancé $id : problème. $($_.Exception.Message)"
+            Ecrire-Journal "Avance $id : probleme. $($_.Exception.Message)"
         }
     }
-    if ($redemarrage) { Ecrire-Journal 'Redémarre le PC pour que les réglages avancés soient pris en compte.' }
+    if ($redemarrage) { Ecrire-Journal 'Redemarre le PC pour que les reglages avances soient pris en compte.' }
     Actualiser-Etats
     Actualiser-EtatsAvances
 }
@@ -504,12 +504,12 @@ function Appliquer-AvanceIds {
 function Appliquer-Avance {
     $ids = @(Get-IdsAvanceCoches)
     if ($ids.Count -eq 0) {
-        Ecrire-Journal 'Avancé : aucune case cochée, rien à appliquer.'
+        Ecrire-Journal 'Avance : aucune case cochee, rien a appliquer.'
         return
     }
     if (($ids -contains 'hags-activer') -and ($ids -contains 'hags-desactiver')) {
         [System.Windows.MessageBox]::Show(
-            'Tu as coché HAGS activer ET désactiver. Choisis-en un seul.',
+            'Tu as coche HAGS activer ET desactiver. Choisis-en un seul.',
             'OptiEnzo') | Out-Null
         return
     }
@@ -518,20 +518,20 @@ function Appliquer-Avance {
         $def = Get-DefinitionTweak -Id $id
         if ($null -ne $def) { $noms += [string]$def.nom } else { $noms += $id }
     }
-    $texte = "Appliquer ces réglages avancés ?`r`n`r`n" +
-        (($noms | ForEach-Object { '• ' + $_ }) -join "`r`n") +
-        "`r`n`r`nValeurs d'origine sauvegardées. Tout remettre comme avant annule." +
-        "`r`nCertains demandent un redémarrage."
-    $reponse = [System.Windows.MessageBox]::Show($texte, 'Avancé : à tester',
+    $texte = "Appliquer ces reglages avances ?`r`n`r`n" +
+        (($noms | ForEach-Object { '- ' + $_ }) -join "`r`n") +
+        "`r`n`r`nValeurs d'origine sauvegardees. Tout remettre comme avant annule." +
+        "`r`nCertains demandent un redemarrage."
+    $reponse = [System.Windows.MessageBox]::Show($texte, 'Avance : a tester',
         [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Warning)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {
-        Ecrire-Journal 'Avancé annulé : rien changé.'
+        Ecrire-Journal 'Avance annule : rien change.'
         return
     }
     $besoinAdmin = @($ids | Where-Object {
         $_ -in @('hags-activer', 'hags-desactiver', 'priorite-win32', 'mpo', 'power-throttling-fortnite') }).Count -gt 0
     if ($besoinAdmin -and -not (Test-Admin)) {
-        Ecrire-Journal 'Avancé : Windows va demander ton accord admin. Clique Oui, la nouvelle fenêtre appliquera ce que tu as confirmé.'
+        Ecrire-Journal 'Avance : Windows va demander ton accord admin. Clique Oui, la nouvelle fenetre appliquera ce que tu as confirme.'
         $args = '-NoProfile -ExecutionPolicy Bypass -STA -File "' + $script:CheminLanceur +
             '" -AvanceConfirme "' + ($ids -join ',') + '"'
         Start-Process -FilePath 'powershell.exe' -ArgumentList $args -Verb RunAs
@@ -555,15 +555,15 @@ function Appliquer-ExpertIds {
         try {
             if ($script:ExpertRegistre.ContainsKey($id)) {
                 Set-ExpertRegistre -Id $id
-                Ecrire-Journal "Expert appliqué : $id"
+                Ecrire-Journal "Expert applique : $id"
             } elseif ($script:ExpertServices.ContainsKey($id)) {
                 Set-ExpertServices -Id $id
-                Ecrire-Journal "Expert appliqué : $id (service désactivé, état d'origine sauvegardé)"
+                Ecrire-Journal "Expert applique : $id (service desactive, etat d'origine sauvegarde)"
             } elseif ($script:ExpertDebloat.ContainsKey($id)) {
                 Set-ExpertDebloat -Id $id
             } else {
                 switch ($id) {
-                    'expert-taches-telemetrie' { Set-ExpertTaches; Ecrire-Journal 'Expert : tâches télémétrie désactivées.' }
+                    'expert-taches-telemetrie' { Set-ExpertTaches; Ecrire-Journal 'Expert : taches telemetrie desactivees.' }
                     'expert-nagle' { Set-ExpertNagle }
                     'expert-economie-carte' { Set-ExpertEconomieCarteReseau }
                     'expert-dns-cloudflare' { Set-ExpertDns -Fournisseur 'Cloudflare' }
@@ -571,14 +571,14 @@ function Appliquer-ExpertIds {
                     'expert-compression-memoire' { Set-ExpertCompressionMemoire }
                     'expert-purge-standby' { Invoke-PurgeStandby }
                     'expert-core-parking' { Set-ExpertCoreParking }
-                    default { Ecrire-Journal "Expert : réglage inconnu ignoré ($id)." }
+                    default { Ecrire-Journal "Expert : reglage inconnu ignore ($id)." }
                 }
             }
         } catch {
-            Ecrire-Journal "Expert $id : problème. $($_.Exception.Message)"
+            Ecrire-Journal "Expert $id : probleme. $($_.Exception.Message)"
         }
     }
-    Ecrire-Journal 'Expert terminé. Redémarre le PC, teste, et remets comme avant si c''est pire.'
+    Ecrire-Journal 'Expert termine. Redemarre le PC, teste, et remets comme avant si c''est pire.'
     Actualiser-Etats
     Actualiser-EtatsAvances
 }
@@ -586,12 +586,12 @@ function Appliquer-ExpertIds {
 function Appliquer-Expert {
     $ids = @(Get-IdsExpertCoches)
     if ($ids.Count -eq 0) {
-        Ecrire-Journal 'Expert : aucune case cochée, rien à appliquer.'
+        Ecrire-Journal 'Expert : aucune case cochee, rien a appliquer.'
         return
     }
     if (($ids -contains 'expert-dns-cloudflare') -and ($ids -contains 'expert-dns-google')) {
         [System.Windows.MessageBox]::Show(
-            'Tu as coché DNS Cloudflare ET Google. Choisis-en un seul.',
+            'Tu as coche DNS Cloudflare ET Google. Choisis-en un seul.',
             'OptiEnzo') | Out-Null
         return
     }
@@ -600,22 +600,22 @@ function Appliquer-Expert {
         $def = Get-DefinitionTweak -Id $id
         if ($null -ne $def) { $noms += [string]$def.nom } else { $noms += $id }
     }
-    $texte = "EXPERT : appliquer ces réglages ?`r`n`r`n" +
-        (($noms | ForEach-Object { '• ' + $_ }) -join "`r`n") +
-        "`r`n`r`nÉtat d'origine sauvegardé, Tout remettre comme avant restaure." +
-        "`r`nServices coupés = fonctions coupées (imprimante, Bluetooth, Xbox...)." +
-        "`r`nApplis enlevées = réinstallation via Microsoft Store."
-    $reponse = [System.Windows.MessageBox]::Show($texte, 'Expert : confirmation séparée',
+    $texte = "EXPERT : appliquer ces reglages ?`r`n`r`n" +
+        (($noms | ForEach-Object { '- ' + $_ }) -join "`r`n") +
+        "`r`n`r`nEtat d'origine sauvegarde, Tout remettre comme avant restaure." +
+        "`r`nServices coupes = fonctions coupees (imprimante, Bluetooth, Xbox...)." +
+        "`r`nApplis enlevees = reinstallation via Microsoft Store."
+    $reponse = [System.Windows.MessageBox]::Show($texte, 'Expert : confirmation separee',
         [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Warning)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {
-        Ecrire-Journal 'Expert annulé : rien changé.'
+        Ecrire-Journal 'Expert annule : rien change.'
         return
     }
     $sansAdmin = @('expert-animations', 'expert-delai-menus', 'expert-delai-demarrage',
         'expert-widgets', 'expert-copilot', 'expert-recherche', 'expert-overlay-gamebar')
     $besoinAdmin = @($ids | Where-Object { $_ -notin $sansAdmin -and $_ -notlike 'expert-debloat-*' }).Count -gt 0
     if ($besoinAdmin -and -not (Test-Admin)) {
-        Ecrire-Journal 'Expert : Windows va demander ton accord admin. Clique Oui, la nouvelle fenêtre appliquera ce que tu as confirmé.'
+        Ecrire-Journal 'Expert : Windows va demander ton accord admin. Clique Oui, la nouvelle fenetre appliquera ce que tu as confirme.'
         $args = '-NoProfile -ExecutionPolicy Bypass -STA -File "' + $script:CheminLanceur +
             '" -ExpertConfirme "' + ($ids -join ',') + '"'
         Start-Process -FilePath 'powershell.exe' -ArgumentList $args -Verb RunAs
@@ -631,20 +631,20 @@ function Get-ElementsProfil {
     param([string]$Id)
     if ($Id -eq 'competitive') {
         return @(
-            @{ Id = 'capture'; Libelle = 'Capture en arrière-plan Game DVR : désactivée' }
-            @{ Id = 'effets-visuels'; Libelle = 'Effets visuels Windows : mode performances (polices gardées lisses)' }
-            @{ Id = 'notifications'; Libelle = 'Notifications Windows : désactivées (toutes, pas que pendant le jeu)' }
-            @{ Id = 'plan-performances'; Libelle = "Plan d'alimentation : Performances élevées" }
-            @{ Id = 'expert-nagle'; Libelle = 'Nagle désactivé sur les cartes actives : TcpAckFrequency=1 et TCPNoDelay=1 (effet faible, à tester)' }
-            @{ Id = 'expert-service-sysmain'; Libelle = 'Service SysMain : arrêté et désactivé' }
+            @{ Id = 'capture'; Libelle = 'Capture en arriere-plan Game DVR : desactivee' }
+            @{ Id = 'effets-visuels'; Libelle = 'Effets visuels Windows : mode performances (polices gardees lisses)' }
+            @{ Id = 'notifications'; Libelle = 'Notifications Windows : desactivees (toutes, pas que pendant le jeu)' }
+            @{ Id = 'plan-performances'; Libelle = "Plan d'alimentation : Performances elevees" }
+            @{ Id = 'expert-nagle'; Libelle = 'Nagle desactive sur les cartes actives : TcpAckFrequency=1 et TCPNoDelay=1 (effet faible, a tester)' }
+            @{ Id = 'expert-service-sysmain'; Libelle = 'Service SysMain : arrete et desactive' }
         )
     }
     if ($Id -eq 'debloat-leger') {
         return @(
-            @{ Id = 'expert-service-sysmain'; Libelle = 'Service SysMain : arrêté et désactivé' }
-            @{ Id = 'expert-service-wsearch'; Libelle = 'Indexation Windows Search (service WSearch) : arrêtée et désactivée (recherche de fichiers plus lente)' }
-            @{ Id = 'expert-telemetrie-reduite'; Libelle = 'Télémétrie réduite : AllowTelemetry = 0 (Windows peut ignorer sur les éditions grand public)' }
-            @{ Id = 'expert-service-diagtrack'; Libelle = 'Service DiagTrack (télémétrie) : arrêté et désactivé' }
+            @{ Id = 'expert-service-sysmain'; Libelle = 'Service SysMain : arrete et desactive' }
+            @{ Id = 'expert-service-wsearch'; Libelle = 'Indexation Windows Search (service WSearch) : arretee et desactivee (recherche de fichiers plus lente)' }
+            @{ Id = 'expert-telemetrie-reduite'; Libelle = 'Telemetrie reduite : AllowTelemetry = 0 (Windows peut ignorer sur les editions grand public)' }
+            @{ Id = 'expert-service-diagtrack'; Libelle = 'Service DiagTrack (telemetrie) : arrete et desactive' }
         )
     }
     return @()
@@ -653,7 +653,7 @@ function Get-ElementsProfil {
 function Get-NomProfil {
     param([string]$Id)
     if ($Id -eq 'competitive') { return 'Profil Competitive / Faible latence' }
-    if ($Id -eq 'debloat-leger') { return 'Profil Debloat léger' }
+    if ($Id -eq 'debloat-leger') { return 'Profil Debloat leger' }
     if ($Id -eq 'fortnite') { return 'Profil Fortnite' }
     return $Id
 }
@@ -689,7 +689,7 @@ function Appliquer-ElementProfil {
         { $_ -in @('expert-service-sysmain', 'expert-service-wsearch', 'expert-service-diagtrack') } {
             Set-ExpertServices -Id $Id
         }
-        default { throw "Élément de profil inconnu : $Id" }
+        default { throw "Element de profil inconnu : $Id" }
     }
 }
 
@@ -697,7 +697,7 @@ function Appliquer-Profil {
     param([string]$Id, [bool]$DejaConfirme = $false)
     $elements = @(Get-ElementsProfil -Id $Id)
     if ($elements.Count -eq 0) {
-        Ecrire-Journal "Profil inconnu ignoré : $Id"
+        Ecrire-Journal "Profil inconnu ignore : $Id"
         return
     }
     $nom = Get-NomProfil -Id $Id
@@ -710,46 +710,46 @@ function Appliquer-Profil {
             $dejaFaits += $element
         } else {
             if ($null -eq $etat -or [string]$etat -eq 'partiel') {
-                $element = @{ Id = $element.Id; Libelle = ($element.Libelle + ' (état actuel inconnu ou partiel)') }
+                $element = @{ Id = $element.Id; Libelle = ($element.Libelle + ' (etat actuel inconnu ou partiel)') }
             }
             $aChanger += $element
         }
     }
     if ($aChanger.Count -eq 0) {
         $script:ProfilChoisi = $Id
-        $script:TxtProfilEtat.Text = "$nom : déjà appliqué, rien à changer."
-        Ecrire-Journal "$nom : rien à changer, tout est déjà appliqué."
+        $script:TxtProfilEtat.Text = "$nom : deja applique, rien a changer."
+        Ecrire-Journal "$nom : rien a changer, tout est deja applique."
         [System.Windows.MessageBox]::Show(
-            "$nom : tout est déjà appliqué sur ton PC.`r`nRien à changer.",
+            "$nom : tout est deja applique sur ton PC.`r`nRien a changer.",
             $nom) | Out-Null
         return
     }
     if (-not $DejaConfirme) {
         $texte = "$nom va changer exactement :`r`n`r`n" +
-            (($aChanger | ForEach-Object { '• ' + $_.Libelle }) -join "`r`n")
+            (($aChanger | ForEach-Object { '- ' + $_.Libelle }) -join "`r`n")
         if ($dejaFaits.Count -gt 0) {
-            $texte += "`r`n`r`nDéjà fait, pas retouché :`r`n" +
-                (($dejaFaits | ForEach-Object { '• ' + $_.Libelle }) -join "`r`n")
+            $texte += "`r`n`r`nDeja fait, pas retouche :`r`n" +
+                (($dejaFaits | ForEach-Object { '- ' + $_.Libelle }) -join "`r`n")
         }
-        $texte += "`r`n`r`nValeurs et états d'origine sauvegardés avant chaque changement." +
+        $texte += "`r`n`r`nValeurs et etats d'origine sauvegardes avant chaque changement." +
             "`r`nTout remettre comme avant annule le profil." +
             "`r`nWindows va demander ton accord admin." +
             "`r`n`r`nTu veux appliquer ?"
         $reponse = [System.Windows.MessageBox]::Show($texte, $nom,
             [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Warning)
         if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {
-            Ecrire-Journal "$nom annulé : rien changé."
+            Ecrire-Journal "$nom annule : rien change."
             return
         }
     }
     $script:ProfilChoisi = $Id
     if (-not (Test-Admin)) {
         if ($DejaConfirme) {
-            Ecrire-Journal "$nom : admin manquant, rien appliqué. Relance le profil et clique Oui à la demande Windows."
-            $script:TxtProfilEtat.Text = "$nom : admin manquant, rien appliqué."
+            Ecrire-Journal "$nom : admin manquant, rien applique. Relance le profil et clique Oui a la demande Windows."
+            $script:TxtProfilEtat.Text = "$nom : admin manquant, rien applique."
             return
         }
-        Ecrire-Journal "$nom : Windows va demander ton accord admin. Clique Oui, la nouvelle fenêtre appliquera ce que tu as confirmé."
+        Ecrire-Journal "$nom : Windows va demander ton accord admin. Clique Oui, la nouvelle fenetre appliquera ce que tu as confirme."
         $args = '-NoProfile -ExecutionPolicy Bypass -STA -File "' + $script:CheminLanceur +
             '" -ProfilConfirme "' + $Id + '"'
         Start-Process -FilePath 'powershell.exe' -ArgumentList $args -Verb RunAs
@@ -761,19 +761,19 @@ function Appliquer-Profil {
     foreach ($element in $aChanger) {
         try {
             Appliquer-ElementProfil -Id $element.Id
-            Ecrire-Journal "$nom : $($element.Libelle) — fait."
+            Ecrire-Journal "$nom : $($element.Libelle) - fait."
             $faits++
         } catch {
             $erreurs++
-            Ecrire-Journal "$nom : $($element.Libelle) — problème, on continue les autres. $($_.Exception.Message)"
+            Ecrire-Journal "$nom : $($element.Libelle) - probleme, on continue les autres. $($_.Exception.Message)"
         }
     }
     if ($erreurs -eq 0) {
-        $script:TxtProfilEtat.Text = "$nom appliqué : $faits changement(s). Redémarre le PC et teste."
-        Ecrire-Journal "$nom terminé : $faits changement(s), aucune erreur. Redémarre le PC et teste."
+        $script:TxtProfilEtat.Text = "$nom applique : $faits changement(s). Redemarre le PC et teste."
+        Ecrire-Journal "$nom termine : $faits changement(s), aucune erreur. Redemarre le PC et teste."
     } else {
-        $script:TxtProfilEtat.Text = "$nom appliqué avec $erreurs problème(s) : $faits changement(s) faits. Lis le Journal."
-        Ecrire-Journal "$nom terminé avec $erreurs problème(s) : $faits changement(s) faits, les autres ont continué."
+        $script:TxtProfilEtat.Text = "$nom applique avec $erreurs probleme(s) : $faits changement(s) faits. Lis le Journal."
+        Ecrire-Journal "$nom termine avec $erreurs probleme(s) : $faits changement(s) faits, les autres ont continue."
     }
     Actualiser-Etats
     Actualiser-EtatsAvances
@@ -858,13 +858,13 @@ function Exporter-Configuration {
     $dialogue.FileName = 'optienzo-configuration.json'
     $dialogue.InitialDirectory = $script:Racine
     if ($dialogue.ShowDialog() -ne $true) {
-        Ecrire-Journal 'Export annulé : aucun fichier écrit.'
+        Ecrire-Journal 'Export annule : aucun fichier ecrit.'
         return
     }
     $json = $objet | ConvertTo-Json -Depth 6
     Set-Content -Path $dialogue.FileName -Value $json -Encoding UTF8
-    $script:TxtConfigEtat.Text = "Configuration exportée : $($dialogue.FileName). Aucun secret dedans, seulement les cases cochées et le profil choisi."
-    Ecrire-Journal "Configuration exportée dans $($dialogue.FileName). Aucun secret exporté."
+    $script:TxtConfigEtat.Text = "Configuration exportee : $($dialogue.FileName). Aucun secret dedans, seulement les cases cochees et le profil choisi."
+    Ecrire-Journal "Configuration exportee dans $($dialogue.FileName). Aucun secret exporte."
 }
 
 function Importer-Configuration {
@@ -873,7 +873,7 @@ function Importer-Configuration {
     $dialogue.Filter = 'Configuration OptiEnzo (*.json)|*.json|Tous les fichiers (*.*)|*.*'
     $dialogue.InitialDirectory = $script:Racine
     if ($dialogue.ShowDialog() -ne $true) {
-        Ecrire-Journal 'Import annulé : rien coché, rien appliqué.'
+        Ecrire-Journal 'Import annule : rien coche, rien applique.'
         return
     }
     $objet = Get-Content -Path $dialogue.FileName -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -926,21 +926,21 @@ function Importer-Configuration {
     if ($null -ne $profil -and -not [string]::IsNullOrWhiteSpace([string]$profil)) {
         if ([string]$profil -in @('competitive', 'debloat-leger', 'fortnite')) {
             $script:ProfilChoisi = [string]$profil
-            $texteProfil = "Profil importé : $(Get-NomProfil -Id ([string]$profil)). Clique son bouton pour l'appliquer, rien n'est fait tout seul."
+            $texteProfil = "Profil importe : $(Get-NomProfil -Id ([string]$profil)). Clique son bouton pour l'appliquer, rien n'est fait tout seul."
             $script:TxtProfilEtat.Text = $texteProfil
         } else {
             $inconnus += ('profil:' + [string]$profil)
-            $texteProfil = 'Profil du fichier inconnu, ignoré.'
+            $texteProfil = 'Profil du fichier inconnu, ignore.'
         }
     }
-    $texteInconnus = 'Aucun réglage inconnu.'
+    $texteInconnus = 'Aucun reglage inconnu.'
     if ($inconnus.Count -gt 0) {
-        $texteInconnus = "$($inconnus.Count) réglage(s) inconnu(s) ignoré(s) : $($inconnus -join ', ')."
+        $texteInconnus = "$($inconnus.Count) reglage(s) inconnu(s) ignore(s) : $($inconnus -join ', ')."
     }
-    $script:TxtConfigEtat.Text = "Configuration importée : $cochees case(s) cochée(s). $texteProfil $texteInconnus Rien n'est appliqué : vérifie, puis clique Appliquer, Appliquer l'avancé, Appliquer l'expert ou le bouton du profil."
-    Ecrire-Journal "Configuration importée depuis $($dialogue.FileName) : $cochees case(s) cochée(s), $($inconnus.Count) inconnu(s) ignoré(s). RIEN appliqué tout seul."
+    $script:TxtConfigEtat.Text = "Configuration importee : $cochees case(s) cochee(s). $texteProfil $texteInconnus Rien n'est applique : verifie, puis clique Appliquer, Appliquer l'avance, Appliquer l'expert ou le bouton du profil."
+    Ecrire-Journal "Configuration importee depuis $($dialogue.FileName) : $cochees case(s) cochee(s), $($inconnus.Count) inconnu(s) ignore(s). RIEN applique tout seul."
     [System.Windows.MessageBox]::Show(
-        "Configuration importée : $cochees case(s) cochée(s).`r`n$texteProfil`r`n$texteInconnus`r`n`r`nRien n'est appliqué. Vérifie les cases, puis clique Appliquer.",
+        "Configuration importee : $cochees case(s) cochee(s).`r`n$texteProfil`r`n$texteInconnus`r`n`r`nRien n'est applique. Verifie les cases, puis clique Appliquer.",
         'Importer une configuration') | Out-Null
 }
 
@@ -948,12 +948,12 @@ function Importer-Configuration {
 function Lancer-Benchmark {
     $script:BtnBenchmark.IsEnabled = $false
     try {
-        Ecrire-Journal 'Benchmark en cours (environ 10 secondes) : processeur, mémoire, disque. Ne lance rien de lourd pendant le test.'
+        Ecrire-Journal 'Benchmark en cours (environ 10 secondes) : processeur, memoire, disque. Ne lance rien de lourd pendant le test.'
         $script:TxtBenchmark.Text = 'Benchmark en cours...'
         $entree = Invoke-BenchmarkComplet
         $script:TxtBenchmark.Text = (Format-Benchmark -Entree $entree) +
-            "`r`nEnregistré dans benchmarks.json. Refais-en un après tes réglages, puis Comparer avant / après."
-        Ecrire-Journal 'Benchmark terminé et enregistré. Rappel : synthétique, ça ne remplace pas les FPS en jeu.'
+            "`r`nEnregistre dans benchmarks.json. Refais-en un apres tes reglages, puis Comparer avant / apres."
+        Ecrire-Journal 'Benchmark termine et enregistre. Rappel : synthetique, ca ne remplace pas les FPS en jeu.'
     } finally {
         $script:BtnBenchmark.IsEnabled = $true
     }
@@ -962,21 +962,21 @@ function Lancer-Benchmark {
 function Comparer-Benchmark {
     $texte = Get-ComparaisonBenchmark
     $script:TxtBenchmark.Text = $texte
-    Ecrire-Journal 'Comparaison benchmark avant / après affichée.'
+    Ecrire-Journal 'Comparaison benchmark avant / apres affichee.'
 }
 
 function Actualiser-Temperatures {
-    $script:TxtTemperatures.Text = 'Lecture des températures...'
+    $script:TxtTemperatures.Text = 'Lecture des temperatures...'
     $script:TxtTemperatures.Text = Get-Temperatures
-    Ecrire-Journal 'Températures regardées (lecture seule).'
+    Ecrire-Journal 'Temperatures regardees (lecture seule).'
 }
 
 function Lancer-TestReseau {
     $script:BtnTestReseau.IsEnabled = $false
     try {
-        Ecrire-Journal 'Test réseau en cours : ping box, 1.1.1.1, 8.8.8.8. Quelques secondes.'
+        Ecrire-Journal 'Test reseau en cours : ping box, 1.1.1.1, 8.8.8.8. Quelques secondes.'
         $script:TxtReseau.Text = Get-TestReseau
-        Ecrire-Journal 'Test réseau terminé. Rien n''a été changé sur ton réseau.'
+        Ecrire-Journal 'Test reseau termine. Rien n''a ete change sur ton reseau.'
     } finally {
         $script:BtnTestReseau.IsEnabled = $true
     }
@@ -984,7 +984,7 @@ function Lancer-TestReseau {
 
 function Actualiser-SanteDisque {
     $script:TxtDisque.Text = Get-SanteDisque
-    Ecrire-Journal 'Santé du disque regardée (lecture seule).'
+    Ecrire-Journal 'Sante du disque regardee (lecture seule).'
 }
 
 # ---------- Gestionnaire de demarrage ----------
@@ -992,8 +992,8 @@ function Get-EntreeDemarrageSelectionnee {
     $item = $script:LstDemarrage.SelectedItem
     if ($null -eq $item -or $item -isnot [System.Windows.Controls.ListBoxItem]) {
         [System.Windows.MessageBox]::Show(
-            'Sélectionne d''abord une appli dans la liste du démarrage.',
-            'Applications au démarrage') | Out-Null
+            'Selectionne d''abord une appli dans la liste du demarrage.',
+            'Applications au demarrage') | Out-Null
         return $null
     }
     return $item.Tag
@@ -1003,24 +1003,24 @@ function Desactiver-DemarrageSelection {
     $entree = Get-EntreeDemarrageSelectionnee
     if ($null -eq $entree) { return }
     if ($entree.Desactive) {
-        Ecrire-Journal "Démarrage : $($entree.Nom) est déjà désactivé par OptiEnzo."
+        Ecrire-Journal "Demarrage : $($entree.Nom) est deja desactive par OptiEnzo."
         return
     }
     if (-not $entree.Modifiable) {
         [System.Windows.MessageBox]::Show(
-            "« $($entree.Nom) » est pour tout le PC : lecture seule dans OptiEnzo.`r`nSi tu veux vraiment la couper, passe par le Gestionnaire des tâches, onglet Démarrage, en sachant ce que tu fais.",
-            'Applications au démarrage') | Out-Null
+            "" $($entree.Nom) " est pour tout le PC : lecture seule dans OptiEnzo.`r`nSi tu veux vraiment la couper, passe par le Gestionnaire des taches, onglet Demarrage, en sachant ce que tu fais.",
+            'Applications au demarrage') | Out-Null
         return
     }
     $avertissement = ''
     if ($entree.Critique) {
-        $avertissement = "`r`n`r`nATTENTION : cette entrée ressemble à un pilote, un antivirus ou une appli importante. La couper peut casser le son, la souris, la carte graphique ou ta protection. Si tu n'es pas sûr, clique Non."
+        $avertissement = "`r`n`r`nATTENTION : cette entree ressemble a un pilote, un antivirus ou une appli importante. La couper peut casser le son, la souris, la carte graphique ou ta protection. Si tu n'es pas sur, clique Non."
     }
-    $texte = "Désactiver « $($entree.Nom) » au démarrage ?`r`n`r`nCommande : $($entree.Commande)`r`n`r`nLa valeur d'origine est sauvegardée : tu pourras réactiver ici ou avec Tout remettre comme avant. L'appli n'est pas désinstallée, elle ne se lancera juste plus toute seule." + $avertissement
-    $reponse = [System.Windows.MessageBox]::Show($texte, 'Applications au démarrage',
+    $texte = "Desactiver " $($entree.Nom) " au demarrage ?`r`n`r`nCommande : $($entree.Commande)`r`n`r`nLa valeur d'origine est sauvegardee : tu pourras reactiver ici ou avec Tout remettre comme avant. L'appli n'est pas desinstallee, elle ne se lancera juste plus toute seule." + $avertissement
+    $reponse = [System.Windows.MessageBox]::Show($texte, 'Applications au demarrage',
         [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Warning)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {
-        Ecrire-Journal "Démarrage : désactivation de $($entree.Nom) annulée."
+        Ecrire-Journal "Demarrage : desactivation de $($entree.Nom) annulee."
         return
     }
     Ecrire-Journal (Disable-EntreeDemarrage -Entree $entree)
@@ -1031,15 +1031,15 @@ function Reactiver-DemarrageSelection {
     $entree = Get-EntreeDemarrageSelectionnee
     if ($null -eq $entree) { return }
     if (-not $entree.Desactive) {
-        Ecrire-Journal "Démarrage : $($entree.Nom) n'est pas désactivé par OptiEnzo, rien à réactiver."
+        Ecrire-Journal "Demarrage : $($entree.Nom) n'est pas desactive par OptiEnzo, rien a reactiver."
         return
     }
     $reponse = [System.Windows.MessageBox]::Show(
-        "Réactiver « $($entree.Nom) » au démarrage, comme avant ?",
-        'Applications au démarrage',
+        "Reactiver " $($entree.Nom) " au demarrage, comme avant ?",
+        'Applications au demarrage',
         [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Question)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {
-        Ecrire-Journal "Démarrage : réactivation de $($entree.Nom) annulée."
+        Ecrire-Journal "Demarrage : reactivation de $($entree.Nom) annulee."
         return
     }
     Ecrire-Journal (Enable-EntreeDemarrage -Entree $entree)

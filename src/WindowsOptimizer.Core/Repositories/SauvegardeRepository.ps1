@@ -1,4 +1,4 @@
-﻿# Sauvegarde des valeurs d'origine (JSON a la racine).
+# Sauvegarde des valeurs d'origine (JSON a la racine).
 # ---------- Sauvegarde des valeurs d'origine (fichier JSON local) ----------
 
 function Convertir-EnHashtable {
@@ -31,8 +31,8 @@ function Lire-Sauvegarde {
 }
 
 function Sauvegarder-Original {
-    # Sauvegarde une seule fois, avant le premier changement de ce réglage.
-    # Si la sauvegarde échoue, on arrête : pas de changement sans retour possible.
+    # Sauvegarde une seule fois, avant le premier changement de ce reglage.
+    # Si la sauvegarde echoue, on arrete : pas de changement sans retour possible.
     param([string]$Cle, $Valeur)
     $sauvegarde = Lire-Sauvegarde
     if ($sauvegarde.ContainsKey($Cle)) { return }

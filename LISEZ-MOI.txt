@@ -1,4 +1,4 @@
-﻿WindowsOptimizer - OptiEnzo v5.1
+WindowsOptimizer - OptiEnzo v5.1.1 (correction du lancement depuis GitHub)
 ================================
 
 C'est quoi ?

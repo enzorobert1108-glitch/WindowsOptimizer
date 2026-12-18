@@ -1,4 +1,4 @@
-﻿# Reglages avances + expert : cases decochees par defaut, confirmation,
+# Reglages avances + expert : cases decochees par defaut, confirmation,
 # sauvegarde des valeurs d'origine, restauration complete.
 # Rien ici ne touche Defender, VBS, SmartScreen, mitigations, Secure Boot,
 # fichier d'echange, HPET, overclock ou voltages.
@@ -69,9 +69,9 @@ function Get-ValeurPowerCfg {
 function Set-ValeurPowerCfg {
     param([string]$Plan, [string]$SousGroupe, [string]$Reglage, [int]$AC, [int]$DC)
     & powercfg /setacvalueindex $Plan $SousGroupe $Reglage $AC 2>$null | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "powercfg a refusé la valeur secteur ($Reglage)." }
+    if ($LASTEXITCODE -ne 0) { throw "powercfg a refuse la valeur secteur ($Reglage)." }
     & powercfg /setdcvalueindex $Plan $SousGroupe $Reglage $DC 2>$null | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "powercfg a refusé la valeur batterie ($Reglage)." }
+    if ($LASTEXITCODE -ne 0) { throw "powercfg a refuse la valeur batterie ($Reglage)." }
 }
 
 $script:SousGroupeUsb = '2a737441-1930-4402-8d77-b2bebba308a3'
@@ -83,11 +83,11 @@ $script:ReglageCpMinCores = 'ea062031-0e34-4ff1-9b6d-eb1059334028'
 
 function Set-UsbPcieSansEconomie {
     $plan = Get-PlanActuel
-    if ([string]::IsNullOrEmpty($plan)) { throw 'Plan actuel inconnu, je ne touche à rien.' }
+    if ([string]::IsNullOrEmpty($plan)) { throw 'Plan actuel inconnu, je ne touche a rien.' }
     $usb = Get-ValeurPowerCfg -Plan $plan -SousGroupe $script:SousGroupeUsb -Reglage $script:ReglageUsbSuspend
     $pcie = Get-ValeurPowerCfg -Plan $plan -SousGroupe $script:SousGroupePcie -Reglage $script:ReglagePcieAspm
     if ($null -eq $usb -or $null -eq $pcie) {
-        throw "Impossible de lire les valeurs d'origine USB/PCIe, je ne touche à rien."
+        throw "Impossible de lire les valeurs d'origine USB/PCIe, je ne touche a rien."
     }
     Sauvegarder-Original -Cle 'UsbPcie' -Valeur @{
         GuidPlan = $plan; UsbAC = $usb.AC; UsbDC = $usb.DC; PcieAC = $pcie.AC; PcieDC = $pcie.DC
@@ -102,8 +102,8 @@ function Get-EtatUsbPcie {
     $usb = Get-ValeurPowerCfg -Plan $plan -SousGroupe $script:SousGroupeUsb -Reglage $script:ReglageUsbSuspend
     $pcie = Get-ValeurPowerCfg -Plan $plan -SousGroupe $script:SousGroupePcie -Reglage $script:ReglagePcieAspm
     if ($null -eq $usb -or $null -eq $pcie) { return 'Actuellement : inconnu' }
-    if ($usb.AC -eq 0 -and $pcie.AC -eq 0) { return 'Actuellement : économie USB et PCIe désactivée (secteur)' }
-    return "Actuellement : USB=$($usb.AC), PCIe=$($pcie.AC) sur secteur (0 = désactivé)"
+    if ($usb.AC -eq 0 -and $pcie.AC -eq 0) { return 'Actuellement : economie USB et PCIe desactivee (secteur)' }
+    return "Actuellement : USB=$($usb.AC), PCIe=$($pcie.AC) sur secteur (0 = desactive)"
 }
 
 function Set-PrioriteWin32 {
@@ -149,12 +149,12 @@ function Find-FortniteExe {
 function Set-PowerThrottlingFortnite {
     $exe = Find-FortniteExe
     if ([string]::IsNullOrEmpty($exe)) {
-        throw "Fortnite introuvable sur ce PC (manifestes Epic et chemins courants vérifiés). Rien n'a été inventé ni changé."
+        throw "Fortnite introuvable sur ce PC (manifestes Epic et chemins courants verifies). Rien n'a ete invente ni change."
     }
     Sauvegarder-Original -Cle 'PowerThrottlingFortnite' -Valeur @{ CheminExe = $exe }
     $sortie = & powercfg /powerthrottling set /path $exe /state disable 2>&1
     if ($LASTEXITCODE -ne 0) {
-        throw "powercfg /powerthrottling a échoué : $($sortie -join ' ')"
+        throw "powercfg /powerthrottling a echoue : $($sortie -join ' ')"
     }
     return $exe
 }
@@ -233,17 +233,17 @@ function Set-ExpertServices {
     foreach ($nom in $script:ExpertServices[$Id]) {
         $svc = Get-Service -Name $nom -ErrorAction SilentlyContinue
         if ($null -eq $svc) {
-            Ecrire-Journal "Service $nom : introuvable sur ce PC, ignoré."
+            Ecrire-Journal "Service $nom : introuvable sur ce PC, ignore."
             continue
         }
         $infos[$nom] = @{ Demarrage = [string]$svc.StartType; Etat = [string]$svc.Status }
     }
-    if ($infos.Count -eq 0) { throw 'Aucun service trouvé pour ce réglage.' }
+    if ($infos.Count -eq 0) { throw 'Aucun service trouve pour ce reglage.' }
     Sauvegarder-OriginalFusion -Cle 'ExpertServices' -SousValeurs @{ $Id = $infos }
     foreach ($nom in $infos.Keys) {
         Set-Service -Name $nom -StartupType Disabled -ErrorAction Stop
         try { Stop-Service -Name $nom -Force -ErrorAction Stop }
-        catch { Ecrire-Journal "Service $nom : démarrage coupé, arrêt immédiat refusé ($($_.Exception.Message)). Il ne repartira pas au prochain démarrage." }
+        catch { Ecrire-Journal "Service $nom : demarrage coupe, arret immediat refuse ($($_.Exception.Message)). Il ne repartira pas au prochain demarrage." }
     }
 }
 
@@ -266,13 +266,13 @@ function Set-ExpertTaches {
         if ($null -eq $tache) { continue }
         $infos[$chemin] = @{ Etat = [string]$tache.State }
     }
-    if ($infos.Count -eq 0) { throw 'Aucune tâche télémétrie trouvée sur ce PC.' }
+    if ($infos.Count -eq 0) { throw 'Aucune tache telemetrie trouvee sur ce PC.' }
     Sauvegarder-OriginalFusion -Cle 'ExpertTaches' -SousValeurs @{ 'taches-telemetrie' = $infos }
     foreach ($chemin in $infos.Keys) {
         $dossier = Split-Path -Parent $chemin
         $nom = Split-Path -Leaf $chemin
         Disable-ScheduledTask -TaskPath ($dossier + '\') -TaskName $nom -ErrorAction Stop | Out-Null
-        Ecrire-Journal "Tâche désactivée : $chemin"
+        Ecrire-Journal "Tache desactivee : $chemin"
     }
 }
 
@@ -292,7 +292,7 @@ function Set-ExpertDebloat {
     if ($Id -eq 'expert-debloat-teams' -and $paquets.Count -eq 0) {
         $paquets = @(Get-AppxPackage -Name 'MSTeams' -ErrorAction SilentlyContinue)
     }
-    if ($paquets.Count -eq 0) { throw "Application introuvable pour ton compte ($motif). Rien à enlever." }
+    if ($paquets.Count -eq 0) { throw "Application introuvable pour ton compte ($motif). Rien a enlever." }
     $infos = @()
     foreach ($p in $paquets) {
         $infos += @{ Nom = $p.Name; NomComplet = $p.PackageFullName; Dossier = $p.InstallLocation }
@@ -300,7 +300,7 @@ function Set-ExpertDebloat {
     Sauvegarder-OriginalFusion -Cle 'ExpertDebloat' -SousValeurs @{ $Id = @{ Paquets = $infos } }
     foreach ($p in $paquets) {
         Remove-AppxPackage -Package $p.PackageFullName -ErrorAction Stop
-        Ecrire-Journal "Application enlevée pour ton compte : $($p.Name). Réinstallable depuis le Microsoft Store."
+        Ecrire-Journal "Application enlevee pour ton compte : $($p.Name). Reinstallable depuis le Microsoft Store."
     }
 }
 
@@ -308,7 +308,7 @@ function Set-ExpertDebloat {
 function Set-ExpertNagle {
     $cartes = @(Get-NetAdapter -ErrorAction SilentlyContinue |
         Where-Object { $_.Status -eq 'Up' -and $_.InterfaceGuid })
-    if ($cartes.Count -eq 0) { throw 'Aucune carte réseau active trouvée.' }
+    if ($cartes.Count -eq 0) { throw 'Aucune carte reseau active trouvee.' }
     $infos = @{}
     foreach ($carte in $cartes) {
         $guid = $carte.InterfaceGuid.ToString()
@@ -327,20 +327,20 @@ function Set-ExpertNagle {
         Set-ValeurRegistre -Chemin $chemin -Nom 'TcpAckFrequency' -Valeur 1 -Type 'DWord'
         Set-ValeurRegistre -Chemin $chemin -Nom 'TCPNoDelay' -Valeur 1 -Type 'DWord'
         Set-ValeurRegistre -Chemin $chemin -Nom 'TcpDelAckTicks' -Valeur 0 -Type 'DWord'
-        Ecrire-Journal "Nagle réglé sur la carte $($infos[$guid].Carte) : TcpAckFrequency=1, TCPNoDelay=1, TcpDelAckTicks=0. Effet faible, à tester. Redémarrage conseillé."
+        Ecrire-Journal "Nagle regle sur la carte $($infos[$guid].Carte) : TcpAckFrequency=1, TCPNoDelay=1, TcpDelAckTicks=0. Effet faible, a tester. Redemarrage conseille."
     }
 }
 function Set-ExpertEconomieCarteReseau {
     $cartes = @(Get-NetAdapter -ErrorAction SilentlyContinue | Where-Object { $_.Status -eq 'Up' })
-    if ($cartes.Count -eq 0) { throw 'Aucune carte réseau active trouvée.' }
+    if ($cartes.Count -eq 0) { throw 'Aucune carte reseau active trouvee.' }
     if (-not (Get-Command Disable-NetAdapterPowerManagement -ErrorAction SilentlyContinue)) {
-        throw "Windows ne donne pas la commande d'économie d'énergie des cartes réseau sur ce PC."
+        throw "Windows ne donne pas la commande d'economie d'energie des cartes reseau sur ce PC."
     }
     $noms = @($cartes | ForEach-Object { $_.Name })
     Sauvegarder-OriginalFusion -Cle 'ExpertReseau' -SousValeurs @{ EconomieCarte = @{ Cartes = $noms } }
     foreach ($nom in $noms) {
         Disable-NetAdapterPowerManagement -Name $nom -ErrorAction Stop
-        Ecrire-Journal "Économie d'énergie coupée pour la carte $nom."
+        Ecrire-Journal "Economie d'energie coupee pour la carte $nom."
     }
 }
 function Set-ExpertDns {
@@ -348,7 +348,7 @@ function Set-ExpertDns {
     $serveurs = @('1.1.1.1', '1.0.0.1')
     if ($Fournisseur -eq 'Google') { $serveurs = @('8.8.8.8', '8.8.4.4') }
     $cartes = @(Get-NetAdapter -ErrorAction SilentlyContinue | Where-Object { $_.Status -eq 'Up' })
-    if ($cartes.Count -eq 0) { throw 'Aucune carte réseau active trouvée.' }
+    if ($cartes.Count -eq 0) { throw 'Aucune carte reseau active trouvee.' }
     $infos = @{}
     foreach ($carte in $cartes) {
         $dns = Get-DnsClientServerAddress -InterfaceIndex $carte.InterfaceIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue
@@ -372,7 +372,7 @@ function Set-ExpertCompressionMemoire {
         Compression = @{ ActiveeAvant = $avant }
     }
     Disable-MMAgent -MemoryCompression -ErrorAction Stop
-    Ecrire-Journal 'Compression mémoire désactivée. Redémarre le PC. Si ton PC a peu de RAM, ça peut être pire : teste et remets comme avant si besoin.'
+    Ecrire-Journal 'Compression memoire desactivee. Redemarre le PC. Si ton PC a peu de RAM, ca peut etre pire : teste et remets comme avant si besoin.'
 }
 function Invoke-PurgeStandby {
     # Une seule fois, rien a restaurer. Si Windows refuse, on le dit.
@@ -395,8 +395,8 @@ namespace OptiEnzo {
         [void][OptiEnzo.MemoireNative]::RtlAdjustPrivilege(13, $true, $false, [ref]$avant)
         $commande = 4
         $resultat = [OptiEnzo.MemoireNative]::NtSetSystemInformation(80, [ref]$commande, 4)
-        if ($resultat -ne 0) { throw "Windows a refusé (code $resultat). Lance l'appli en admin pour essayer." }
-        Ecrire-Journal 'Mémoire standby purgée une fois. Windows la remplira à nouveau tout seul, c''est normal.'
+        if ($resultat -ne 0) { throw "Windows a refuse (code $resultat). Lance l'appli en admin pour essayer." }
+        Ecrire-Journal 'Memoire standby purgee une fois. Windows la remplira a nouveau tout seul, c''est normal.'
     } catch {
         throw "Purge standby impossible proprement ici : $($_.Exception.Message)"
     }
@@ -405,15 +405,15 @@ namespace OptiEnzo {
 # ---------- Expert : CPU / alimentation ----------
 function Set-ExpertCoreParking {
     $plan = Get-PlanActuel
-    if ([string]::IsNullOrEmpty($plan)) { throw 'Plan actuel inconnu, je ne touche à rien.' }
+    if ([string]::IsNullOrEmpty($plan)) { throw 'Plan actuel inconnu, je ne touche a rien.' }
     $avant = Get-ValeurPowerCfg -Plan $plan -SousGroupe $script:SousGroupeCpu -Reglage $script:ReglageCpMinCores
-    if ($null -eq $avant) { throw "Impossible de lire le réglage d'origine des cœurs, je ne touche à rien." }
+    if ($null -eq $avant) { throw "Impossible de lire le reglage d'origine des coeurs, je ne touche a rien." }
     Sauvegarder-OriginalFusion -Cle 'ExpertCpu' -SousValeurs @{
         CoreParking = @{ GuidPlan = $plan; AC = $avant.AC; DC = $avant.DC }
     }
     Set-ValeurPowerCfg -Plan $plan -SousGroupe $script:SousGroupeCpu -Reglage $script:ReglageCpMinCores -AC 100 -DC 100
     & powercfg /setactive $plan 2>$null | Out-Null
-    Ecrire-Journal 'Cœurs minimums à 100 %. Attention : empêcher les cœurs de dormir peut faire perdre du Turbo et des FPS. Teste, et remets comme avant si c''est pire.'
+    Ecrire-Journal 'Coeurs minimums a 100 %. Attention : empecher les coeurs de dormir peut faire perdre du Turbo et des FPS. Teste, et remets comme avant si c''est pire.'
 }
 
 
@@ -475,10 +475,10 @@ function Test-ExpertNagleApplique {
 
 function Format-EtatApplique {
     param($Etat, [string]$Detail = '')
-    $texte = 'État actuel : inconnu'
-    if ($Etat -eq $true) { $texte = 'État actuel : déjà appliqué' }
-    elseif ($Etat -eq $false) { $texte = 'État actuel : pas appliqué' }
-    elseif ([string]$Etat -eq 'partiel') { $texte = 'État actuel : partiellement appliqué' }
+    $texte = 'Etat actuel : inconnu'
+    if ($Etat -eq $true) { $texte = 'Etat actuel : deja applique' }
+    elseif ($Etat -eq $false) { $texte = 'Etat actuel : pas applique' }
+    elseif ([string]$Etat -eq 'partiel') { $texte = 'Etat actuel : partiellement applique' }
     if (-not [string]::IsNullOrWhiteSpace($Detail)) { $texte += " ($Detail)" }
     return $texte
 }
@@ -498,8 +498,8 @@ function Get-EtatExpert {
             if ($Id -eq 'expert-debloat-teams' -and $paquets.Count -eq 0) {
                 $paquets = @(Get-AppxPackage -Name 'MSTeams' -ErrorAction SilentlyContinue)
             }
-            if ($paquets.Count -eq 0) { return 'État actuel : déjà appliqué (application absente pour ton compte)' }
-            return 'État actuel : pas appliqué (application encore présente)'
+            if ($paquets.Count -eq 0) { return 'Etat actuel : deja applique (application absente pour ton compte)' }
+            return 'Etat actuel : pas applique (application encore presente)'
         }
         switch ($Id) {
             'expert-taches-telemetrie' {
@@ -512,20 +512,20 @@ function Get-EtatExpert {
                     $trouvees++
                     if ([string]$tache.State -eq 'Disabled') { $desactivees++ }
                 }
-                if ($trouvees -eq 0) { return 'État actuel : inconnu (aucune tâche trouvée)' }
-                if ($desactivees -eq $trouvees) { return 'État actuel : déjà appliqué' }
-                if ($desactivees -eq 0) { return 'État actuel : pas appliqué' }
-                return "État actuel : partiellement appliqué ($desactivees/$trouvees tâches)"
+                if ($trouvees -eq 0) { return 'Etat actuel : inconnu (aucune tache trouvee)' }
+                if ($desactivees -eq $trouvees) { return 'Etat actuel : deja applique' }
+                if ($desactivees -eq 0) { return 'Etat actuel : pas applique' }
+                return "Etat actuel : partiellement applique ($desactivees/$trouvees taches)"
             }
             'expert-nagle' {
                 return Format-EtatApplique -Etat (Test-ExpertNagleApplique) -Detail 'TcpAckFrequency=1 et TCPNoDelay=1'
             }
             'expert-economie-carte' {
                 if (-not (Get-Command Get-NetAdapterPowerManagement -ErrorAction SilentlyContinue)) {
-                    return 'État actuel : inconnu'
+                    return 'Etat actuel : inconnu'
                 }
                 $cartes = @(Get-NetAdapter -ErrorAction SilentlyContinue | Where-Object { $_.Status -eq 'Up' })
-                if ($cartes.Count -eq 0) { return 'État actuel : inconnu (aucune carte active)' }
+                if ($cartes.Count -eq 0) { return 'Etat actuel : inconnu (aucune carte active)' }
                 $bonnes = 0; $lues = 0
                 foreach ($carte in $cartes) {
                     $pm = Get-NetAdapterPowerManagement -Name $carte.Name -ErrorAction SilentlyContinue
@@ -535,46 +535,46 @@ function Get-EtatExpert {
                     $lues++
                     if ([string]$propriete.Value -eq 'Disabled') { $bonnes++ }
                 }
-                if ($lues -eq 0) { return 'État actuel : inconnu' }
-                if ($bonnes -eq $lues) { return 'État actuel : déjà appliqué' }
-                if ($bonnes -eq 0) { return 'État actuel : pas appliqué' }
-                return 'État actuel : partiellement appliqué'
+                if ($lues -eq 0) { return 'Etat actuel : inconnu' }
+                if ($bonnes -eq $lues) { return 'Etat actuel : deja applique' }
+                if ($bonnes -eq 0) { return 'Etat actuel : pas applique' }
+                return 'Etat actuel : partiellement applique'
             }
             { $_ -in @('expert-dns-cloudflare', 'expert-dns-google') } {
                 $premier = '1.1.1.1'
                 if ($Id -eq 'expert-dns-google') { $premier = '8.8.8.8' }
                 $cartes = @(Get-NetAdapter -ErrorAction SilentlyContinue | Where-Object { $_.Status -eq 'Up' })
-                if ($cartes.Count -eq 0) { return 'État actuel : inconnu (aucune carte active)' }
+                if ($cartes.Count -eq 0) { return 'Etat actuel : inconnu (aucune carte active)' }
                 $bonnes = 0
                 foreach ($carte in $cartes) {
                     $dns = Get-DnsClientServerAddress -InterfaceIndex $carte.InterfaceIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue
                     if ($null -ne $dns -and @($dns.ServerAddresses).Count -gt 0 -and
                         [string]@($dns.ServerAddresses)[0] -eq $premier) { $bonnes++ }
                 }
-                if ($bonnes -eq $cartes.Count) { return 'État actuel : déjà appliqué' }
-                if ($bonnes -eq 0) { return 'État actuel : pas appliqué' }
-                return 'État actuel : partiellement appliqué'
+                if ($bonnes -eq $cartes.Count) { return 'Etat actuel : deja applique' }
+                if ($bonnes -eq 0) { return 'Etat actuel : pas applique' }
+                return 'Etat actuel : partiellement applique'
             }
             'expert-compression-memoire' {
                 $active = [bool](Get-MMAgent).MemoryCompression
-                if ($active) { return 'État actuel : pas appliqué (compression active)' }
-                return 'État actuel : déjà appliqué (compression coupée)'
+                if ($active) { return 'Etat actuel : pas applique (compression active)' }
+                return 'Etat actuel : deja applique (compression coupee)'
             }
             'expert-purge-standby' {
-                return 'État actuel : inconnu (action ponctuelle, rien à vérifier)'
+                return 'Etat actuel : inconnu (action ponctuelle, rien a verifier)'
             }
             'expert-core-parking' {
                 $plan = Get-PlanActuel
-                if ([string]::IsNullOrEmpty($plan)) { return 'État actuel : inconnu' }
+                if ([string]::IsNullOrEmpty($plan)) { return 'Etat actuel : inconnu' }
                 $valeur = Get-ValeurPowerCfg -Plan $plan -SousGroupe $script:SousGroupeCpu -Reglage $script:ReglageCpMinCores
-                if ($null -eq $valeur) { return 'État actuel : inconnu' }
-                if ($valeur.AC -eq 100) { return 'État actuel : déjà appliqué (cœurs minimums 100 % sur secteur)' }
-                return "État actuel : pas appliqué (cœurs minimums $($valeur.AC) % sur secteur)"
+                if ($null -eq $valeur) { return 'Etat actuel : inconnu' }
+                if ($valeur.AC -eq 100) { return 'Etat actuel : deja applique (coeurs minimums 100 % sur secteur)' }
+                return "Etat actuel : pas applique (coeurs minimums $($valeur.AC) % sur secteur)"
             }
-            default { return 'État actuel : inconnu' }
+            default { return 'Etat actuel : inconnu' }
         }
     } catch {
-        return 'État actuel : inconnu'
+        return 'Etat actuel : inconnu'
     }
 }
 
@@ -607,7 +607,7 @@ function Restore-CleAvancee {
         'PowerThrottlingFortnite' {
             $exe = [string]$Valeur['CheminExe']
             $sortie = & powercfg /powerthrottling reset /path $exe 2>&1
-            if ($LASTEXITCODE -ne 0) { throw "powercfg reset a échoué : $($sortie -join ' ')" }
+            if ($LASTEXITCODE -ne 0) { throw "powercfg reset a echoue : $($sortie -join ' ')" }
         }
         'ExpertRegistre' {
             foreach ($id in @($Valeur.Keys)) {
@@ -625,7 +625,7 @@ function Restore-CleAvancee {
                     Set-Service -Name $nom -StartupType $demarrage -ErrorAction Stop
                     if ([string]$info['Etat'] -eq 'Running') {
                         try { Start-Service -Name $nom -ErrorAction Stop }
-                        catch { Ecrire-Journal "Service $nom : démarrage remis, mais redémarrage immédiat refusé. Il repartira au prochain démarrage du PC si prévu." }
+                        catch { Ecrire-Journal "Service $nom : demarrage remis, mais redemarrage immediat refuse. Il repartira au prochain demarrage du PC si prevu." }
                     }
                 }
             }
@@ -648,11 +648,11 @@ function Restore-CleAvancee {
                     if (Test-Path -Path $manifeste) {
                         try {
                             Add-AppxPackage -DisableDevelopmentMode -Register $manifeste -ErrorAction Stop
-                            Ecrire-Journal "Application réenregistrée : $($paquet['Nom'])"
+                            Ecrire-Journal "Application reenregistree : $($paquet['Nom'])"
                             continue
                         } catch { }
                     }
-                    Ecrire-Journal "Application $($paquet['Nom']) : réinstalle-la depuis le Microsoft Store, Windows a supprimé ses fichiers pour ton compte."
+                    Ecrire-Journal "Application $($paquet['Nom']) : reinstalle-la depuis le Microsoft Store, Windows a supprime ses fichiers pour ton compte."
                 }
             }
         }
@@ -668,7 +668,7 @@ function Restore-CleAvancee {
             if ($Valeur.ContainsKey('EconomieCarte')) {
                 foreach ($nom in @($Valeur['EconomieCarte']['Cartes'])) {
                     try { Enable-NetAdapterPowerManagement -Name ([string]$nom) -ErrorAction Stop }
-                    catch { Ecrire-Journal "Carte $nom : économie d'énergie pas remise ($($_.Exception.Message))." }
+                    catch { Ecrire-Journal "Carte $nom : economie d'energie pas remise ($($_.Exception.Message))." }
                 }
             }
             if ($Valeur.ContainsKey('Dns')) {
@@ -700,7 +700,7 @@ function Restore-CleAvancee {
             }
         }
         default {
-            throw "Clé de sauvegarde inconnue : $Cle. Sauvegarde gardée."
+            throw "Cle de sauvegarde inconnue : $Cle. Sauvegarde gardee."
         }
     }
 }

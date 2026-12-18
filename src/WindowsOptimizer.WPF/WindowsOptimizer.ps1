@@ -1,4 +1,4 @@
-﻿# WindowsOptimizer (OptiEnzo v5.1) - lanceur PowerShell/WPF, rien a installer.
+# WindowsOptimizer (OptiEnzo v5.1) - lanceur PowerShell/WPF, rien a installer.
 # Double-clic sur Lancer-WindowsOptimizer.bat a la racine.
 param(
     [switch]$PointRestaurationSeul,
@@ -75,11 +75,11 @@ if ($PointRestaurationSeul) {
     $ok = New-PointRestauration
     if ($ok) {
         [System.Windows.MessageBox]::Show(
-            "Point de restauration créé.`r`nTu peux revenir à OptiEnzo et appliquer tes réglages.",
+            "Point de restauration cree.`r`nTu peux revenir a OptiEnzo et appliquer tes reglages.",
             'OptiEnzo') | Out-Null
     } else {
         [System.Windows.MessageBox]::Show(
-            "Le point de restauration n'a pas été créé.`r`nWindows limite parfois à un point par jour.`r`nSi tu en as déjà un récent, tu peux continuer.",
+            "Le point de restauration n'a pas ete cree.`r`nWindows limite parfois a un point par jour.`r`nSi tu en as deja un recent, tu peux continuer.",
             'OptiEnzo') | Out-Null
     }
     exit
@@ -138,34 +138,34 @@ try {
     Actualiser-Infos
     Actualiser-Etats
     try { [void](Actualiser-Diagnostic) } catch {
-        Ecrire-Journal "Diagnostic au démarrage : problème. $($_.Exception.Message)"
+        Ecrire-Journal "Diagnostic au demarrage : probleme. $($_.Exception.Message)"
     }
     if ($definitionsOk) {
-        Ecrire-Journal "OptiEnzo v5.1 prêt. $($script:DefinitionsListe.Count) réglages chargés depuis tweaks.json. Commence par un benchmark, DÉTECTER MON PC, puis le point de restauration."
+        Ecrire-Journal "OptiEnzo v5.1 pret. $($script:DefinitionsListe.Count) reglages charges depuis tweaks.json. Commence par un benchmark, DETECTER MON PC, puis le point de restauration."
     } else {
-        Ecrire-Journal 'OptiEnzo v5.1 prêt, mais tweaks.json est illisible : textes de secours affichés, section Expert désactivée.'
+        Ecrire-Journal 'OptiEnzo v5.1 pret, mais tweaks.json est illisible : textes de secours affiches, section Expert desactivee.'
     }
     if (Test-Path -Path $script:FichierSauvegarde) {
-        Ecrire-Journal "Une sauvegarde d'origine existe déjà : Tout remettre comme avant peut l'utiliser."
+        Ecrire-Journal "Une sauvegarde d'origine existe deja : Tout remettre comme avant peut l'utiliser."
     }
     if (-not [string]::IsNullOrWhiteSpace($AvanceConfirme)) {
-        Ecrire-Journal 'Fenêtre admin : application des réglages avancés que tu as confirmés.'
+        Ecrire-Journal 'Fenetre admin : application des reglages avances que tu as confirmes.'
         Appliquer-AvanceIds -Ids @($AvanceConfirme -split ',' | Where-Object { $_ })
     }
     if (-not [string]::IsNullOrWhiteSpace($ExpertConfirme)) {
-        Ecrire-Journal 'Fenêtre admin : application des réglages expert que tu as confirmés.'
+        Ecrire-Journal 'Fenetre admin : application des reglages expert que tu as confirmes.'
         Appliquer-ExpertIds -Ids @($ExpertConfirme -split ',' | Where-Object { $_ })
     }
     if (-not [string]::IsNullOrWhiteSpace($ProfilConfirme)) {
-        Ecrire-Journal 'Fenêtre admin : application du profil que tu as confirmé.'
+        Ecrire-Journal 'Fenetre admin : application du profil que tu as confirme.'
         Appliquer-Profil -Id $ProfilConfirme -DejaConfirme $true
     }
     try {
         $infosVersion = Get-InfosVersionLocale
-        $script:TxtVersionActuelle.Text = "Version actuelle : $($infosVersion.Version) (dépôt GitHub $($infosVersion.Depot), branche $($infosVersion.Branche))"
+        $script:TxtVersionActuelle.Text = "Version actuelle : $($infosVersion.Version) (depot GitHub $($infosVersion.Depot), branche $($infosVersion.Branche))"
     } catch { }
-    # Vérification discrète 3 secondes après l'ouverture : journal + texte
-    # seulement, aucun popup, aucun téléchargement sans confirmation.
+    # Verification discrete 3 secondes apres l'ouverture : journal + texte
+    # seulement, aucun popup, aucun telechargement sans confirmation.
     $script:TimerMaj = New-Object System.Windows.Threading.DispatcherTimer
     $script:TimerMaj.Interval = [TimeSpan]::FromSeconds(3)
     $script:TimerMaj.Add_Tick({
@@ -175,7 +175,7 @@ try {
     $script:Fenetre.Add_Loaded({ $script:TimerMaj.Start() })
     [void]$script:Fenetre.ShowDialog()
 } catch {
-    $message = "OptiEnzo a eu un problème au démarrage.`r`n`r`n" + $_.Exception.Message
+    $message = "OptiEnzo a eu un probleme au demarrage.`r`n`r`n" + $_.Exception.Message
     try {
         [System.Windows.MessageBox]::Show($message, 'OptiEnzo') | Out-Null
     } catch {

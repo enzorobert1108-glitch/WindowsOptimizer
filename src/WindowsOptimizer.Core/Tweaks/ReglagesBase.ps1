@@ -1,5 +1,5 @@
-﻿# Reglages de base surs et reversibles.
-# ---------- Les réglages (sûrs et réversibles) ----------
+# Reglages de base surs et reversibles.
+# ---------- Les reglages (surs et reversibles) ----------
 
 $script:CheminGameBar = 'HKCU:\Software\Microsoft\GameBar'
 $script:CheminGameConfig = 'HKCU:\System\GameConfigStore'
@@ -58,12 +58,12 @@ function Set-PlanOpti {
 
 function Test-PlanPerformances {
     if ((Get-PlanActuel) -eq $script:GuidPerformances) { return $true }
-    # Si le plan a été créé par copie, son numéro est différent :
-    # on reconnaît aussi son nom.
+    # Si le plan a ete cree par copie, son numero est different :
+    # on reconnait aussi son nom.
     $sortie = & powercfg /getactivescheme 2>$null
     if ($null -eq $sortie) { return $false }
     $texte = ($sortie -join ' ')
-    return ($texte -match 'Performances élevées|High performance|Performances optimales|Ultimate Performance')
+    return ($texte -match 'Performances elevees|High performance|Performances optimales|Ultimate Performance')
 }
 
 function Test-SourisSansAcceleration {
@@ -124,8 +124,8 @@ function Set-NotificationsDesactivees {
 function Get-EtatHags {
     # Lecture seule : on ne force jamais ce reglage.
     $valeur = Get-ValeurRegistre -Chemin 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers' -Nom 'HwSchMode'
-    if ($valeur -eq 2) { return 'Actuellement : HAGS activé' }
-    if ($valeur -eq 1) { return 'Actuellement : HAGS désactivé' }
-    return 'Actuellement : HAGS en réglage par défaut de Windows'
+    if ($valeur -eq 2) { return 'Actuellement : HAGS active' }
+    if ($valeur -eq 1) { return 'Actuellement : HAGS desactive' }
+    return 'Actuellement : HAGS en reglage par defaut de Windows'
 }
 

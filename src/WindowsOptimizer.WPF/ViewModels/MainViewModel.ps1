@@ -440,6 +440,14 @@ function Detecter-PC {
             'expert-widgets', 'expert-copilot', 'expert-recherche', 'expert-overlay-gamebar')) {
         if ($script:CasesExpert.ContainsKey($id)) { $script:CasesExpert[$id].IsChecked = $true }
     }
+    if ($d.RamGo -le 8) {
+        # Petite RAM : recommander aussi de couper le fond, sans rien appliquer.
+        foreach ($id in @('expert-arriere-plan-apps', 'expert-edge-arriere-plan',
+                'expert-suggestions-demarrer', 'expert-astuces-suggestions',
+                'expert-recherche-web-coupee', 'expert-chat-barre-taches')) {
+            if ($script:CasesExpert.ContainsKey($id)) { $script:CasesExpert[$id].IsChecked = $true }
+        }
+    }
     $typePc = 'fixe'
     if ($d.Portable) { $typePc = 'portable' }
     $resume = "Ton PC : $typePc, $($d.RamGo) Go de RAM a $($d.RamVitesse) MT/s, ecran $($d.Hz) Hz, carte $($d.VendeurGpu). " +
@@ -450,7 +458,7 @@ function Detecter-PC {
     if ($d.VendeurGpu -eq 'NVIDIA') {
         $resume += ' Carte NVIDIA : fais aussi la section Opti NVIDIA ci-dessous.'
     } elseif ($d.VendeurGpu -eq 'AMD') {
-        $resume += ' Carte AMD : Anti-Lag dans Adrenalin, voir section Opti NVIDIA pour l''equivalent.'
+        $resume += ' Carte AMD : section AMD du catalogue (Anti-Lag, filtrage Performance, Chill coupe branche).'
     }
     if ($d.RamGo -le 16) {
         $resume += ' Petite RAM : attention aux processus lourds et aux applis au demarrage.'
@@ -563,7 +571,7 @@ function Appliquer-ExpertIds {
                 Set-ExpertDebloat -Id $id
             } else {
                 switch ($id) {
-                    'expert-taches-telemetrie' { Set-ExpertTaches; Ecrire-Journal 'Expert : taches telemetrie desactivees.' }
+                    { $_ -like 'expert-taches-*' } { Set-ExpertTaches -Id $id; Ecrire-Journal "Expert : taches desactivees ($id)." }
                     'expert-nagle' { Set-ExpertNagle }
                     'expert-economie-carte' { Set-ExpertEconomieCarteReseau }
                     'expert-dns-cloudflare' { Set-ExpertDns -Fournisseur 'Cloudflare' }
@@ -612,7 +620,12 @@ function Appliquer-Expert {
         return
     }
     $sansAdmin = @('expert-animations', 'expert-delai-menus', 'expert-delai-demarrage',
-        'expert-widgets', 'expert-copilot', 'expert-recherche', 'expert-overlay-gamebar')
+        'expert-widgets', 'expert-copilot', 'expert-recherche', 'expert-overlay-gamebar',
+        'expert-arriere-plan-apps', 'expert-suggestions-demarrer', 'expert-astuces-suggestions',
+        'expert-ecran-verrouillage-pub', 'expert-recherche-web-coupee', 'expert-edge-arriere-plan',
+        'expert-chat-barre-taches', 'expert-explorateur-ce-pc', 'expert-animations-fenetres',
+        'expert-clavier-reactif', 'expert-saisie-telemetrie', 'expert-optimisations-plein-ecran',
+        'expert-miniatures-cache', 'expert-apercu-barre-taches')
     $besoinAdmin = @($ids | Where-Object { $_ -notin $sansAdmin -and $_ -notlike 'expert-debloat-*' }).Count -gt 0
     if ($besoinAdmin -and -not (Test-Admin)) {
         Ecrire-Journal 'Expert : Windows va demander ton accord admin. Clique Oui, la nouvelle fenetre appliquera ce que tu as confirme.'

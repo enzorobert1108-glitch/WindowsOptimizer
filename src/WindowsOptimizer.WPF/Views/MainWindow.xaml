@@ -1,11 +1,11 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="WindowsOptimizer - OptiEnzo v5.2.0"
+        Title="WindowsOptimizer - OptiEnzo v5.3.0"
         Width="1020" Height="920" MinWidth="820" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI" Background="#0B0F17" Foreground="#EAF0FA">
     <Window.Resources>
-        <!-- Theme sombre gaming v5.2.0 : fond fonce, cartes arrondies, accent emeraude. -->
+        <!-- Theme sombre gaming v5.3.0 : fond fonce, cartes arrondies, accent emeraude. -->
         <SolidColorBrush x:Key="Fond" Color="#0B0F17"/>
         <SolidColorBrush x:Key="CarteFond" Color="#151C2B"/>
         <SolidColorBrush x:Key="CarteBord" Color="#27334A"/>
@@ -214,7 +214,7 @@
         <Border Grid.Column="0" Background="#0E1524" BorderBrush="#1E293B" BorderThickness="0,0,1,0" Padding="16,22">
             <StackPanel>
                 <TextBlock Text="OptiEnzo" FontSize="26" FontWeight="Bold" Foreground="#FFFFFF"/>
-                <TextBlock Text="v5.2.0" FontSize="14" FontWeight="Bold" Foreground="#34D399" Margin="0,2,0,22"/>
+                <TextBlock Text="v5.3.0" FontSize="14" FontWeight="Bold" Foreground="#34D399" Margin="0,2,0,22"/>
                 <Button x:Name="NavAccueil" Content="Accueil" Style="{StaticResource NavBouton}"/>
                 <Button x:Name="NavOptimiser" Content="Optimisation PC" Style="{StaticResource NavBouton}"/>
                 <Button x:Name="NavFortnite" Content="Optimisation Fortnite" Style="{StaticResource NavBouton}"/>
@@ -241,7 +241,7 @@
                         <TextBlock Text="OptiEnzo" FontSize="40" FontWeight="Bold" Foreground="#FFFFFF"/>
                         <Border Background="#10B981" CornerRadius="10" Padding="10,3"
                                 Margin="14,10,0,0" VerticalAlignment="Top">
-                            <TextBlock Text="v5.2.0" FontSize="14" FontWeight="Bold" Foreground="#04241A"/>
+                            <TextBlock Text="v5.3.0" FontSize="14" FontWeight="Bold" Foreground="#04241A"/>
                         </Border>
                     </StackPanel>
                     <TextBlock Text="Opti Windows complet : détection, diagnostic, benchmark avant/après, températures, réseau, pilotes, disque, réglages sûrs, avancé à tester, NVIDIA, processeur, Fortnite, profils Competitive et Debloat léger, export/import de configuration, mise à jour automatique depuis GitHub. Tout ce qui est appliqué peut être remis comme avant. Aucune promesse de FPS."
@@ -674,7 +674,7 @@
                     <TextBlock x:Name="TxtVersionActuelle" FontWeight="SemiBold" Foreground="#7DD3FC"
                                Text="Version actuelle : voir version.json"/>
                     <TextBlock Text="Le logiciel vérifie discrètement au lancement, puis seulement si tu cliques le bouton. Rien ne se télécharge ni ne s’installe sans ta confirmation. Si tu acceptes : ancienne version gardée dans un dossier backup daté, et tes données sont préservées (sauvegarde-originale.json, benchmarks.json, configuration exportée, demarrage-desactive, journal). Si ça échoue, l’ancienne version est restaurée." Margin="0,6,0,0"/>
-                    <TextBlock Text="Limite honnête : la vérification lit le dépôt GitHub en public. Si le dépôt est privé ou pas encore accessible, mise à jour auto impossible sans le rendre public. Aucun token n’est demandé ni stocké." Margin="0,6,0,0" Foreground="#A9B7CC"/>
+                    <TextBlock Text="Limite honnête : la vérification lit le dépôt GitHub en public. Si le dépôt est privé ou pas encore accessible, mise à jour auto impossible sans le rendre public. Aucun token n’est demandé ni stocké. OptiEnzo est un logiciel libre sous licence MIT (fichier LICENSE)." Margin="0,6,0,0" Foreground="#A9B7CC"/>
                     <WrapPanel>
                         <Button x:Name="BtnVerifierMaj" Content="Vérifier les mises à jour"
                                 Background="#1D4ED8" Foreground="White" FontWeight="Bold" FontSize="18"/>

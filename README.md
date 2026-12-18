@@ -1,13 +1,77 @@
-# WindowsOptimizer (OptiEnzo v5.2.0)
+# WindowsOptimizer — OptiEnzo
 
-> v5.2.0 : nouveau design sombre gaming et vraie app rangée : menu sur le côté (Accueil en 3 étapes Détecter → Sauvegarde → Appliquer, Optimisation PC, Optimisation Fortnite, Test PC, Sauvegarde, Paramètres avec avancé/expert), fond foncé, cartes arrondies, accent émeraude, gros boutons et cases à cocher bien visibles. Aucun réglage changé, même logique, mêmes noms de contrôles.
->
-> v5.1.2 : correction des guillemets français convertis en guillemets droits dans les scripts, qui cassaient la syntaxe PowerShell au lancement (6 endroits). Tous les .ps1 sont maintenant validés avec le parseur PowerShell officiel, zéro erreur. v5.1.1 avait corrigé l'encodage BOM ; scripts en ASCII pur, sans BOM.
+**Optimise ton PC Windows pour le jeu, en français simple, sans rien casser.**
+172 optimisations au catalogue : 98 appliquées par l'app (toutes réversibles),
+48 guidées pas à pas, 11 en lecture seule, 15 refusées et expliquées.
+Détection automatique de ton PC (processeur, carte NVIDIA/AMD/Intel, RAM,
+portable ou fixe, écran, disque), benchmark avant/après, profils Fortnite et
+Competitive, debloat par appli, services et tâches optionnels, réseau,
+mémoire, démarrage. Menu sur le côté, thème sombre, gros boutons :
+**Détecter → Sauvegarde → Appliquer**, rien ne s'applique tout seul.
 
-Logiciel d'opti Windows complet, en français simple, prêt en double-clic.
-Rien à installer : lanceur PowerShell/WPF natif Windows, script lisible avec
-interface graphique. Une version **compilée en .exe** est aussi produite
-automatiquement par GitHub Actions (voir « Version compilée (.exe) »).
+> ⚠️ **Avertissement honnête** : aucune promesse de FPS, le gain dépend de ton
+> PC et du jeu. Tu utilises ce logiciel à tes risques : crée le point de
+> restauration proposé avant d'appliquer, teste un réglage à la fois quand
+> c'est marqué « à tester », et utilise **Tout remettre comme avant** si
+> c'est pire. Les réglages dangereux (couper Defender, VBS, SmartScreen,
+> Secure Boot, le fichier d'échange, HPET, overclock) sont refusés et
+> expliqués, jamais appliqués.
+
+## Installation en un clic
+
+1. Onglet **Releases** de ce dépôt → dernière version → télécharge
+   `OptiEnzo.zip` (ou `WindowsOptimizer.zip`, version compilée en .exe).
+2. Dézippe dans un dossier sur ton Bureau ou dans Documents
+   (évite Program Files).
+3. Double-clique `Lancer-WindowsOptimizer.bat`
+   (ou `WindowsOptimizer.exe` **dans le dossier**, ne le déplace pas seul).
+4. Clique **DÉTECTER MON PC**, crée le point de restauration, vérifie les
+   cases recommandées, puis **Appliquer**.
+
+Windows peut afficher un avertissement SmartScreen car l'app n'est pas signée
+(la signature coûte cher) : « Informations complémentaires » →
+« Exécuter quand même ». Le code source est entièrement lisible dans ce dépôt.
+
+## Sécurité et réversibilité
+
+- Chaque valeur d'origine est sauvegardée **avant** le premier changement
+  (y compris « la valeur n'existait pas ») ; si la sauvegarde échoue, le
+  changement est refusé.
+- **Tout remettre comme avant** restaure base + avancé + expert + démarrage.
+- Confirmation avec la liste exacte avant chaque profil et avant l'Expert.
+- Expert décoché par défaut, jamais appliqué en silence.
+- Aucune donnée envoyée nulle part, aucun compte, aucun token.
+- Mise à jour automatique depuis ce dépôt GitHub, seulement après ta
+  confirmation, ancienne version gardée en backup.
+
+## FAQ
+
+**Ça va me donner combien de FPS ?** Personne ne peut le promettre. Sur un
+petit PC saturé par les applis en fond, le gain peut être réel ; sur un gros
+PC déjà propre, presque rien. Le benchmark intégré et tes FPS en jeu, même
+scène avant/après, sont les seuls juges.
+
+**C'est un virus ?** Non : code source lisible ici, compilé par GitHub
+Actions depuis ce même code. SmartScreen avertit parce que l'exe n'est pas
+signé, pas parce qu'il est détecté.
+
+**Ça casse Windows ?** Les réglages appliqués sont réversibles et sauvegardés.
+Évite juste de cocher tout l'Expert d'un coup : services coupés = fonctions
+coupées (imprimante, Bluetooth, Xbox...), c'est écrit sous chaque case.
+
+**Portable ou fixe, NVIDIA ou AMD ?** La détection adapte les recommandations :
+plan performances décoché sur portable (batterie/chaleur), sections
+NVIDIA/AMD/Intel selon ta carte, fond coupé recommandé si RAM faible.
+
+**Comment signaler un bug ?** Onglet **Issues** de ce dépôt, modèle
+« Signaler un bug » : version de l'app, ton PC, ce que tu as coché, message
+d'erreur exact ou capture.
+
+## Licence
+
+MIT — voir [LICENSE](LICENSE). Copyright (c) 2026 Enzo (enzorobert1108-glitch).
+
+---
 
 ## Lancer
 
@@ -53,7 +117,7 @@ le premier lancement sont le vrai test.
 - **Avancé à tester** : HAGS on/off, plan Performances optimales, effets visuels, USB/PCIe, Win32PrioritySeparation=40, Power Throttling Fortnite, MPO.
 - **Opti NVIDIA** guidé : détection, bouton panneau, liste exacte des paramètres 3D globaux, copie presse-papiers. Équivalents AMD/Intel affichés.
 - **Opti processeur** : plan, throttling, priorité, processus, chipset, XMP/EXPO, SMT, core parking à éviter, température.
-- **Expert** (confirmation séparée, état actuel affiché sous chaque case quand Windows le donne, sinon « inconnu ») : interface, services optionnels dont indexation Windows Search (WSearch, recherche de fichiers plus lente), télémétrie réduite AllowTelemetry = 0 (Windows peut ignorer sur les éditions grand public) et DiagTrack, tâches télémétrie, debloat par appli, réseau (Nagle TcpAckFrequency=1 + TCPNoDelay=1, throttling, économie carte, DNS), mémoire (compression, purge standby), CPU (core parking, throttling global, MMCSS=10, timer global).
+- **Expert** (79 cases, confirmation séparée, état actuel affiché sous chaque case quand Windows le donne, sinon « inconnu ») : interface, services optionnels dont indexation Windows Search (WSearch, recherche de fichiers plus lente), télémétrie réduite AllowTelemetry = 0 (Windows peut ignorer sur les éditions grand public) et DiagTrack, tâches télémétrie, debloat par appli, réseau (Nagle TcpAckFrequency=1 + TCPNoDelay=1, throttling, économie carte, DNS), mémoire (compression, purge standby), CPU (core parking, throttling global, MMCSS=10, timer global).
 - **Profils en un clic** : Competitive / Faible latence (capture, effets visuels, notifications, plan performances, Nagle, SysMain) et Debloat léger (SysMain, WSearch, AllowTelemetry, DiagTrack), confirmation listant exactement ce qui change et ce qui est déjà fait, échec d’un élément journalisé sans bloquer les autres.
 - **Export / import de configuration** : JSON des cases cochées base/avancé/expert + profil choisi, aucun secret ; l’import coche seulement les ids connus, ignore les inconnus en le disant, et n’applique rien tout seul.
 - **Benchmark avant/après** : test processeur, mémoire et disque (fichier temporaire de 64 Mo supprimé après), résultats datés dans `benchmarks.json`, comparaison avant/après. Synthétique : ne remplace pas les FPS en jeu.
@@ -62,8 +126,8 @@ le premier lancement sont le vrai test.
 - **Gestionnaire de démarrage** : désactiver/réactiver tes entrées HKCU et raccourcis Startup utilisateur avec sauvegarde et confirmation ; HKLM et raccourcis communs en lecture seule ; avertissement renforcé pour pilotes/antivirus.
 - **Pilotes officiels** : boutons NVIDIA/AMD/Intel selon le matériel détecté, rappel chipset. Pages officielles seulement, aucun téléchargement automatique.
 - **Santé du disque** : place libre, SSD/HDD, SMART résumé si disponible, TRIM, alerte disque presque plein, bouton vers l'outil Windows. Aucune défragmentation forcée sur SSD.
-- **Catalogue complet** (94 entrées) généré depuis `src/Resources/tweaks.json` : appliqué / guidé / lecture seule / refusé, avec impact et risque.
-- **Mise à jour automatique** : `version.json` à la racine (version 5.2.0, dépôt `enzorobert1108-glitch/WindowsOptimizer`), bouton **Vérifier les mises à jour** + vérification discrète au lancement (journal/texte, aucun popup, timeout court). Confirmation avant tout téléchargement, zip GitHub téléchargé seulement si une version plus récente existe, ancienne version gardée dans un dossier `backup-avant-maj-<date>`, données préservées (`sauvegarde-originale.json`, `benchmarks.json`, configuration exportée, `demarrage-desactive`, journal), restauration automatique de l'ancienne version si ça échoue, relance proposée. Jamais forcée ni silencieuse. **Limite : dépôt privé ou pas encore accessible = mise à jour auto impossible sans le rendre public** ; aucun token n'est demandé ni stocké.
+- **Catalogue complet** (172 entrées : 98 appliquées, 48 guidées, 11 lecture seule, 15 refusées) généré depuis `src/Resources/tweaks.json` : appliqué / guidé / lecture seule / refusé, avec impact et risque.
+- **Mise à jour automatique** : `version.json` à la racine (version 5.3.0, dépôt `enzorobert1108-glitch/WindowsOptimizer`), bouton **Vérifier les mises à jour** + vérification discrète au lancement (journal/texte, aucun popup, timeout court). Confirmation avant tout téléchargement, zip GitHub téléchargé seulement si une version plus récente existe, ancienne version gardée dans un dossier `backup-avant-maj-<date>`, données préservées (`sauvegarde-originale.json`, `benchmarks.json`, configuration exportée, `demarrage-desactive`, journal), restauration automatique de l'ancienne version si ça échoue, relance proposée. Jamais forcée ni silencieuse. **Limite : dépôt privé ou pas encore accessible = mise à jour auto impossible sans le rendre public** ; aucun token n'est demandé ni stocké.
 - **Restauration** : valeurs d'origine sauvegardées avant changement, « Tout remettre comme avant » couvre base + avancé + expert + démarrage.
 
 Jamais appliqué : Defender, VBS, SmartScreen, mitigations, Secure Boot/TPM, fichier d'échange, HPET, overclock/voltages. Voir `docs/securite.md`.

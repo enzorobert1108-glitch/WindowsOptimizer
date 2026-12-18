@@ -200,6 +200,77 @@ $script:ExpertRegistre = @{
     'expert-telemetrie-reduite' = @(
         @{ Chemin = $script:CheminDataCollection; Nom = 'AllowTelemetry'; Valeur = 0; Type = 'DWord' }
     )
+    'expert-arriere-plan-apps' = @(
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications'; Nom = 'GlobalUserDisabled'; Valeur = 1; Type = 'DWord' }
+    )
+    'expert-suggestions-demarrer' = @(
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nom = 'Start_IrisRecommendations'; Valeur = 0; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nom = 'Start_AccountNotifications'; Valeur = 0; Type = 'DWord' }
+    )
+    'expert-astuces-suggestions' = @(
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'; Nom = 'SubscribedContent-338393Enabled'; Valeur = 0; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'; Nom = 'SubscribedContent-353694Enabled'; Valeur = 0; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'; Nom = 'SubscribedContent-353696Enabled'; Valeur = 0; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'; Nom = 'SystemPaneSuggestionsEnabled'; Valeur = 0; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'; Nom = 'SoftLandingEnabled'; Valeur = 0; Type = 'DWord' }
+    )
+    'expert-ecran-verrouillage-pub' = @(
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'; Nom = 'RotatingLockScreenOverlayEnabled'; Valeur = 0; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'; Nom = 'SubscribedContent-338387Enabled'; Valeur = 0; Type = 'DWord' }
+    )
+    'expert-recherche-web-coupee' = @(
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search'; Nom = 'BingSearchEnabled'; Valeur = 0; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search'; Nom = 'CortanaConsent'; Valeur = 0; Type = 'DWord' }
+    )
+    'expert-edge-arriere-plan' = @(
+        @{ Chemin = 'HKCU:\Software\Policies\Microsoft\Edge'; Nom = 'StartupBoostEnabled'; Valeur = 0; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Policies\Microsoft\Edge'; Nom = 'BackgroundModeEnabled'; Valeur = 0; Type = 'DWord' }
+    )
+    'expert-chat-barre-taches' = @(
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nom = 'TaskbarMn'; Valeur = 0; Type = 'DWord' }
+    )
+    'expert-explorateur-ce-pc' = @(
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nom = 'LaunchTo'; Valeur = 1; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer'; Nom = 'ShowRecent'; Valeur = 0; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer'; Nom = 'ShowFrequent'; Valeur = 0; Type = 'DWord' }
+    )
+    'expert-animations-fenetres' = @(
+        @{ Chemin = 'HKCU:\Control Panel\Desktop\WindowMetrics'; Nom = 'MinAnimate'; Valeur = '0'; Type = 'String' }
+    )
+    'expert-clavier-reactif' = @(
+        @{ Chemin = 'HKCU:\Control Panel\Keyboard'; Nom = 'KeyboardDelay'; Valeur = '0'; Type = 'String' }
+        @{ Chemin = 'HKCU:\Control Panel\Keyboard'; Nom = 'KeyboardSpeed'; Valeur = '31'; Type = 'String' }
+    )
+    'expert-delai-fermeture-apps' = @(
+        @{ Chemin = 'HKCU:\Control Panel\Desktop'; Nom = 'WaitToKillAppTimeout'; Valeur = '3000'; Type = 'String' }
+        @{ Chemin = 'HKCU:\Control Panel\Desktop'; Nom = 'HungAppTimeout'; Valeur = '3000'; Type = 'String' }
+        @{ Chemin = 'HKLM:\SYSTEM\CurrentControlSet\Control'; Nom = 'WaitToKillServiceTimeout'; Valeur = '3000'; Type = 'String' }
+    )
+    'expert-saisie-telemetrie' = @(
+        @{ Chemin = 'HKCU:\Software\Microsoft\Input\TIPC'; Nom = 'Enabled'; Valeur = 0; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Microsoft\InputPersonalization'; Nom = 'RestrictImplicitTextCollection'; Valeur = 1; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\Software\Microsoft\InputPersonalization'; Nom = 'RestrictImplicitInkCollection'; Valeur = 1; Type = 'DWord' }
+    )
+    'expert-historique-activite' = @(
+        @{ Chemin = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Nom = 'PublishUserActivities'; Valeur = 0; Type = 'DWord' }
+        @{ Chemin = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Nom = 'UploadUserActivities'; Valeur = 0; Type = 'DWord' }
+    )
+    'expert-optimisations-plein-ecran' = @(
+        @{ Chemin = 'HKCU:\System\GameConfigStore'; Nom = 'GameDVR_FSEBehaviorMode'; Valeur = 2; Type = 'DWord' }
+        @{ Chemin = 'HKCU:\System\GameConfigStore'; Nom = 'GameDVR_HonorUserFSEBehaviorMode'; Valeur = 1; Type = 'DWord' }
+    )
+    'expert-priorite-jeu-mmcss' = @(
+        @{ Chemin = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games'; Nom = 'Priority'; Valeur = 8; Type = 'DWord' }
+        @{ Chemin = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games'; Nom = 'GPU Priority'; Valeur = 8; Type = 'DWord' }
+        @{ Chemin = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games'; Nom = 'Scheduling Category'; Valeur = 'High'; Type = 'String' }
+        @{ Chemin = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games'; Nom = 'SFIO Priority'; Valeur = 'High'; Type = 'String' }
+    )
+    'expert-miniatures-cache' = @(
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Nom = 'NoThumbnailCache'; Valeur = 1; Type = 'DWord' }
+    )
+    'expert-apercu-barre-taches' = @(
+        @{ Chemin = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Nom = 'ExtendedUIHoverTime'; Valeur = 100; Type = 'DWord' }
+    )
 }
 
 function Set-ExpertRegistre {
@@ -226,6 +297,20 @@ $script:ExpertServices = @{
     'expert-service-xbox'       = @('XblAuthManager', 'XblGameSave', 'XboxNetApiSvc', 'XboxGipSvc')
     'expert-service-spooler'    = @('Spooler')
     'expert-service-bluetooth'  = @('bthserv')
+    'expert-service-cartes'     = @('MapsBroker')
+    'expert-service-fax'        = @('Fax')
+    'expert-service-registre-distant' = @('RemoteRegistry')
+    'expert-service-localisation' = @('lfsvc')
+    'expert-service-wallet'     = @('WalletService')
+    'expert-service-telephone'  = @('PhoneSvc')
+    'expert-service-demo'       = @('RetailDemo')
+    'expert-service-alljoyn'    = @('AJRouter')
+    'expert-service-partage-media' = @('WMPNetworkSvc')
+    'expert-service-carte-a-puce' = @('SCardSvr')
+    'expert-service-biometrie'  = @('WbioSrvc')
+    'expert-service-clavier-tactile' = @('TabletInputService')
+    'expert-service-optimisation-livraison' = @('DoSvc')
+    'expert-service-serveur-lan' = @('LanmanServer')
 }
 function Set-ExpertServices {
     param([string]$Id)
@@ -248,26 +333,43 @@ function Set-ExpertServices {
 }
 
 # ---------- Expert : taches planifiees telemetrie/CEIP ----------
-$script:ExpertTaches = @(
-    '\Microsoft\Windows\Customer Experience Improvement Program\Consolidator'
-    '\Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask'
-    '\Microsoft\Windows\Customer Experience Improvement Program\UsbCeip'
-    '\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser'
-    '\Microsoft\Windows\Application Experience\ProgramDataUpdater'
-    '\Microsoft\Windows\Autochk\Proxy'
-    '\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector'
-)
+$script:ExpertTaches = @{
+    'expert-taches-telemetrie' = @(
+        '\Microsoft\Windows\Customer Experience Improvement Program\Consolidator'
+        '\Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask'
+        '\Microsoft\Windows\Customer Experience Improvement Program\UsbCeip'
+        '\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser'
+        '\Microsoft\Windows\Application Experience\ProgramDataUpdater'
+        '\Microsoft\Windows\Autochk\Proxy'
+        '\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector'
+    )
+    'expert-taches-compatibilite' = @(
+        '\Microsoft\Windows\Application Experience\StartupAppTask'
+        '\Microsoft\Windows\Application Experience\PcaPatchDbTask'
+        '\Microsoft\Windows\Application Experience\PcaWallpaperAppDetect'
+    )
+    'expert-taches-xbox' = @(
+        '\Microsoft\XblGameSave\XblGameSaveTask'
+        '\Microsoft\XblGameSave\XblGameSaveTaskLogon'
+    )
+    'expert-taches-office' = @(
+        '\Microsoft\Office\OfficeTelemetryAgentLogOn'
+        '\Microsoft\Office\OfficeTelemetryAgentFallBack'
+    )
+}
 function Set-ExpertTaches {
+    param([string]$Id = 'expert-taches-telemetrie')
+    if (-not $script:ExpertTaches.ContainsKey($Id)) { throw "Groupe de taches inconnu : $Id" }
     $infos = @{}
-    foreach ($chemin in $script:ExpertTaches) {
+    foreach ($chemin in $script:ExpertTaches[$Id]) {
         $dossier = Split-Path -Parent $chemin
         $nom = Split-Path -Leaf $chemin
         $tache = Get-ScheduledTask -TaskPath ($dossier + '\') -TaskName $nom -ErrorAction SilentlyContinue
         if ($null -eq $tache) { continue }
         $infos[$chemin] = @{ Etat = [string]$tache.State }
     }
-    if ($infos.Count -eq 0) { throw 'Aucune tache telemetrie trouvee sur ce PC.' }
-    Sauvegarder-OriginalFusion -Cle 'ExpertTaches' -SousValeurs @{ 'taches-telemetrie' = $infos }
+    if ($infos.Count -eq 0) { throw 'Aucune tache de ce groupe trouvee sur ce PC.' }
+    Sauvegarder-OriginalFusion -Cle 'ExpertTaches' -SousValeurs @{ $Id = $infos }
     foreach ($chemin in $infos.Keys) {
         $dossier = Split-Path -Parent $chemin
         $nom = Split-Path -Leaf $chemin
@@ -284,6 +386,19 @@ $script:ExpertDebloat = @{
     'expert-debloat-cortana'   = 'Microsoft.549981C3F5F10'
     'expert-debloat-teams'     = 'MicrosoftTeams'
     'expert-debloat-xbox'      = 'Microsoft.GamingApp'
+    'expert-debloat-actualites' = 'Microsoft.BingNews'
+    'expert-debloat-meteo'     = 'Microsoft.BingWeather'
+    'expert-debloat-courrier'  = 'microsoft.windowscommunicationsapps'
+    'expert-debloat-aide'      = 'Microsoft.GetHelp'
+    'expert-debloat-conseils'  = 'Microsoft.Getstarted'
+    'expert-debloat-feedback'  = 'Microsoft.WindowsFeedbackHub'
+    'expert-debloat-cartes'    = 'Microsoft.WindowsMaps'
+    'expert-debloat-films'     = 'Microsoft.ZuneVideo'
+    'expert-debloat-office'    = 'Microsoft.MicrosoftOfficeHub'
+    'expert-debloat-skype'     = 'Microsoft.SkypeApp'
+    'expert-debloat-todo'      = 'Microsoft.Todos'
+    'expert-debloat-powerautomate' = 'Microsoft.PowerAutomateDesktop'
+    'expert-debloat-personnes' = 'Microsoft.People'
 }
 function Set-ExpertDebloat {
     param([string]$Id)
@@ -502,9 +617,9 @@ function Get-EtatExpert {
             return 'Etat actuel : pas applique (application encore presente)'
         }
         switch ($Id) {
-            'expert-taches-telemetrie' {
+            { $_ -like 'expert-taches-*' } {
                 $trouvees = 0; $desactivees = 0
-                foreach ($chemin in $script:ExpertTaches) {
+                foreach ($chemin in $script:ExpertTaches[$Id]) {
                     $dossier = Split-Path -Parent $chemin
                     $nom = Split-Path -Leaf $chemin
                     $tache = Get-ScheduledTask -TaskPath ($dossier + '\') -TaskName $nom -ErrorAction SilentlyContinue

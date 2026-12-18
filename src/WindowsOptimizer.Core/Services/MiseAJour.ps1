@@ -1,13 +1,13 @@
 # Mise a jour depuis GitHub (auto-update).
 # Regles : jamais forcee, jamais silencieuse. Verification en lecture seule,
-# confirmation d'Enzo avant tout telechargement, backup date de l'ancienne
+# confirmation de l'utilisateur avant tout telechargement, backup date de l'ancienne
 # version, donnees utilisateur preservees, retour arriere si ca echoue.
 # Depot prive : GitHub repond 404 sans authentification. On le dit
 # simplement, on ne demande aucun token et on ne stocke aucun secret.
 
 function Get-InfosVersionLocale {
     $infos = @{
-        Version = '5.2.0'
+        Version = '5.3.0'
         Depot   = 'enzorobert1108-glitch/WindowsOptimizer'
         Branche = 'main'
     }
@@ -101,7 +101,7 @@ function Verifier-MiseAJour {
 
 function Verifier-MiseAJourAuLancement {
     # Verification discrete : journal + texte dans la section, aucun popup,
-    # aucun telechargement. Enzo clique le bouton s'il veut installer.
+    # aucun telechargement. L'utilisateur clique le bouton s'il veut installer.
     try {
         $r = Verifier-MiseAJour
         if ($r.Etat -eq 'nouvelle') {

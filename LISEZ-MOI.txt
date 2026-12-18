@@ -1,4 +1,4 @@
-WindowsOptimizer - OptiEnzo v5.2.0 (nouvelle app rangee : Accueil, Optimiser, Fortnite, Benchmark, Avance)
+WindowsOptimizer - OptiEnzo v5.3.0 (172 optimisations au catalogue, menu sur le cote)
 ================================
 
 C'est quoi ?
@@ -211,3 +211,7 @@ Gros souci Windows : point de restauration,
 cherche « Récupération » dans le menu Démarrer.
 Docs dans le dossier docs : recherches, sécurité,
 annuler, catalogue complet.
+
+Licence : MIT (voir le fichier LICENSE). Logiciel fourni tel quel,
+sans garantie, a tes risques : cree un point de restauration avant
+d'appliquer, aucune promesse de FPS.

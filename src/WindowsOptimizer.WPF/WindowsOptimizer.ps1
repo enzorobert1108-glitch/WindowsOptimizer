@@ -1,4 +1,4 @@
-# WindowsOptimizer (OptiEnzo v5.2.0) - lanceur PowerShell/WPF, rien a installer.
+# WindowsOptimizer (OptiEnzo v5.3.0) - lanceur PowerShell/WPF, rien a installer.
 # Double-clic sur Lancer-WindowsOptimizer.bat a la racine.
 param(
     [switch]$PointRestaurationSeul,
@@ -126,7 +126,7 @@ try {
     }
     $script:JournalBox = $script:TxtJournal
 
-    # ---------- Navigation par sections (v5.2.0) ----------
+    # ---------- Navigation par sections (v5.3.0) ----------
     # Une seule section visible a la fois, les autres sont repliees.
     # Tous les controles restent dans la meme fenetre : FindName et les
     # handlers existants continuent de marcher sans changement.
@@ -184,9 +184,9 @@ try {
         Ecrire-Journal "Diagnostic au demarrage : probleme. $($_.Exception.Message)"
     }
     if ($definitionsOk) {
-        Ecrire-Journal "OptiEnzo v5.2.0 pret. $($script:DefinitionsListe.Count) reglages charges depuis tweaks.json. Commence par un benchmark, DETECTER MON PC, puis le point de restauration."
+        Ecrire-Journal "OptiEnzo v5.3.0 pret. $($script:DefinitionsListe.Count) reglages charges depuis tweaks.json. Commence par un benchmark, DETECTER MON PC, puis le point de restauration."
     } else {
-        Ecrire-Journal 'OptiEnzo v5.2.0 pret, mais tweaks.json est illisible : textes de secours affiches, section Expert desactivee.'
+        Ecrire-Journal 'OptiEnzo v5.3.0 pret, mais tweaks.json est illisible : textes de secours affiches, section Expert desactivee.'
     }
     if (Test-Path -Path $script:FichierSauvegarde) {
         Ecrire-Journal "Une sauvegarde d'origine existe deja : Tout remettre comme avant peut l'utiliser."

@@ -1,4 +1,4 @@
-# WindowsOptimizer (OptiEnzo v5.1) - lanceur PowerShell/WPF, rien a installer.
+# WindowsOptimizer (OptiEnzo v5.2.0) - lanceur PowerShell/WPF, rien a installer.
 # Double-clic sur Lancer-WindowsOptimizer.bat a la racine.
 param(
     [switch]$PointRestaurationSeul,
@@ -126,6 +126,49 @@ try {
     }
     $script:JournalBox = $script:TxtJournal
 
+    # ---------- Navigation par sections (v5.2.0) ----------
+    # Une seule section visible a la fois, les autres sont repliees.
+    # Tous les controles restent dans la meme fenetre : FindName et les
+    # handlers existants continuent de marcher sans changement.
+    $script:SectionsNav = @(
+        @{ Bouton = 'NavAccueil';   Panneau = 'PanelAccueil' },
+        @{ Bouton = 'NavOptimiser'; Panneau = 'PanelOptimiser' },
+        @{ Bouton = 'NavFortnite';  Panneau = 'PanelFortnite' },
+        @{ Bouton = 'NavBenchmark'; Panneau = 'PanelBenchmark' },
+        @{ Bouton = 'NavSauvegarde'; Panneau = 'PanelSauvegarde' },
+        @{ Bouton = 'NavAvance';    Panneau = 'PanelAvance' }
+    )
+    foreach ($section in $script:SectionsNav) {
+        Set-Variable -Name $section.Bouton -Scope Script -Value $script:Fenetre.FindName($section.Bouton)
+        Set-Variable -Name $section.Panneau -Scope Script -Value $script:Fenetre.FindName($section.Panneau)
+    }
+    $script:ZoneContenu = $script:Fenetre.FindName('ZoneContenu')
+    function Afficher-Section {
+        param([string]$NomPanneau)
+        foreach ($section in $script:SectionsNav) {
+            $panneau = Get-Variable -Name $section.Panneau -Scope Script -ValueOnly
+            $bouton = Get-Variable -Name $section.Bouton -Scope Script -ValueOnly
+            if ($section.Panneau -eq $NomPanneau) {
+                $panneau.Visibility = [System.Windows.Visibility]::Visible
+                $bouton.Background = [System.Windows.Media.Brushes]::DarkSlateGray
+                $bouton.Foreground = [System.Windows.Media.Brushes]::White
+                $bouton.FontWeight = [System.Windows.FontWeights]::Bold
+            } else {
+                $panneau.Visibility = [System.Windows.Visibility]::Collapsed
+                $bouton.Background = [System.Windows.Media.Brushes]::Transparent
+                $bouton.Foreground = [System.Windows.Media.Brushes]::LightSteelBlue
+                $bouton.FontWeight = [System.Windows.FontWeights]::SemiBold
+            }
+        }
+        if ($script:ZoneContenu) { $script:ZoneContenu.ScrollToTop() }
+    }
+    foreach ($section in $script:SectionsNav) {
+        $nomPanneau = $section.Panneau
+        $boutonNav = Get-Variable -Name $section.Bouton -Scope Script -ValueOnly
+        $boutonNav.Add_Click({ Afficher-Section -NomPanneau $nomPanneau }.GetNewClosure())
+    }
+    Afficher-Section -NomPanneau 'PanelAccueil'
+
     $definitionsOk = Lire-DefinitionsTweaks
     Appliquer-Definitions
     Remplir-ListeFortnite
@@ -141,9 +184,9 @@ try {
         Ecrire-Journal "Diagnostic au demarrage : probleme. $($_.Exception.Message)"
     }
     if ($definitionsOk) {
-        Ecrire-Journal "OptiEnzo v5.1 pret. $($script:DefinitionsListe.Count) reglages charges depuis tweaks.json. Commence par un benchmark, DETECTER MON PC, puis le point de restauration."
+        Ecrire-Journal "OptiEnzo v5.2.0 pret. $($script:DefinitionsListe.Count) reglages charges depuis tweaks.json. Commence par un benchmark, DETECTER MON PC, puis le point de restauration."
     } else {
-        Ecrire-Journal 'OptiEnzo v5.1 pret, mais tweaks.json est illisible : textes de secours affiches, section Expert desactivee.'
+        Ecrire-Journal 'OptiEnzo v5.2.0 pret, mais tweaks.json est illisible : textes de secours affiches, section Expert desactivee.'
     }
     if (Test-Path -Path $script:FichierSauvegarde) {
         Ecrire-Journal "Une sauvegarde d'origine existe deja : Tout remettre comme avant peut l'utiliser."

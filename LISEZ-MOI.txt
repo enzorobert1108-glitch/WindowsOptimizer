@@ -1,4 +1,4 @@
-WindowsOptimizer - OptiEnzo v5.1.2 (correction du lancement : guillemets et encodage)
+WindowsOptimizer - OptiEnzo v5.2.0 (nouvelle app rangee : Accueil, Optimiser, Fortnite, Benchmark, Avance)
 ================================
 
 C'est quoi ?

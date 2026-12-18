@@ -7,7 +7,7 @@
 
 function Get-InfosVersionLocale {
     $infos = @{
-        Version = '5.1.2'
+        Version = '5.2.0'
         Depot   = 'enzorobert1108-glitch/WindowsOptimizer'
         Branche = 'main'
     }

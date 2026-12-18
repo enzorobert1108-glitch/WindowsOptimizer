@@ -321,14 +321,14 @@ function Remplir-Catalogue {
                 default { [string]$def.statut }
             }
             $texte = "- [$statut] $($def.nom) - $($def.explication) Impact : $($def.impact) Risque : $($def.risque)"
-            [void]$script:ListeCatalogue.Children.Add((New-TexteListe -Texte $texte -Taille 13))
+            [void]$script:ListeCatalogue.Children.Add((New-TexteListe -Texte $texte -Taille 14))
         }
     }
     # Categories presentes dans le json mais pas dans la liste d'ordre.
     $connues = @(Get-Categories | ForEach-Object { $_.Id })
     $autres = @($script:DefinitionsListe | Where-Object { $_.categorie -notin $connues })
     foreach ($def in $autres) {
-        [void]$script:ListeCatalogue.Children.Add((New-TexteListe -Texte "- [$($def.statut)] $($def.nom) - $($def.explication)" -Taille 13))
+        [void]$script:ListeCatalogue.Children.Add((New-TexteListe -Texte "- [$($def.statut)] $($def.nom) - $($def.explication)" -Taille 14))
     }
 }
 
@@ -346,19 +346,19 @@ function Remplir-ListeExpert {
         $case = New-Object System.Windows.Controls.CheckBox
         $case.IsChecked = $false
         $case.Tag = [string]$def.id
-        $titre = New-TexteListe -Texte ([string]$def.nom) -Gras $true -Taille 16
+        $titre = New-TexteListe -Texte ([string]$def.nom) -Gras $true -Taille 17
         $case.Content = $titre
         $case.Margin = New-Object System.Windows.Thickness(0, 8, 0, 2)
         $case.Cursor = [System.Windows.Input.Cursors]::Hand
         [void]$script:ListeExpert.Children.Add($case)
-        $expl = New-TexteListe -Texte (([string]$def.explication) + ' Impact : ' + ([string]$def.impact) + ' Risque : ' + ([string]$def.risque)) -Taille 13
+        $expl = New-TexteListe -Texte (([string]$def.explication) + ' Impact : ' + ([string]$def.impact) + ' Risque : ' + ([string]$def.risque)) -Taille 14
         $expl.Margin = New-Object System.Windows.Thickness(28, 0, 0, 4)
-        $expl.Foreground = [System.Windows.Media.Brushes]::DimGray
+        $expl.Foreground = [System.Windows.Media.Brushes]::LightSteelBlue
         [void]$script:ListeExpert.Children.Add($expl)
-        $etat = New-TexteListe -Texte 'Etat actuel : lecture en cours...' -Taille 13
+        $etat = New-TexteListe -Texte 'Etat actuel : lecture en cours...' -Taille 14
         $etat.Margin = New-Object System.Windows.Thickness(28, 0, 0, 4)
         $etat.FontWeight = [System.Windows.FontWeights]::SemiBold
-        $etat.Foreground = [System.Windows.Media.Brushes]::RoyalBlue
+        $etat.Foreground = [System.Windows.Media.Brushes]::DeepSkyBlue
         [void]$script:ListeExpert.Children.Add($etat)
         $script:CasesExpert[[string]$def.id] = $case
         $script:EtatsExpert[[string]$def.id] = $etat

@@ -1,4 +1,4 @@
-WindowsOptimizer - OptiEnzo v5.1.1 (correction du lancement depuis GitHub)
+WindowsOptimizer - OptiEnzo v5.1.2 (correction du lancement : guillemets et encodage)
 ================================
 
 C'est quoi ?

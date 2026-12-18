@@ -155,7 +155,7 @@ function Appliquer-OptiFortnite {
     $lignes = ($aChanger | ForEach-Object { '- ' + $_ }) -join "`r`n"
     $texte = "Opti Fortnite va changer seulement :`r`n`r`n" + $lignes +
         "`r`n`r`nLes notifications ne seront pas touchees." +
-        "`r`nTu pourras tout annuler avec " Tout remettre comme avant "." +
+        "`r`nTu pourras tout annuler avec 'Tout remettre comme avant'." +
         "`r`n`r`nTu veux appliquer ?"
     $reponse = [System.Windows.MessageBox]::Show(
         $texte,
@@ -1008,7 +1008,7 @@ function Desactiver-DemarrageSelection {
     }
     if (-not $entree.Modifiable) {
         [System.Windows.MessageBox]::Show(
-            "" $($entree.Nom) " est pour tout le PC : lecture seule dans OptiEnzo.`r`nSi tu veux vraiment la couper, passe par le Gestionnaire des taches, onglet Demarrage, en sachant ce que tu fais.",
+            "'$($entree.Nom)' est pour tout le PC : lecture seule dans OptiEnzo.`r`nSi tu veux vraiment la couper, passe par le Gestionnaire des taches, onglet Demarrage, en sachant ce que tu fais.",
             'Applications au demarrage') | Out-Null
         return
     }
@@ -1016,7 +1016,7 @@ function Desactiver-DemarrageSelection {
     if ($entree.Critique) {
         $avertissement = "`r`n`r`nATTENTION : cette entree ressemble a un pilote, un antivirus ou une appli importante. La couper peut casser le son, la souris, la carte graphique ou ta protection. Si tu n'es pas sur, clique Non."
     }
-    $texte = "Desactiver " $($entree.Nom) " au demarrage ?`r`n`r`nCommande : $($entree.Commande)`r`n`r`nLa valeur d'origine est sauvegardee : tu pourras reactiver ici ou avec Tout remettre comme avant. L'appli n'est pas desinstallee, elle ne se lancera juste plus toute seule." + $avertissement
+    $texte = "Desactiver '$($entree.Nom)' au demarrage ?`r`n`r`nCommande : $($entree.Commande)`r`n`r`nLa valeur d'origine est sauvegardee : tu pourras reactiver ici ou avec Tout remettre comme avant. L'appli n'est pas desinstallee, elle ne se lancera juste plus toute seule." + $avertissement
     $reponse = [System.Windows.MessageBox]::Show($texte, 'Applications au demarrage',
         [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Warning)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {
@@ -1035,7 +1035,7 @@ function Reactiver-DemarrageSelection {
         return
     }
     $reponse = [System.Windows.MessageBox]::Show(
-        "Reactiver " $($entree.Nom) " au demarrage, comme avant ?",
+        "Reactiver '$($entree.Nom)' au demarrage, comme avant ?",
         'Applications au demarrage',
         [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Question)
     if ($reponse -ne [System.Windows.MessageBoxResult]::Yes) {

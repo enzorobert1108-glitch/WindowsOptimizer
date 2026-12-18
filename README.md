@@ -1,6 +1,6 @@
-# WindowsOptimizer (OptiEnzo v5.1.1)
+# WindowsOptimizer (OptiEnzo v5.1.2)
 
-> v5.1.1 : correction d'encodage. Les fichiers .bat/.ps1 contenaient un BOM UTF-8 transformé en caractères parasites lors du passage par GitHub, ce qui empêchait le lancement depuis le zip source. Scripts maintenant en ASCII pur, sans BOM.
+> v5.1.2 : correction des guillemets français convertis en guillemets droits dans les scripts, qui cassaient la syntaxe PowerShell au lancement (6 endroits). Tous les .ps1 sont maintenant validés avec le parseur PowerShell officiel, zéro erreur. v5.1.1 avait corrigé l'encodage BOM ; scripts en ASCII pur, sans BOM.
 
 Logiciel d'opti Windows complet, en français simple, prêt en double-clic.
 Rien à installer : lanceur PowerShell/WPF natif Windows, script lisible avec
@@ -61,7 +61,7 @@ le premier lancement sont le vrai test.
 - **Pilotes officiels** : boutons NVIDIA/AMD/Intel selon le matériel détecté, rappel chipset. Pages officielles seulement, aucun téléchargement automatique.
 - **Santé du disque** : place libre, SSD/HDD, SMART résumé si disponible, TRIM, alerte disque presque plein, bouton vers l'outil Windows. Aucune défragmentation forcée sur SSD.
 - **Catalogue complet** (94 entrées) généré depuis `src/Resources/tweaks.json` : appliqué / guidé / lecture seule / refusé, avec impact et risque.
-- **Mise à jour automatique** : `version.json` à la racine (version 5.1.1, dépôt `enzorobert1108-glitch/WindowsOptimizer`), bouton **Vérifier les mises à jour** + vérification discrète au lancement (journal/texte, aucun popup, timeout court). Confirmation avant tout téléchargement, zip GitHub téléchargé seulement si une version plus récente existe, ancienne version gardée dans un dossier `backup-avant-maj-<date>`, données préservées (`sauvegarde-originale.json`, `benchmarks.json`, configuration exportée, `demarrage-desactive`, journal), restauration automatique de l'ancienne version si ça échoue, relance proposée. Jamais forcée ni silencieuse. **Limite : dépôt privé ou pas encore accessible = mise à jour auto impossible sans le rendre public** ; aucun token n'est demandé ni stocké.
+- **Mise à jour automatique** : `version.json` à la racine (version 5.1.2, dépôt `enzorobert1108-glitch/WindowsOptimizer`), bouton **Vérifier les mises à jour** + vérification discrète au lancement (journal/texte, aucun popup, timeout court). Confirmation avant tout téléchargement, zip GitHub téléchargé seulement si une version plus récente existe, ancienne version gardée dans un dossier `backup-avant-maj-<date>`, données préservées (`sauvegarde-originale.json`, `benchmarks.json`, configuration exportée, `demarrage-desactive`, journal), restauration automatique de l'ancienne version si ça échoue, relance proposée. Jamais forcée ni silencieuse. **Limite : dépôt privé ou pas encore accessible = mise à jour auto impossible sans le rendre public** ; aucun token n'est demandé ni stocké.
 - **Restauration** : valeurs d'origine sauvegardées avant changement, « Tout remettre comme avant » couvre base + avancé + expert + démarrage.
 
 Jamais appliqué : Defender, VBS, SmartScreen, mitigations, Secure Boot/TPM, fichier d'échange, HPET, overclock/voltages. Voir `docs/securite.md`.

@@ -352,8 +352,8 @@ function Open-PanneauNvidia {
     }
     try {
         Start-Process 'shell:AppsFolder\NVIDIACorp.NVIDIAControlPanel_56jybvy8sckqj!NVIDIACorp.NVIDIAControlPanel'
-        return "Panneau NVIDIA demande a Windows. S'il ne s'ouvre pas, cherche " Panneau de configuration NVIDIA " ou l'app NVIDIA dans le menu Demarrer."
+        return "Panneau NVIDIA demande a Windows. S'il ne s'ouvre pas, cherche 'Panneau de configuration NVIDIA' ou l'app NVIDIA dans le menu Demarrer."
     } catch {
-        return "Panneau NVIDIA introuvable automatiquement. Cherche " Panneau de configuration NVIDIA " ou l'app NVIDIA dans le menu Demarrer. OptiEnzo ne telecharge aucun outil externe."
+        return "Panneau NVIDIA introuvable automatiquement. Cherche 'Panneau de configuration NVIDIA' ou l'app NVIDIA dans le menu Demarrer. OptiEnzo ne telecharge aucun outil externe."
     }
 }

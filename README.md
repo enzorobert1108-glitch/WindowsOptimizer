@@ -1,5 +1,7 @@
 # WindowsOptimizer
 
+![Aperçu de l'application](docs/apercu.png)
+
 **Optimise ton PC Windows pour le jeu, en français simple, sans rien casser.**
 172 optimisations au catalogue : 98 appliquées par l'app (toutes réversibles),
 48 guidées pas à pas, 11 en lecture seule, 15 refusées et expliquées.
